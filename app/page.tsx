@@ -4,7 +4,6 @@ import { Faq } from "@/components/Faq";
 import { BotoesRota } from "@/components/BotoesRota";
 import { Foto } from "@/components/Foto";
 import { Parallax, Reveal } from "@/components/Motion";
-import { ShaderFoto } from "@/components/ShaderFoto";
 import { CabecalhoSecao } from "@/components/Secao";
 import { GaleriaRolo } from "@/components/GaleriaRolo";
 import { TextoFluido } from "@/components/TextoFluido";
@@ -181,23 +180,6 @@ export default function Home() {
             <p className="mt-4 max-w-sm text-verde/75">Regras, horários e o que está incluso, para fechar a estadia sem surpresa.</p>
           </div>
           <Faq />
-        </div>
-      </section>
-
-      {/* Chamada final */}
-      <section className="relative isolate overflow-hidden bg-verde-noite text-marfim">
-        <div className="absolute inset-0 -z-10">
-          <ShaderFoto src="/fotos/fachada-noite.webp" alt="" foco={[0.5, 0.55]} parallax={1} brilho={1.2} className="size-full" />
-        </div>
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(54,67,57,.95)_0%,rgba(54,67,57,.75)_45%,rgba(54,67,57,.15)_100%)]" />
-        <div className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
-          <Reveal y={24} className="max-w-xl">
-            <h2 className="font-display text-[clamp(2.2rem,4.6vw,3.6rem)] leading-[1.06]"><TextoFluido texto="Planeje sua escapada perfeita" /></h2>
-            <p className="mt-5 text-marfim/80">Monte seu orçamento em poucos passos e envie direto para o hotel. O valor aparece na hora, sem cadastro.</p>
-            <Link href="/reservar" className="pressionavel mt-9 inline-flex h-12 items-center rounded-md bg-dourado px-8 text-[13px] font-medium tracking-[0.14em] text-verde-noite uppercase hover:bg-dourado-claro">
-              Fazer orçamento
-            </Link>
-          </Reveal>
         </div>
       </section>
     </>

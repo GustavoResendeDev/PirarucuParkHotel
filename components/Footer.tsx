@@ -1,11 +1,8 @@
 import Link from "next/link";
-import { HOTEL, PESCA } from "@/lib/data";
-import { brl, waLink } from "@/lib/reserva";
+import { HOTEL } from "@/lib/data";
 import { Logo } from "./Logo";
 import { LinkInicio } from "./LinkInicio";
-import { BotoesRota } from "./BotoesRota";
 import { IconeInstagram, IconePesca } from "./Icones";
-import { IconeWhatsApp } from "./WhatsAppFlutuante";
 
 const LINKS = [
   { href: "/acomodacoes", rotulo: "Acomodações" },
@@ -16,54 +13,19 @@ const LINKS = [
   { href: "/reservar#day-use", rotulo: "Day use" },
 ];
 
-const HORARIOS = [
-  { k: "Check-in", v: `a partir das ${HOTEL.checkin}` },
-  { k: "Check-out", v: `até as ${HOTEL.checkout}` },
-  { k: "Café da manhã", v: HOTEL.cafe },
-  { k: "Restaurante", v: HOTEL.restaurante },
-  { k: "Piscinas e pesca", v: `24 horas · pesca ${brl(PESCA.preco)} por pessoa` },
-];
 
 const tituloColuna = "font-display mb-5 text-xl text-dourado-claro";
-const msgWhats = `Olá! Vi o site do ${HOTEL.nome} e gostaria de informações sobre hospedagem.`;
 
 export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-verde-noite text-marfim/75">
-      {/* contato em destaque */}
-      <div className="relative mx-auto grid max-w-7xl gap-12 px-5 pt-20 pb-14 md:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-end lg:pt-24">
-        <div>
+      <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-x-6 sm:grid-cols-2 gap-y-12 px-5 pt-20 pb-12 sm:gap-x-10 md:px-8 lg:grid-cols-[1.4fr_1fr_1fr] lg:pt-24">
+        <div className="col-span-full lg:col-span-1">
           <LinkInicio className="inline-block w-40 rounded-sm md:w-44">
             <Logo cor="dourado" className="w-full" />
           </LinkInicio>
-          <p className="mt-6 max-w-sm text-[15px] leading-relaxed">
-            Hotel e pesqueiro à beira do lago em {HOTEL.cidade}, Goiás. Piscinas aquecidas, café da manhã incluso e pesca 24 horas para hóspedes.
-          </p>
         </div>
 
-        <div className="lg:justify-self-end lg:text-right">
-          <p className="font-display text-[clamp(1.6rem,2.6vw,2.2rem)] leading-tight text-marfim">Reservas e dúvidas pelo WhatsApp</p>
-          <a href={waLink(msgWhats)} target="_blank" rel="noopener" className="font-display mt-2 inline-block text-[clamp(1.4rem,2.2vw,1.9rem)] text-dourado underline decoration-dourado/40 underline-offset-[6px] hover:decoration-dourado">
-            {HOTEL.whatsappExibicao}
-          </a>
-          <div className="mt-7 flex flex-wrap gap-3 lg:justify-end">
-            <a
-              href={waLink(msgWhats)}
-              target="_blank"
-              rel="noopener"
-              className="pressionavel inline-flex h-12 items-center gap-2.5 rounded-md bg-dourado px-6 text-[14px] font-medium text-verde-noite hover:bg-dourado-claro"
-            >
-              <IconeWhatsApp className="size-[18px]" /> Chamar no WhatsApp
-            </a>
-            <a href={`mailto:${HOTEL.email}`} className="pressionavel inline-flex h-12 items-center rounded-md border border-marfim/30 px-5 text-[14px] text-marfim hover:border-dourado hover:text-dourado-claro">
-              Enviar e-mail
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* colunas */}
-      <div className="relative mx-auto grid max-w-7xl gap-x-10 gap-y-12 border-t border-marfim/10 px-5 pt-14 pb-10 sm:grid-cols-2 md:px-8 lg:grid-cols-[1fr_1.3fr_1.2fr_1fr]">
         <nav aria-label="Rodapé">
           <h2 className={tituloColuna}>Navegue</h2>
           <ul className="text-[15px]">
@@ -76,28 +38,6 @@ export function Footer() {
             ))}
           </ul>
         </nav>
-
-        <div>
-          <h2 className={tituloColuna}>Como chegar</h2>
-          <address className="text-[15px] leading-relaxed not-italic">
-            {HOTEL.endereco}
-            <br />
-            {HOTEL.cidade}, {HOTEL.uf} · a {HOTEL.distancia}
-          </address>
-          <BotoesRota tom="escuro" compacto className="mt-5 flex-col [&>a]:w-full" />
-        </div>
-
-        <div>
-          <h2 className={tituloColuna}>Horários</h2>
-          <dl className="text-[15px]">
-            {HORARIOS.map((h) => (
-              <div key={h.k} className="flex justify-between gap-4 border-b border-marfim/10 py-2.5 first:pt-0">
-                <dt className="text-marfim">{h.k}</dt>
-                <dd className="text-right">{h.v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
 
         <div>
           <h2 className={tituloColuna}>Siga</h2>
@@ -127,7 +67,7 @@ export function Footer() {
       </div>
 
       <div className="relative border-t border-marfim/10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 pt-6 pb-24 text-[13px] text-marfim/70 sm:flex-row sm:items-center sm:justify-between sm:pr-24 sm:pb-6 md:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 pt-6 pb-24 text-[13px] text-marfim/70 sm:flex-row sm:items-center sm:justify-between sm:pr-24 sm:pb-6 md:pl-8 md:pr-28">
           <p>© {new Date().getFullYear()} {HOTEL.nome}. Todos os direitos reservados.</p>
           <p>Valores sujeitos a confirmação no momento da reserva.</p>
         </div>
