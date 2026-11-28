@@ -6,10 +6,11 @@ import { HOTEL, PESCA } from "@/lib/data";
 import { brl } from "@/lib/reserva";
 import { BuscaRapida } from "./BuscaRapida";
 import { ShaderFoto } from "./ShaderFoto";
-import { IconePesca } from "./Icones";
 import { TextoFluido } from "./TextoFluido";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+const DESTAQUES = ["Café da manhã incluso", "Piscinas aquecidas 24h", `Pesca esportiva · ${brl(PESCA.preco)}`];
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -24,76 +25,84 @@ export function Hero() {
     return () => window.removeEventListener("pph-intro-fim", iniciar);
   }, []);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const yTexto = useTransform(scrollYProgress, [0, 1], ["0%", "38%"]);
-  const opTexto = useTransform(scrollYProgress, [0, 0.55], [1, 0]);
-  const yFoto = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
+  const yTexto = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
+  const opTexto = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
+  const yFoto = useTransform(scrollYProgress, [0, 1], ["0%", "16%"]);
+
+  const surgir = (atraso: number) => ({
+    initial: { opacity: 0, y: 12 },
+    animate: ativo ? { opacity: 1, y: 0 } : undefined,
+    transition: { delay: atraso, duration: 0.6, ease: EASE },
+  });
 
   return (
     <section ref={ref} className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-verde-noite text-marfim lg:min-h-[max(100svh,760px)]">
       <motion.div style={{ y: yFoto }} className="absolute inset-0 -z-10">
         <ShaderFoto
-          src="/fotos/lago-noite.webp"
-          alt="O Pirarucu Park Hotel iluminado à noite, visto do outro lado do lago"
-          foco={[0.6, 0.52]}
-          linhaAgua={0.72}
-          parallax={0.6}
+          src="/fotos/fachada-lago.webp"
+          alt="Fachada do Pirarucu Park Hotel em um dia de céu azul, com o pilar em X e o lago à frente"
+          foco={[0.5, 0.5]}
+          linhaAgua={0.86}
+          parallax={0.5}
           liquido={1}
           prioridade
           className="size-full"
         />
-        {/* legibilidade: verde da marca vindo da esquerda e do topo */}
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(38,48,40,.9)_0%,rgba(54,67,57,.62)_36%,rgba(54,67,57,.12)_68%,transparent_100%)] max-lg:bg-[linear-gradient(180deg,rgba(38,48,40,.78)_0%,rgba(54,67,57,.55)_45%,rgba(38,48,40,.88)_100%)]" />
-        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-verde-escuro/80 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-verde to-transparent" />
-      </motion.div>
-
-      <motion.div style={{ y: yTexto, opacity: opTexto }} className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-5 pt-32 pb-10 md:px-8 lg:pt-36 lg:pb-48">
-        <div className="max-w-2xl">
-          <motion.p
-            initial={{ opacity: 0, x: -12 }}
-            animate={ativo ? { opacity: 1, x: 0 } : undefined}
-            transition={{ delay: 0.1, duration: 0.6, ease: EASE }}
-            className="flex items-center gap-3 text-[12px] font-medium tracking-[0.2em] whitespace-nowrap text-dourado uppercase sm:tracking-[0.28em]"
-          >
-            <span className="h-px w-8 bg-dourado/70" />
-            Descanse · Pesque · Recarregue
-          </motion.p>
-          <h1 className="font-display mt-6 text-[clamp(2.5rem,6.4vw,5.4rem)] leading-[1.04] text-balance">
-            <TextoFluido texto="Seu refúgio" ativo={ativo} atraso={150} passo={30} className="block" />
-            <TextoFluido texto="à beira do lago" ativo={ativo} atraso={380} passo={30} className="block" />
-            <TextoFluido inteiro texto={`em ${HOTEL.cidade}, Goiás`} ativo={ativo} atraso={750} className="texto-dourado pt-[0.25em] pb-[0.2em] text-[0.62em] tracking-wide" />
-          </h1>
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={ativo ? { opacity: 1, y: 0 } : undefined}
-            transition={{ delay: 0.55, duration: 0.6, ease: EASE }}
-            className="mt-6 max-w-md text-base leading-relaxed text-marfim/85 md:text-lg"
-          >
-            Café da manhã e piscinas aquecidas inclusos, pesca esportiva 24 horas para hóspedes e o lago a poucos passos do quarto.
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={ativo ? { opacity: 1, y: 0 } : undefined}
-            transition={{ delay: 0.65, duration: 0.6, ease: EASE }}
-            className="mt-9 flex flex-wrap gap-3"
-          >
-            <Link href="/acomodacoes" className="pressionavel inline-flex h-12 items-center rounded-md bg-dourado px-7 text-[13px] font-medium tracking-[0.14em] text-verde-noite uppercase hover:bg-dourado-claro">
-              Conhecer o hotel
-            </Link>
-            <Link href="/pesca" className="pressionavel group inline-flex h-12 items-center gap-3 rounded-md border border-marfim/40 pr-6 pl-2 text-[13px] tracking-[0.14em] uppercase backdrop-blur-sm hover:border-dourado hover:bg-marfim/10">
-              <span className="grid size-8 place-items-center rounded-full bg-marfim/15 transition-colors group-hover:bg-dourado group-hover:text-verde-noite">
-                <IconePesca className="size-5" />
-              </span>
-              Pesca 24h · {brl(PESCA.preco)}
-            </Link>
-          </motion.div>
-        </div>
+        {/* legibilidade sobre a foto clara: sombra suave no centro, topo e base em verde da marca */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_45%_at_50%_50%,rgba(27,34,29,.42)_0%,rgba(27,34,29,.18)_55%,transparent_100%)]" />
+        <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-verde-noite/70 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-t from-verde-noite/95 via-verde-noite/45 to-transparent" />
       </motion.div>
 
       <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={ativo ? { opacity: 1, y: 0 } : undefined}
-        transition={{ delay: 0.75, duration: 0.6, ease: EASE }}
+        style={{ y: yTexto, opacity: opTexto }}
+        className="mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center px-4 pt-28 pb-8 text-center md:px-8 lg:pt-24 lg:pb-52"
+      >
+        <motion.p {...surgir(0.1)} className="flex items-center gap-3 text-[11px] font-medium tracking-[0.24em] text-marfim/90 uppercase [text-shadow:0_1px_12px_rgba(0,0,0,.35)] sm:text-[12px] sm:tracking-[0.32em]">
+          <span className="h-px w-6 bg-dourado sm:w-10" />
+          {HOTEL.cidade} · Goiás
+          <span className="h-px w-6 bg-dourado sm:w-10" />
+        </motion.p>
+
+        <h1 className="font-hero mt-4 [text-shadow:0_2px_40px_rgba(0,0,0,.28)]">
+          <TextoFluido
+            texto="PIRARUCU"
+            ativo={ativo}
+            atraso={150}
+            passo={45}
+            className="block text-[clamp(3.6rem,16.5vw,13.5rem)] leading-[0.86] font-[250] tracking-[-0.035em] [font-stretch:95%]"
+          />
+          <TextoFluido
+            texto="PARK HOTEL"
+            ativo={ativo}
+            atraso={650}
+            passo={30}
+            className="mt-[0.35em] block text-[clamp(1.2rem,3.4vw,2.9rem)] leading-none font-[680] tracking-[0.12em] [font-stretch:105%]"
+          />
+        </h1>
+
+        <motion.p {...surgir(0.9)} className="mt-6 max-w-xl text-[15px] leading-relaxed text-marfim/90 [text-shadow:0_1px_14px_rgba(0,0,0,.45)] md:text-lg">
+          Hotel e pesqueiro à beira do lago, a {HOTEL.distancia}.
+        </motion.p>
+
+        <motion.ul {...surgir(1)} className="mt-6 flex flex-wrap justify-center gap-2">
+          {DESTAQUES.map((d) => (
+            <li key={d} className="rounded-full border border-marfim/25 bg-verde-noite/35 px-3.5 py-1.5 text-[11px] font-medium tracking-[0.14em] text-marfim uppercase backdrop-blur-md sm:text-[12px]">
+              {d}
+            </li>
+          ))}
+        </motion.ul>
+
+        <motion.div {...surgir(1.1)} className="mt-7">
+          <Link href="/acomodacoes" className="group inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.18em] text-dourado-claro uppercase hover:text-marfim">
+            Conhecer as acomodações
+            <span aria-hidden="true" className="transition-transform duration-300 ease-[var(--ease-premium)] group-hover:translate-x-1">→</span>
+          </Link>
+        </motion.div>
+      </motion.div>
+
+      <motion.div
+        {...surgir(1.2)}
         className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-6 md:px-8 lg:absolute lg:inset-x-0 lg:bottom-10 lg:pb-0"
       >
         <BuscaRapida />

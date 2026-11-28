@@ -18,6 +18,7 @@
 
   --font-display: var(--font-marcellus), "Marcellus", Georgia, serif;
   --font-sans: var(--font-sf);
+  --font-hero: var(--font-archivo), "Archivo", var(--font-sf);
 
   --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
 }
