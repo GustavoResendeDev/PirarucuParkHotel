@@ -95,3 +95,15 @@ export const IconeSeta = ({ className = "" }: P) => (
     <path d="M5 12h14M13 6l6 6-6 6" />
   </svg>
 );
+/** seta de navegação (rota no Waze) */
+export const IconeRota = ({ className = "" }: P) => (
+  <svg viewBox="0 0 48 48" className={className} aria-hidden="true" {...base} strokeWidth={2}>
+    <path d="M40 8L8 22l14 4 4 14z" />
+  </svg>
+);
+/** mapa dobrado (Google Maps) */
+export const IconeMapa = ({ className = "" }: P) => (
+  <svg viewBox="0 0 48 48" className={className} aria-hidden="true" {...base} strokeWidth={2}>
+    <path d="M6 12l12-4 12 4 12-4v28l-12 4-12-4-12 4z" /><path d="M18 8v28" /><path d="M30 12v28" />
+  </svg>
+);

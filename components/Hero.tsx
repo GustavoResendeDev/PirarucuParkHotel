@@ -36,7 +36,7 @@ export function Hero() {
   });
 
   return (
-    <section ref={ref} className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-verde-noite text-marfim lg:min-h-[max(100svh,760px)]">
+    <section ref={ref} id="inicio" tabIndex={-1} aria-label="Início" className="relative isolate outline-none flex min-h-[100svh] flex-col overflow-hidden bg-verde-noite text-marfim lg:min-h-[max(100svh,760px)]">
       <motion.div style={{ y: yFoto }} className="absolute inset-0 -z-10">
         <ShaderFoto
           src="/fotos/fachada-lago.webp"
@@ -44,7 +44,7 @@ export function Hero() {
           foco={[0.5, 0.5]}
           linhaAgua={0.86}
           parallax={0.5}
-          liquido={1}
+          liquido={0} /* foto de dia: a água ondula só no lago (abaixo da linhaAgua), o prédio fica reto */
           prioridade
           className="size-full"
         />
@@ -94,7 +94,7 @@ export function Hero() {
         </motion.ul>
 
         <motion.div {...surgir(1.1)} className="mt-7">
-          <Link href="/acomodacoes" className="group inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.18em] text-dourado-claro uppercase hover:text-marfim">
+          <Link href="/acomodacoes" className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-verde-noite/55 px-5 text-[12px] font-medium tracking-[0.18em] text-marfim uppercase backdrop-blur-md transition-colors hover:bg-verde-noite/75 hover:text-dourado-claro">
             Conhecer as acomodações
             <span aria-hidden="true" className="transition-transform duration-300 ease-[var(--ease-premium)] group-hover:translate-x-1">→</span>
           </Link>

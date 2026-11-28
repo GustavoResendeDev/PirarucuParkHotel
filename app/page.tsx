@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Hero } from "@/components/Hero";
 import { Faq } from "@/components/Faq";
+import { BotoesRota } from "@/components/BotoesRota";
 import { Foto } from "@/components/Foto";
 import { Parallax, Reveal } from "@/components/Motion";
 import { ShaderFoto } from "@/components/ShaderFoto";
@@ -9,7 +10,7 @@ import { GaleriaRolo } from "@/components/GaleriaRolo";
 import { TextoFluido } from "@/components/TextoFluido";
 import { VideoDrone } from "@/components/VideoDrone";
 import { IconeBanheira, IconeCafe, IconeCama, IconeLago, IconePesca, IconePiscina, IconeSemBebida } from "@/components/Icones";
-import { ACOMODACOES, HOTEL, PESCA } from "@/lib/data";
+import { ACOMODACOES, HOTEL, PESCA, ROTAS } from "@/lib/data";
 import { aPartirDe, brl } from "@/lib/reserva";
 
 const DIFERENCIAIS = [
@@ -129,32 +130,57 @@ export default function Home() {
       {/* Galeria em rolo de filme */}
       <GaleriaRolo />
 
-      {/* Como chegar + dúvidas */}
-      <section id="localizacao" className="scroll-mt-20 bg-marfim py-24 md:py-32">
-        <div className="mx-auto grid max-w-7xl gap-14 px-5 md:px-8 lg:grid-cols-2 lg:gap-20">
-          <div>
-            <h2 className="font-display text-[clamp(2rem,4vw,3rem)] leading-[1.1] text-verde"><TextoFluido texto="Como chegar" /></h2>
-            <p className="mt-4 max-w-md text-verde/75">{HOTEL.endereco}, {HOTEL.cidade} ({HOTEL.uf}), a {HOTEL.distancia}. Check-in a partir das {HOTEL.checkin} e check-out até as {HOTEL.checkout}.</p>
-            <div className="mt-8 aspect-[4/3] overflow-hidden rounded-xl border border-verde/10 bg-creme">
-              <iframe
-                title={`Mapa de ${HOTEL.cidade}`}
-                src={`https://www.google.com/maps?q=${encodeURIComponent(HOTEL.mapsQuery)}&output=embed`}
-                className="size-full grayscale-[.5] sepia-[.2]"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
-            <div className="mt-6 flex items-start gap-4 rounded-xl bg-verde p-5 text-[15px] text-marfim/85">
-              <IconeSemBebida className="size-8 shrink-0 text-dourado" />
+      {/* Como chegar: endereço, rotas e mapa */}
+      <section id="localizacao" className="scroll-mt-20 bg-marfim py-24 md:py-32" aria-labelledby="titulo-localizacao">
+        <div className="mx-auto grid max-w-7xl gap-12 px-5 md:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-16">
+          <div className="flex flex-col">
+            <h2 id="titulo-localizacao" className="font-display text-[clamp(2rem,4vw,3rem)] leading-[1.1] text-verde"><TextoFluido texto="Como chegar" /></h2>
+            <address className="mt-6 text-[clamp(1.15rem,1.6vw,1.35rem)] leading-snug text-verde not-italic">
+              {HOTEL.endereco}
+              <br />
+              {HOTEL.cidade}, {HOTEL.uf === "GO" ? "Goiás" : HOTEL.uf}
+            </address>
+            <p className="mt-2 text-[15px] text-verde/75">A {HOTEL.distancia}, com estacionamento no hotel.</p>
+
+            <BotoesRota className="mt-8" />
+
+            <dl className="mt-10 grid grid-cols-2 border-t border-verde/15 text-verde">
+              <div className="border-r border-verde/15 py-5 pr-4">
+                <dt className="text-[13px] text-verde/70">Check-in</dt>
+                <dd className="font-display mt-1 text-xl sm:text-2xl">a partir das {HOTEL.checkin}</dd>
+              </div>
+              <div className="py-5 pl-5">
+                <dt className="text-[13px] text-verde/70">Check-out</dt>
+                <dd className="font-display mt-1 text-xl sm:text-2xl">até as {HOTEL.checkout}</dd>
+              </div>
+            </dl>
+
+            <div className="mt-8 flex items-start gap-4 border-l-2 border-dourado pt-1 pl-4 text-[14px] leading-relaxed text-verde/80">
+              <IconeSemBebida className="size-7 shrink-0 text-dourado-escuro" />
               <p>Não é permitida a entrada de bebidas externas. Para trazer algo específico, como champanhe ou vinho, consulte a gerência antes.</p>
             </div>
           </div>
-          <div>
-            <h2 className="font-display text-[clamp(2rem,4vw,3rem)] leading-[1.1] text-verde"><TextoFluido texto="Antes de reservar" /></h2>
-            <div className="mt-8">
-              <Faq />
-            </div>
+
+          <div className="relative min-h-[340px] overflow-hidden rounded-xl border border-verde/10 bg-creme max-lg:aspect-[4/3] lg:min-h-[560px]">
+            <iframe
+              title={`Mapa com a localização do ${HOTEL.nome}`}
+              src={ROTAS.mapaEmbed}
+              className="absolute inset-0 size-full grayscale-[.5] sepia-[.2]"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
           </div>
+        </div>
+      </section>
+
+      {/* Dúvidas antes de reservar */}
+      <section className="bg-marfim pb-24 md:pb-32" aria-labelledby="titulo-duvidas">
+        <div className="mx-auto grid max-w-7xl gap-10 border-t border-verde/15 px-5 pt-16 md:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:pt-20">
+          <div>
+            <h2 id="titulo-duvidas" className="font-display text-[clamp(2rem,4vw,3rem)] leading-[1.1] text-verde"><TextoFluido texto="Antes de reservar" /></h2>
+            <p className="mt-4 max-w-sm text-verde/75">Regras, horários e o que está incluso, para fechar a estadia sem surpresa.</p>
+          </div>
+          <Faq />
         </div>
       </section>
 

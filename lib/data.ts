@@ -31,6 +31,18 @@ export const HOTEL = {
 };
 
 /**
+ * Rotas até o hotel. No celular, os links abrem o app (Waze ou Google Maps) já com a rota;
+ * no computador abrem o site de cada um. Usam a busca pelo nome do hotel: quando houver as
+ * coordenadas exatas da entrada, troque por `ll=lat,lng` (Waze) e `destination=lat,lng` (Maps).
+ */
+const destino = encodeURIComponent(HOTEL.mapsQuery);
+export const ROTAS = {
+  waze: `https://waze.com/ul?q=${destino}&navigate=yes`,
+  googleMaps: `https://www.google.com/maps/dir/?api=1&destination=${destino}`,
+  mapaEmbed: `https://www.google.com/maps?q=${destino}&output=embed`,
+};
+
+/**
  * Feriados nacionais em que vale o mínimo de diárias.
  * A confirmar com o hotel: feriados locais e datas de alta temporada.
  */
