@@ -2,15 +2,14 @@
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { HOTEL, PESCA } from "@/lib/data";
-import { brl } from "@/lib/reserva";
+import { HOTEL } from "@/lib/data";
 import { BuscaRapida } from "./BuscaRapida";
 import { ShaderFoto } from "./ShaderFoto";
 import { TextoFluido } from "./TextoFluido";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-const DESTAQUES = ["Café da manhã incluso", "Piscinas aquecidas 24h", `Pesca esportiva · ${brl(PESCA.preco)}`];
+const DESTAQUES = ["Café da manhã", "Piscina aquecida", "Pesca esportiva"];
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -58,10 +57,8 @@ export function Hero() {
         style={{ y: yTexto, opacity: opTexto }}
         className="mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center px-4 pt-28 pb-8 text-center md:px-8 lg:pt-24 lg:pb-52"
       >
-        <motion.p {...surgir(0.1)} className="flex items-center gap-3 text-[11px] font-medium tracking-[0.24em] text-marfim/90 uppercase [text-shadow:0_1px_12px_rgba(0,0,0,.35)] sm:text-[12px] sm:tracking-[0.32em]">
-          <span className="h-px w-6 bg-dourado sm:w-10" />
+        <motion.p {...surgir(0.1)} className="text-[11px] font-medium tracking-[0.24em] text-marfim/90 uppercase [text-shadow:0_1px_12px_rgba(0,0,0,.35)] sm:text-[12px] sm:tracking-[0.32em]">
           {HOTEL.cidade} · Goiás
-          <span className="h-px w-6 bg-dourado sm:w-10" />
         </motion.p>
 
         <h1 className="font-hero mt-4 [text-shadow:0_2px_40px_rgba(0,0,0,.28)]">
@@ -70,24 +67,25 @@ export function Hero() {
             ativo={ativo}
             atraso={150}
             passo={45}
-            className="block text-[clamp(3.6rem,16.5vw,13.5rem)] leading-[0.86] font-[250] tracking-[-0.035em] [font-stretch:95%]"
+            className="block text-[clamp(3.4rem,15vw,12.5rem)] leading-[0.86] tracking-[0.01em]"
           />
           <TextoFluido
             texto="PARK HOTEL"
             ativo={ativo}
             atraso={650}
             passo={30}
-            className="mt-[0.35em] block text-[clamp(1.2rem,3.4vw,2.9rem)] leading-none font-[680] tracking-[0.12em] [font-stretch:105%]"
+            className="font-logo-sub -mt-[0.1em] block pl-[0.42em] text-[clamp(1rem,2.9vw,2.4rem)] leading-none font-light tracking-[0.42em]"
           />
         </h1>
 
         <motion.p {...surgir(0.9)} className="mt-6 max-w-xl text-[15px] leading-relaxed text-marfim/90 [text-shadow:0_1px_14px_rgba(0,0,0,.45)] md:text-lg">
-          Hotel e pesqueiro à beira do lago, a {HOTEL.distancia}.
+          Hotel e pesqueiro à beira do lago.
         </motion.p>
 
-        <motion.ul {...surgir(1)} className="mt-6 flex flex-wrap justify-center gap-2">
-          {DESTAQUES.map((d) => (
-            <li key={d} className="rounded-full border border-marfim/25 bg-verde-noite/35 px-3.5 py-1.5 text-[11px] font-medium tracking-[0.14em] text-marfim uppercase backdrop-blur-md sm:text-[12px]">
+        <motion.ul {...surgir(1)} className="mt-4 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-[10.5px] font-medium tracking-[0.06em] min-[400px]:tracking-[0.12em] sm:gap-x-3 sm:text-[13px] sm:tracking-[0.18em] text-marfim/90 uppercase [text-shadow:0_1px_12px_rgba(0,0,0,.45)] sm:text-[13px]">
+          {DESTAQUES.map((d, i) => (
+            <li key={d} className="flex items-center gap-1.5 sm:gap-3">
+              {i > 0 && <span aria-hidden="true" className="text-dourado">·</span>}
               {d}
             </li>
           ))}

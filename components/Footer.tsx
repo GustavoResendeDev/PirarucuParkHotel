@@ -123,7 +123,7 @@ export function Footer() {
 
       {/* o nome do hotel, como na hero, cortado na base */}
       <div aria-hidden="true" className="pointer-events-none relative overflow-hidden select-none">
-        <p className="font-hero translate-y-[18%] text-center text-[min(17.5vw,17rem)] leading-[0.8] font-[250] tracking-[-0.035em] text-marfim/[0.07] [font-stretch:95%]">PIRARUCU</p>
+        <p className="font-hero translate-y-[18%] text-center text-[min(16vw,16rem)] leading-[0.8] tracking-[0.01em] text-marfim/[0.07]">PIRARUCU</p>
       </div>
 
       <div className="relative border-t border-marfim/10">

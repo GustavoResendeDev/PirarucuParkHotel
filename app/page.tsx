@@ -132,7 +132,7 @@ export default function Home() {
 
       {/* Como chegar: endereço, rotas e mapa */}
       <section id="localizacao" className="scroll-mt-20 bg-marfim py-24 md:py-32" aria-labelledby="titulo-localizacao">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 md:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-16">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 md:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-16">
           <div className="flex flex-col">
             <h2 id="titulo-localizacao" className="font-display text-[clamp(2rem,4vw,3rem)] leading-[1.1] text-verde"><TextoFluido texto="Como chegar" /></h2>
             <address className="mt-6 text-[clamp(1.15rem,1.6vw,1.35rem)] leading-snug text-verde not-italic">
@@ -161,7 +161,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative min-h-[340px] overflow-hidden rounded-xl border border-verde/10 bg-creme max-lg:aspect-[4/3] lg:min-h-[560px]">
+          <div className="relative w-full overflow-hidden rounded-xl border border-verde/10 bg-creme max-lg:aspect-[4/3] lg:min-h-[560px]">
             <iframe
               title={`Mapa com a localização do ${HOTEL.nome}`}
               src={ROTAS.mapaEmbed}
@@ -175,8 +175,8 @@ export default function Home() {
 
       {/* Dúvidas antes de reservar */}
       <section className="bg-marfim pb-24 md:pb-32" aria-labelledby="titulo-duvidas">
-        <div className="mx-auto grid max-w-7xl gap-10 border-t border-verde/15 px-5 pt-16 md:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:pt-20">
-          <div>
+        <div className="mx-auto max-w-7xl border-t border-verde/15 px-5 pt-16 md:px-8 lg:pt-20">
+          <div className="mb-10 lg:mb-12">
             <h2 id="titulo-duvidas" className="font-display text-[clamp(2rem,4vw,3rem)] leading-[1.1] text-verde"><TextoFluido texto="Antes de reservar" /></h2>
             <p className="mt-4 max-w-sm text-verde/75">Regras, horários e o que está incluso, para fechar a estadia sem surpresa.</p>
           </div>

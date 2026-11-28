@@ -18,7 +18,9 @@
 
   --font-display: var(--font-marcellus), "Marcellus", Georgia, serif;
   --font-sans: var(--font-sf);
-  --font-hero: var(--font-archivo), "Archivo", var(--font-sf);
+  /* o nome como no logo: PIRARUCU em Marcellus, PARK HOTEL em sem serifa fina */
+  --font-hero: var(--font-marcellus), "Marcellus", Georgia, serif;
+  --font-logo-sub: var(--font-jost), "Jost", var(--font-sf);
 
   --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
 }
