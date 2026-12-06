@@ -47,6 +47,8 @@ export function Header() {
   });
 
   const sobreVerde = escuroNoTopo || solido || aberto;
+  // a página da pesca é do Clube de Pesca Recanto do Pirarucu, que tem a identidade em azul
+  const fundoSolido = path?.startsWith("/pesca") ? "bg-azul/90" : "bg-verde/90";
 
   return (
     <>
@@ -54,7 +56,7 @@ export function Header() {
         animate={{ y: oculto ? "-110%" : "0%" }}
         transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
         className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${sobreVerde ? "text-marfim" : "text-verde"} ${
-          solido && !aberto ? "bg-verde/90 shadow-[0_1px_0_rgba(200,178,138,.2)] backdrop-blur-xl" : ""
+          solido && !aberto ? `${fundoSolido} shadow-[0_1px_0_rgba(200,178,138,.2)] backdrop-blur-xl` : ""
         }`}
       >
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 md:px-8">

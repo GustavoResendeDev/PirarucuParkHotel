@@ -1,4 +1,4 @@
-import { ACOMODACOES, DAY_USE, FERIADOS, HOTEL, PESCA, type Acomodacao } from "./data";
+import { ACOMODACOES, DAY_USE, FERIADOS, HOTEL, PESCA, type Acomodacao, type OpcaoDayUse } from "./data";
 
 export const brl = (v: number) =>
   v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
@@ -175,14 +175,31 @@ export function mensagemWhatsApp(p: Pedido) {
 
 export const waLink = (texto: string) => `https://wa.me/${HOTEL.whatsapp}?text=${encodeURIComponent(texto)}`;
 
-export function mensagemDayUse(data: string, pessoas: number) {
+export function mensagemDayUse(data: string, pessoas: number, opcoes: readonly OpcaoDayUse[]) {
+  const escolhidas = DAY_USE.opcoes.filter((o) => opcoes.includes(o.id));
+  const porPessoa = escolhidas.reduce((s, o) => s + o.preco, 0);
   return [
-    `Olá! Quero fazer um day use na área das piscinas do ${HOTEL.nome}.`,
+    `Olá! Quero fazer um day use no ${HOTEL.nome}.`,
     "",
     `Data: ${fmtData(data)}`,
     `Pessoas: ${pessoas}`,
-    `Valor estimado: ${pessoas} × ${brl(DAY_USE.preco)} = ${brl(pessoas * DAY_USE.preco)}`,
+    ...escolhidas.map((o) => `• ${o.nome}: ${pessoas} × ${brl(o.preco)} = ${brl(pessoas * o.preco)}`),
+    `Valor estimado: ${brl(pessoas * porPessoa)}`,
     "",
     "Pode confirmar se há vaga? Obrigado!",
+  ].join("\n");
+}
+
+export function mensagemPesqueiro(data: string, pessoas: number, varas: number) {
+  const total = pessoas * PESCA.dayUse.preco + varas * PESCA.aluguelVara;
+  return [
+    `Olá! Quero fazer um day use de pesca no ${PESCA.nome}.`,
+    "",
+    `Data: ${fmtData(data)}`,
+    `Pescadores: ${pessoas} × ${brl(PESCA.dayUse.preco)} = ${brl(pessoas * PESCA.dayUse.preco)}`,
+    varas > 0 ? `Aluguel de vara: ${varas} × ${brl(PESCA.aluguelVara)} = ${brl(varas * PESCA.aluguelVara)}` : "Vou levar minha vara.",
+    `Valor estimado: ${brl(total)}`,
+    "",
+    "Pode confirmar? Obrigado!",
   ].join("\n");
 }

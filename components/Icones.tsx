@@ -107,3 +107,19 @@ export const IconeMapa = ({ className = "" }: P) => (
     <path d="M6 12l12-4 12 4 12-4v28l-12 4-12-4-12 4z" /><path d="M18 8v28" /><path d="M30 12v28" />
   </svg>
 );
+export const IconeIsca = ({ className = "" }: P) => (
+  <svg viewBox="0 0 48 48" className={className} aria-hidden="true" {...base}>
+    <path d="M24 6v22a8 8 0 0 1-16 0v-3l4 3" /><circle cx="24" cy="6" r="1.6" /><path d="M30 30c3-3 6-3 9 0s6 3 9 0" /><path d="M28 38c3-3 6-3 9 0" />
+  </svg>
+);
+export const IconeSuporteVara = ({ className = "" }: P) => (
+  <svg viewBox="0 0 48 48" className={className} aria-hidden="true" {...base}>
+    <path d="M10 42h28" /><path d="M16 42V26M32 42V26" /><path d="M12 26h8M28 26h8" /><path d="M6 36L44 8" /><path d="M14 30l4-3" />
+  </svg>
+);
+/** Duas varas cruzadas, o ornamento das artes do pesqueiro. */
+export const VarasCruzadas = ({ className = "" }: P) => (
+  <svg viewBox="0 0 120 50" className={className} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+    <path d="M8 46L112 4M112 46L8 4" /><path d="M24 39.5l-2-4M96 39.5l2-4M44 31.5l-1.5-3M76 31.5l1.5-3" /><circle cx="14" cy="43.5" r="2" /><circle cx="106" cy="43.5" r="2" />
+  </svg>
+);

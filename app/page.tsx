@@ -8,6 +8,7 @@ import { CabecalhoSecao } from "@/components/Secao";
 import { GaleriaRolo } from "@/components/GaleriaRolo";
 import { TextoFluido } from "@/components/TextoFluido";
 import { VideoDrone } from "@/components/VideoDrone";
+import { SecaoDayUse } from "@/components/SecaoDayUse";
 import { IconeBanheira, IconeCafe, IconeCama, IconeLago, IconePesca, IconePiscina, IconeSemBebida } from "@/components/Icones";
 import { ACOMODACOES, HOTEL, PESCA, ROTAS } from "@/lib/data";
 import { aPartirDe, brl } from "@/lib/reserva";
@@ -27,7 +28,7 @@ const RESUMO: Record<string, string> = {
 };
 
 const EXPERIENCIAS = [
-  { Icone: IconePesca, src: "/fotos/lago-noite.webp", alt: "O hotel visto do outro lado do lago, à noite", nome: "Pesca esportiva", texto: "Pesque de madrugada, ao nascer do sol ou depois do jantar.", href: "/pesca" },
+  { Icone: IconePesca, src: "/fotos/lago-noite.webp", alt: "O hotel visto do outro lado do lago, à noite", nome: "Pesca esportiva", texto: "No pesqueiro Recanto do Pirarucu: 24 horas para hóspedes, day use para visitantes.", href: "/pesca", pesqueiro: true },
   { Icone: IconeBanheira, src: "/fotos/deluxe-banheira-003.webp", alt: "Banheira com vista para o lago ao entardecer", nome: "Banheira com vista", texto: "Relaxe com o lago na janela no flat com banheira.", href: "/acomodacoes/deluxe-banheira" },
   { Icone: IconeLago, src: "/fotos/executivo-triplo-por-do-sol.webp", alt: "Quarto Executivo com o pôr do sol entrando pela porta da varanda", nome: "Pôr do sol no quarto", texto: "Janelas amplas voltadas para o fim de tarde goiano.", href: "/acomodacoes/executivo" },
   { Icone: IconeCafe, src: "/fotos/cafe-001.webp", alt: "Mesa do café da manhã com melancia, mamão, melão e pães", nome: "Café da manhã", texto: "Frutas, pães, bolos e sucos, incluso em toda diária.", href: "/acomodacoes" },
@@ -101,14 +102,18 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <CabecalhoSecao titulo="Experiências para viver aqui" claro />
           <div className="mt-14 grid gap-x-5 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-            {EXPERIENCIAS.map(({ Icone, src, alt, nome, texto, href }, i) => (
+            {EXPERIENCIAS.map(({ Icone, src, alt, nome, texto, href, pesqueiro }, i) => (
               <Reveal key={nome} delay={i * 0.08} y={32}>
                 <Link href={href} className="group block text-center">
                   <div className="relative">
                     <Parallax distancia={26} className="aspect-[4/3] rounded-xl sm:aspect-[5/4]">
                       <Foto src={src} alt={alt} className="size-full transition-transform duration-500 ease-[var(--ease-premium)] group-hover:scale-[1.03]" />
                     </Parallax>
-                    <span className="absolute bottom-0 left-1/2 grid size-16 -translate-x-1/2 translate-y-1/2 place-items-center rounded-full border border-dourado/40 bg-marfim text-verde shadow-[0_8px_24px_-8px_rgba(27,34,29,.4)] transition-colors duration-300 group-hover:bg-verde group-hover:text-dourado">
+                    <span
+                      className={`absolute bottom-0 left-1/2 grid size-16 -translate-x-1/2 translate-y-1/2 place-items-center rounded-full border border-dourado/40 shadow-[0_8px_24px_-8px_rgba(27,34,29,.4)] transition-colors duration-300 ${
+                        pesqueiro ? "bg-azul text-dourado group-hover:bg-azul-noite" : "bg-marfim text-verde group-hover:bg-verde group-hover:text-dourado"
+                      }`}
+                    >
                       <Icone className="size-8" />
                     </span>
                   </div>
@@ -125,6 +130,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Day use: piscinas e café da manhã para quem não está hospedado */}
+      <SecaoDayUse />
 
       {/* Galeria em rolo de filme */}
       <GaleriaRolo />

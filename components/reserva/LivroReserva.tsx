@@ -700,8 +700,8 @@ const PARTES: Record<Exclude<PagId, "sumario">, (c: Ctx) => Partes> = {
       esq: (
         <>
           <ul className="shrink-0 space-y-2.5 text-[15px] text-verde/80">
-            <Item>Pesque e solte: todo peixe volta para o lago. Exclusiva para hóspedes.</Item>
-            <Item>O hotel não aluga equipamento. Traga o seu.</Item>
+            <Item>Pesque e solte, 24 horas para hóspedes, no pesqueiro Recanto do Pirarucu.</Item>
+            <Item>Não tem vara? O pesqueiro aluga por {brl(PESCA.aluguelVara)} por dia, e vende isca no local.</Item>
           </ul>
           <Prancha src="/fotos/peixe-janela.webp" alt="Escultura do pirarucu em metal dourado na parede de pedra" legenda="O pirarucu, símbolo do hotel e estrela do lago." />
           <Link href="/pesca" className="shrink-0 text-[14px] text-salvia-escura underline decoration-dourado underline-offset-4 hover:text-verde">

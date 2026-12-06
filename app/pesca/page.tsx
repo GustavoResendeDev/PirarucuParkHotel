@@ -1,56 +1,84 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DayUsePesca } from "@/components/DayUsePesca";
 import { Foto } from "@/components/Foto";
 import { Logo } from "@/components/Logo";
-import { Padrao } from "@/components/Padrao";
+import { PadraoOndas } from "@/components/Padrao";
 import { Reveal } from "@/components/Motion";
 import { TextoFluido } from "@/components/TextoFluido";
 import { TituloMarca } from "@/components/TituloMarca";
-import { IconeLago, IconePesca, IconeRelogio, IconePessoa } from "@/components/Icones";
+import { IconeIsca, IconeLago, IconePesca, IconePessoa, IconeRelogio, IconeSuporteVara, VarasCruzadas } from "@/components/Icones";
 import { HOTEL, PESCA, REGRAS_PESCA } from "@/lib/data";
 import { brl } from "@/lib/reserva";
 
 export const metadata: Metadata = {
-  title: "Pesca esportiva",
-  description: `Pesca esportiva no pesque e solte, 24 horas, exclusiva para hóspedes do ${HOTEL.nome}: ${brl(PESCA.preco)} por pessoa, por diária. Veja as regras e iscas permitidas.`,
+  title: "Pesca esportiva · Recanto do Pirarucu",
+  description: `${PESCA.nome}, ao lado do ${HOTEL.nome}: pesque e solte 24 horas para hóspedes (${brl(PESCA.preco)} por pessoa/diária) e day use para visitantes, das ${PESCA.dayUse.horario}, por ${brl(PESCA.dayUse.preco)}. Aluguel de vara por ${brl(PESCA.aluguelVara)}.`,
 };
 
 const COMO = [
-  { Icone: IconePessoa, titulo: "Só para hóspedes", texto: "O direito à pesca é exclusivo de quem está hospedado no hotel." },
-  { Icone: IconeRelogio, titulo: "24 horas", texto: "Pesque de madrugada, ao amanhecer ou depois do jantar. O horário é seu." },
-  { Icone: IconePesca, titulo: `${brl(PESCA.preco)} por pessoa`, texto: "O valor é por diária. Você escolhe quantas pessoas e quantos dias vão pescar." },
+  { Icone: IconePessoa, titulo: "Hóspedes, 24 horas", texto: `${brl(PESCA.preco)} por pessoa, por diária. Pesque de madrugada, ao amanhecer ou depois do jantar.` },
+  { Icone: IconeRelogio, titulo: `Day use, das ${PESCA.dayUse.horario}`, texto: `Para quem não está hospedado: ${brl(PESCA.dayUse.preco)} por pessoa, por dia de pesca.` },
+  { Icone: IconePesca, titulo: `Vara por ${brl(PESCA.aluguelVara)}`, texto: "Não precisa trazer nada de casa: o pesqueiro aluga vara, por dia." },
   { Icone: IconeLago, titulo: "Pesque e solte", texto: "Todo peixe volta para o lago. Para soltar o pirarucu, chame a equipe no quiosque da pesca." },
+];
+
+const ESTRUTURA = [
+  { Icone: IconePesca, nome: PESCA.estrutura[0], texto: `Vara por ${brl(PESCA.aluguelVara)} por dia.` },
+  { Icone: IconeIsca, nome: PESCA.estrutura[1], texto: "Compre na hora, sem precisar trazer." },
+  { Icone: IconeSuporteVara, nome: PESCA.estrutura[2], texto: "Deixe tudo posicionado enquanto aproveita o dia." },
 ];
 
 export default function Page() {
   return (
-    <div className="bg-verde text-marfim">
+    <div className="bg-azul text-marfim">
+      {/* Abertura */}
       <section className="relative overflow-hidden pt-40 pb-24 md:pt-48 md:pb-32">
-        <div className="absolute inset-0 opacity-35"><Foto src="/fotos/lago-noite.webp" alt="" className="size-full" prioridade /></div>
-        <div className="absolute inset-0 bg-gradient-to-b from-verde/70 via-verde/80 to-verde" />
-        <Padrao cor="#c8b28a" opacidade={0.08} className="absolute inset-0" />
+        <div className="absolute inset-0 opacity-30"><Foto src="/fotos/lago-noite.webp" alt="" className="size-full" prioridade /></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-azul/70 via-azul/85 to-azul" />
+        <PadraoOndas className="absolute inset-0" opacidade={0.5} />
         <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-5 md:px-8 lg:grid-cols-[1.2fr_1fr]">
           <div>
-            <TituloMarca as="h1" texto="PESCA" letra={1} className="text-[clamp(3rem,9vw,6.5rem)] text-dourado" corTraco="#e9dfcb" />
-            <p className="font-display mt-10 max-w-xl text-3xl leading-snug md:text-4xl">O lago fica a poucos passos do quarto, e a pesca funciona a qualquer hora para quem está hospedado.</p>
-            <Link href="/reservar" className="pressionavel mt-10 inline-flex h-14 items-center rounded-md bg-dourado px-8 text-[13px] font-medium tracking-[0.14em] uppercase text-verde-noite hover:bg-dourado-claro">
-              Incluir pesca no orçamento
-            </Link>
+            <p className="text-[13px] font-medium tracking-[0.22em] text-dourado uppercase">Clube de Pesca</p>
+            <p className="font-display mt-6 mb-4 text-3xl text-dourado-claro italic md:text-4xl">Recanto do</p>
+            <TituloMarca as="h1" texto="PIRARUCU" letra={3} className="text-[clamp(3rem,9vw,6.5rem)] text-marfim" corTraco="#c8b28a" />
+            <p className="font-display mt-8 max-w-xl text-2xl leading-snug md:text-3xl">
+              O pesqueiro ao lado do hotel. Hóspedes pescam a qualquer hora, e quem vem só passar o dia pesca no day use, das {PESCA.dayUse.horario}.
+            </p>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Link href="#day-use-pesca" className="pressionavel inline-flex h-14 items-center rounded-md bg-dourado px-8 text-[13px] font-medium tracking-[0.14em] text-azul-noite uppercase hover:bg-dourado-claro">
+                Day use de pesca
+              </Link>
+              <Link href="/reservar" className="pressionavel inline-flex h-14 items-center rounded-md border border-marfim/40 px-8 text-[13px] font-medium tracking-[0.14em] uppercase hover:border-dourado hover:text-dourado-claro">
+                Sou hóspede: incluir pesca
+              </Link>
+            </div>
           </div>
-          <div className="flex flex-col items-center gap-5 rounded-2xl border border-dourado/30 bg-verde-noite/40 p-10 text-center backdrop-blur md:p-14">
-            <Logo somentePeixe className="w-44 md:w-56" />
-            <p className="font-display text-7xl text-dourado-claro md:text-8xl">{brl(PESCA.preco)}</p>
-            <p className="text-marfim/75">por pessoa, por diária, com direito a pescar 24 horas</p>
+          <div className="flex flex-col items-center gap-6 rounded-2xl border border-dourado/30 bg-azul-noite/45 p-10 text-center backdrop-blur md:p-12">
+            <Logo somentePeixe className="w-44 md:w-52" />
+            <dl className="grid w-full grid-cols-2 divide-x divide-dourado/25">
+              <div className="px-3">
+                <dt className="text-[12px] tracking-[0.16em] text-dourado uppercase">Hóspedes</dt>
+                <dd className="font-display mt-2 text-5xl text-dourado-claro md:text-6xl">{brl(PESCA.preco)}</dd>
+                <dd className="mt-2 text-[14px] text-marfim/75">por pessoa/diária, 24 horas</dd>
+              </div>
+              <div className="px-3">
+                <dt className="text-[12px] tracking-[0.16em] text-dourado uppercase">Day use</dt>
+                <dd className="font-display mt-2 text-5xl text-dourado-claro md:text-6xl">{brl(PESCA.dayUse.preco)}</dd>
+                <dd className="mt-2 text-[14px] text-marfim/75">por pessoa, das {PESCA.dayUse.horario}</dd>
+              </div>
+            </dl>
           </div>
         </div>
       </section>
 
-      <section className="bg-verde-escuro py-24 md:py-32">
+      {/* Como funciona */}
+      <section className="bg-azul-escuro py-24 md:py-32">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <h2 className="font-display text-4xl md:text-5xl"><TextoFluido texto="Como funciona" /></h2>
           <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-dourado/15 bg-dourado/15 sm:grid-cols-2 lg:grid-cols-4">
             {COMO.map(({ Icone, titulo, texto }) => (
-              <li key={titulo} className="bg-verde-escuro p-8">
+              <li key={titulo} className="bg-azul-escuro p-8">
                 <Icone className="size-11 text-dourado" />
                 <h3 className="font-display mt-7 text-2xl">{titulo}</h3>
                 <p className="mt-2 text-[15px] text-marfim/70">{texto}</p>
@@ -59,12 +87,54 @@ export default function Page() {
           </ul>
           <Reveal className="mt-10 rounded-2xl border border-dourado/15 p-6 text-[15px] text-marfim/75 md:p-8">
             <p>
-              Exemplo: um casal em 2 diárias, com as duas pessoas pescando, soma {brl(PESCA.preco * 4)} de pesca ao valor da hospedagem. No orçamento você ajusta quantas pessoas e quantos dias.
+              Exemplo para hóspedes: um casal em 2 diárias, com as duas pessoas pescando, soma {brl(PESCA.preco * 4)} de pesca ao valor da hospedagem. No orçamento você ajusta quantas pessoas e quantos dias.
             </p>
           </Reveal>
         </div>
       </section>
 
+      {/* Aluguel e estrutura, no tom da arte do pesqueiro */}
+      <section className="relative overflow-hidden py-24 md:py-32">
+        <PadraoOndas className="absolute inset-0" opacidade={0.45} />
+        <div className="relative mx-auto max-w-5xl px-5 text-center md:px-8">
+          <VarasCruzadas className="mx-auto w-28 text-dourado" />
+          <p className="font-display mt-8 text-2xl tracking-[0.06em] text-marfim/85 uppercase md:text-3xl">Você não tem vara?</p>
+          <h2 className="font-display mt-2 text-[clamp(2.6rem,7vw,5rem)] leading-none tracking-[0.04em] uppercase">A gente aluga.</h2>
+          <p className="mx-auto mt-6 max-w-xl text-marfim/80">
+            Não precisa trazer nada de casa. No {PESCA.nomeCurto} você aluga vara, encontra isca à venda e ainda tem suporte para deixar tudo posicionado enquanto aproveita o dia.
+          </p>
+          <ul className="mt-14 grid gap-6 text-left sm:grid-cols-3">
+            {ESTRUTURA.map(({ Icone, nome, texto }, i) => (
+              <li key={nome}>
+                <Reveal delay={i * 0.08} y={24} className="h-full rounded-2xl border border-dourado/20 bg-azul-noite/40 p-7">
+                  <Icone className="size-14 text-dourado" />
+                  <h3 className="mt-5 text-[17px] text-marfim">{nome}</h3>
+                  <p className="mt-1 text-[15px] text-marfim/70">{texto}</p>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-12 text-marfim/75">
+            Valor do aluguel: <span className="font-display text-4xl text-dourado-claro">{brl(PESCA.aluguelVara)}</span> por dia
+          </p>
+        </div>
+      </section>
+
+      {/* Day use para visitantes */}
+      <section id="day-use-pesca" className="scroll-mt-20 bg-azul-escuro" aria-labelledby="titulo-day-use-pesca">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 md:px-8 md:py-24 lg:grid-cols-[1fr_1.3fr]">
+          <div>
+            <IconePesca className="size-11 text-dourado" />
+            <h2 id="titulo-day-use-pesca" className="font-display mt-6 text-4xl md:text-5xl">Day use de pesca</h2>
+            <p className="mt-4 max-w-md text-marfim/75">
+              Não vai se hospedar? Venha pescar das {PESCA.dayUse.horario} por {brl(PESCA.dayUse.preco)} por pessoa. Escolha a data, quantas pessoas vão pescar e quantas varas quer alugar, e mande para a gente pelo WhatsApp.
+            </p>
+          </div>
+          <DayUsePesca />
+        </div>
+      </section>
+
+      {/* Regras */}
       <section className="py-24 md:py-28">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <h2 className="font-display text-4xl md:text-5xl"><TextoFluido texto="Regras da pesca" /></h2>
@@ -90,9 +160,9 @@ export default function Page() {
 
       <section className="border-t border-dourado/15 py-16">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-5 md:px-8">
-          <p className="text-marfim/75">Conheça também o clube de pesca Recanto do Pirarucu.</p>
+          <p className="text-marfim/75">Acompanhe o {PESCA.nome} no Instagram.</p>
           <a href={HOTEL.instagramPesqueiro} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center text-[15px] text-dourado-claro underline decoration-dourado underline-offset-8 hover:decoration-2">
-            Recanto do Pirarucu no Instagram
+            @clubedepescarecantodopirarucu
           </a>
         </div>
       </section>

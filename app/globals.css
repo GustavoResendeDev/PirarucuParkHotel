@@ -16,6 +16,13 @@
   --color-dourado-escuro: #75633f;
   --color-marfim: #f1f5ef;
 
+  /* Clube de Pesca Recanto do Pirarucu: o azul-marinho da arte do pesqueiro, com o mesmo dourado */
+  --color-azul-noite: #161b3d;
+  --color-azul-escuro: #1d2450;
+  --color-azul: #272f5e;
+  --color-azul-claro: #36407a;
+  --color-azul-nevoa: #aeb6d9;
+
   --font-display: var(--font-marcellus), "Marcellus", Georgia, serif;
   --font-sans: var(--font-sf);
   /* o nome como no logo: PIRARUCU em Marcellus, PARK HOTEL em sem serifa fina */

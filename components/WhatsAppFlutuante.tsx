@@ -21,7 +21,7 @@ export function WhatsAppFlutuante() {
   useMotionValueEvent(scrollY, "change", (y) => setVis(y > window.innerHeight * 0.6));
   const texto =
     path?.startsWith("/pesca")
-      ? "Olá! Vi o site e quero saber mais sobre a pesca esportiva para hóspedes."
+      ? "Olá! Vi o site e quero saber mais sobre a pesca no Recanto do Pirarucu."
       : path?.startsWith("/acomodacoes")
         ? "Olá! Vi as acomodações no site e gostaria de tirar uma dúvida."
         : `Olá! Vi o site do ${HOTEL.nome} e gostaria de informações sobre hospedagem.`;

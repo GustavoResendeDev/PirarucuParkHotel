@@ -17,3 +17,19 @@ export function Padrao({ className = "", cor = "#c8b28a", opacidade = 1 }: { cla
     </svg>
   );
 }
+
+/** Ondas finas do Clube de Pesca Recanto do Pirarucu, como no fundo das artes do pesqueiro. */
+export function PadraoOndas({ className = "", cor = "#36407a", opacidade = 1 }: { className?: string; cor?: string; opacidade?: number }) {
+  const id = `po-${cor.replace("#", "")}`;
+  return (
+    <svg aria-hidden="true" className={className} width="100%" height="100%" style={{ opacity: opacidade }}>
+      <defs>
+        <pattern id={id} width="64" height="22" patternUnits="userSpaceOnUse">
+          <path d="M0 6c8-5 24-5 32 0s24 5 32 0" fill="none" stroke={cor} strokeWidth="1.4" />
+          <path d="M-32 17c8-5 24-5 32 0s24 5 32 0 24-5 32 0 24 5 32 0" fill="none" stroke={cor} strokeWidth="1.4" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill={`url(#${id})`} />
+    </svg>
+  );
+}

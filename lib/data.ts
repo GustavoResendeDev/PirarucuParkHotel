@@ -133,15 +133,29 @@ export const ACOMODACOES: Acomodacao[] = [
   },
 ];
 
+/**
+ * Pesca no Clube de Pesca Recanto do Pirarucu, o pesqueiro ao lado do hotel (identidade própria, em azul).
+ * Hóspedes pescam 24 horas; quem não está hospedado pesca pelo day use do pesqueiro, das 7h às 18h30.
+ */
 export const PESCA = {
-  preco: 50,
-  descricao: "Pesque e solte, 24 horas, exclusivo para hóspedes.",
+  nome: "Clube de Pesca Recanto do Pirarucu",
+  nomeCurto: "Recanto do Pirarucu",
+  preco: 50, // hóspedes: por pessoa, por diária, 24 horas
+  descricao: "Pesque e solte, 24 horas para hóspedes.",
+  dayUse: { preco: 50, horario: "7h às 18h30" }, // visitantes: por pessoa, por dia
+  aluguelVara: 20, // por vara, por dia
+  estrutura: ["Aluguel de equipamentos", "Iscas à venda no local", "Suportes para varas"],
 };
 
+/** Day use para quem não está hospedado: cada opção é cobrada por pessoa e dá para combinar as duas. */
 export const DAY_USE = {
-  preco: 30,
-  descricao: "Para quem não está hospedado: um dia na área das piscinas.",
-};
+  opcoes: [
+    { id: "piscinas", nome: "Piscinas", preco: 30, texto: "Um dia nas piscinas aquecidas, com o lago ao lado." },
+    { id: "cafe", nome: "Café da manhã", preco: 30, texto: "Frutas, pães, bolos e sucos para começar bem o dia." },
+  ],
+} as const;
+
+export type OpcaoDayUse = (typeof DAY_USE.opcoes)[number]["id"];
 
 export const REGRAS_PESCA = {
   iscasPermitidas: ["Guelra e cabeça de tilápia", "Tilapinhas vivas (pegas no barranco)", "Salsicha", "Massas", "Ração para ceva"],
@@ -149,9 +163,9 @@ export const REGRAS_PESCA = {
   equipamentosProibidos: ["Linha multifilamento", "Anzol com fisga"],
   avisos: [
     "Todo peixe é devolvido ao lago: aqui a pesca é pesque e solte.",
-    "Você pode trazer as suas iscas, dentro das permitidas.",
+    "Você pode trazer as suas iscas, dentro das permitidas, ou comprar no pesqueiro.",
     "Para manusear e soltar o pirarucu, chame a equipe no quiosque da pesca.",
-    "O hotel não empresta nem aluga vara, isca ou equipamento. Traga o seu.",
+    "Não tem vara? O pesqueiro aluga por R$ 20 por dia.",
     "O hotel não se responsabiliza por perdas ou equipamentos esquecidos nos quiosques e demais áreas.",
   ],
 };
@@ -159,7 +173,7 @@ export const REGRAS_PESCA = {
 export const INCLUSOS = ["Café da manhã (7h às 9h30)", "Piscinas aquecidas, abertas 24 horas", "Estacionamento", "Wi-Fi"];
 
 export const OPCIONAIS = [
-  { nome: "Pesca esportiva", detalhe: "R$ 50 por pessoa/diária, 24 horas, exclusiva para hóspedes" },
+  { nome: "Pesca esportiva", detalhe: "R$ 50 por pessoa/diária, 24 horas para hóspedes, no Recanto do Pirarucu" },
   { nome: "Restaurante", detalhe: "Almoço, petiscos e jantar, de terça a domingo, pagos à parte no local" },
 ];
 
@@ -182,8 +196,8 @@ export const FAQ = [
   },
   { p: "Criança paga?", r: `Crianças até ${HOTEL.idadeCriancaGratis} anos não pagam. A partir de 8 anos, contam como pessoa na diária.` },
   { p: "O que está incluso na diária?", r: "Café da manhã, das 7h às 9h30, piscinas aquecidas abertas 24 horas, estacionamento e Wi-Fi." },
-  { p: "A pesca está inclusa?", r: "Não. A pesca esportiva é opcional: R$ 50 por pessoa por diária, com direito a pescar 24 horas, no sistema pesque e solte. É exclusiva para hóspedes, e o hotel não aluga equipamento." },
-  { p: "Quem não está hospedado pode passar o dia?", r: "Sim. O day use na área das piscinas custa R$ 30 por pessoa. A pesca continua exclusiva para hóspedes." },
+  { p: "A pesca está inclusa?", r: "Não. A pesca é no Clube de Pesca Recanto do Pirarucu, ao lado do hotel, e é opcional: R$ 50 por pessoa por diária, com direito a pescar 24 horas, no sistema pesque e solte. Lá você aluga vara por R$ 20 por dia e encontra isca à venda." },
+  { p: "Quem não está hospedado pode passar o dia?", r: "Sim. O day use nas piscinas custa R$ 30 por pessoa, e o café da manhã, das 7h às 9h30, também sai a R$ 30 por pessoa. Dá para combinar os dois. Para pescar, o pesqueiro Recanto do Pirarucu tem day use das 7h às 18h30, por R$ 50 por pessoa." },
   { p: "E se eu precisar cancelar ou mudar a data?", r: "A mudança de data é sem custo. Se cancelar, o valor pago vira crédito para usar em até 3 meses, exceto em feriados." },
   { p: "Posso levar bebidas ou meu pet?", r: "Não é permitida a entrada de bebidas externas. Para trazer champanhe ou vinho, peça autorização à gerência antes. Não aceitamos animais de estimação." },
   { p: "O hotel tem acessibilidade?", r: "Sim. Temos elevador e banheiro adaptado para pessoas com deficiência ou mobilidade reduzida." },
