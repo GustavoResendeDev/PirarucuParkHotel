@@ -1,23 +1,18 @@
 /**
- * Entrega do orçamento ao hotel, sem o cliente precisar mandar mensagem.
- * O destino pode ser trocado por NEXT_PUBLIC_ORCAMENTO_ENDPOINT. Se a entrega
- * falhar, o site avisa e oferece o comprovante e o WhatsApp como alternativa.
+ * Entrega do orçamento ao hotel pelo WhatsApp. O site é estático, então quem envia
+ * é o próprio cliente: no celular, a tela de compartilhar do aparelho leva a imagem
+ * do comprovante com o resumo; onde ela não aceita arquivos, abre a conversa do hotel
+ * com o resumo escrito e o comprovante é baixado para o cliente anexar.
  */
 import { ACOMODACOES, HOTEL } from "./data";
-import { brl, calcular, fmtData, hospedesTexto, type Pedido } from "./reserva";
-
-/**
- * FormSubmit (formsubmit.co) entrega o formulário no e-mail do hotel, com o PDF anexo.
- * No primeiro envio, o FormSubmit manda ao hotel um e-mail de ativação; até alguém clicar
- * em "Activate", os orçamentos ficam guardados lá (30 dias) e não chegam. Depois da ativação
- * dá para trocar o e-mail do endereço abaixo pela sequência aleatória que o FormSubmit envia.
- */
-export const ENDPOINT = process.env.NEXT_PUBLIC_ORCAMENTO_ENDPOINT || `https://formsubmit.co/ajax/${HOTEL.email}`;
+import { brl, calcular, fmtData, hospedesTexto, waLink, type Pedido } from "./reserva";
 
 export function resumoTexto(p: Pedido) {
   const { linhas, total, sinal, noites } = calcular(p);
   const ac = ACOMODACOES.find((a) => a.slug === p.acomodacao);
   return [
+    `Olá! Fiz um orçamento no site do ${HOTEL.nome}.`,
+    "",
     `Solicitação: ${p.codigo}`,
     `Nome: ${p.nome}`,
     `WhatsApp: ${p.telefone}`,
@@ -28,26 +23,31 @@ export function resumoTexto(p: Pedido) {
     `Total estimado: ${brl(total)} | Sinal ${HOTEL.sinalPercentual}%: ${brl(sinal)}`,
     p.obs ? `Observações: ${p.obs}` : "",
   ]
-    .filter(Boolean)
+    .filter((l, i) => l || i === 1)
     .join("\n");
 }
 
-export async function enviarAoHotel(p: Pedido, pdf: Blob): Promise<{ ok: boolean; motivo?: string }> {
-  const fd = new FormData();
-  fd.append("_subject", `Novo orçamento ${p.codigo} · ${p.nome}`);
-  fd.append("_template", "table");
-  fd.append("_captcha", "false");
-  fd.append("codigo", p.codigo);
-  fd.append("nome", p.nome);
-  fd.append("whatsapp", p.telefone);
-  fd.append("resumo", resumoTexto(p));
-  fd.append("attachment", new File([pdf], `orcamento-${p.codigo}.pdf`, { type: "application/pdf" }));
+export const linkWhatsApp = (p: Pedido) => waLink(resumoTexto(p));
+
+/** A tela de compartilhar do aparelho aceita mandar a imagem do comprovante? (celulares, em geral) */
+export function compartilhaArquivo(png: Blob) {
+  if (typeof navigator === "undefined" || !navigator.canShare) return false;
+  return navigator.canShare({ files: [new File([png], "orcamento.png", { type: "image/png" })] });
+}
+
+/**
+ * Abre a tela de compartilhar com a imagem e o resumo. Precisa ser chamada direto
+ * no toque do botão, sem esperas antes, ou o navegador recusa.
+ * Retorna "cancelado" se o cliente fechou a tela sem enviar.
+ */
+export async function compartilharComprovante(p: Pedido, png: Blob): Promise<"ok" | "cancelado" | "erro"> {
   try {
-    const r = await fetch(ENDPOINT, { method: "POST", body: fd, headers: { Accept: "application/json" } });
-    if (!r.ok) return { ok: false, motivo: `http-${r.status}` };
-    const j = (await r.json().catch(() => ({}))) as { success?: string | boolean; message?: string };
-    return String(j.success) === "true" ? { ok: true } : { ok: false, motivo: j.message || "recusado" };
-  } catch {
-    return { ok: false, motivo: "rede" };
+    await navigator.share({
+      files: [new File([png], `orcamento-${p.codigo}.png`, { type: "image/png" })],
+      text: resumoTexto(p),
+    });
+    return "ok";
+  } catch (e) {
+    return (e as Error)?.name === "AbortError" ? "cancelado" : "erro";
   }
 }

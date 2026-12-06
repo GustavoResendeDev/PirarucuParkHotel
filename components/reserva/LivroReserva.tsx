@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ACOMODACOES, FERIADOS, HOTEL, PESCA } from "@/lib/data";
-import { enviarAoHotel } from "@/lib/envio";
+import { compartilhaArquivo, compartilharComprovante, linkWhatsApp } from "@/lib/envio";
 import {
   addDias,
   brl,
@@ -59,7 +59,8 @@ const UNICO: PagId[] = ["sumario", "datas", "hospedes", "quarto", "pesca", "dado
 const DUPLO: PagId[] = ["sumario", "datas", "hospedes", "quarto", "pesca", "dados", "envio"];
 
 type Setter = <K extends keyof Pedido>(k: K, v: Pedido[K]) => void;
-type Estado = "editando" | "enviando" | "enviado" | "falhou";
+/** gerando: desenhando o comprovante · pronto: falta o cliente mandar no WhatsApp · enviado: abriu o WhatsApp com ele */
+type Estado = "editando" | "gerando" | "pronto" | "enviado" | "falhou";
 
 function pedidoInicial(): Pedido {
   const s = proximaSexta();
@@ -224,15 +225,14 @@ export function LivroReserva() {
     }
     if (!aceite) return setErro("Para enviar, marque que leu as condições.");
     setErro("");
-    setEstado("enviando");
+    setEstado("gerando");
     const final = { ...p, codigo: p.codigo || gerarCodigo() };
     setP(final);
     try {
       const cv = await desenharTicket(final);
       const [pdf, png] = await Promise.all([ticketPDF(cv), ticketPNG(cv)]);
       setTicket({ previa: cv.toDataURL("image/jpeg", 0.8), pdf, png });
-      const r = await enviarAoHotel(final, pdf);
-      setEstado(r.ok ? "enviado" : "falhou");
+      setEstado("pronto");
     } catch {
       setEstado("falhou");
     }
@@ -267,7 +267,7 @@ export function LivroReserva() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const ctx: Ctx = { p, set, orc, hoje, erro, aceite, setAceite, estado, ticket, enviar, novo, avancar, voltar, irPara, tDe, alcanceT, foco, setFoco, setGaleria, duplo };
+  const ctx: Ctx = { p, set, orc, hoje, erro, aceite, setAceite, estado, setEstado, ticket, enviar, novo, avancar, voltar, irPara, tDe, alcanceT, foco, setFoco, setGaleria, duplo };
 
   /* ---------- páginas ---------- */
   const conteudo = (id: PagId, lado: "esq" | "dir" | "unica"): ReactNode => {
@@ -419,6 +419,7 @@ type Ctx = {
   aceite: boolean;
   setAceite: (v: boolean) => void;
   estado: Estado;
+  setEstado: (e: Estado) => void;
   ticket: { previa: string; pdf: Blob; png: Blob } | null;
   enviar: () => void;
   novo: () => void;
@@ -769,7 +770,7 @@ const PARTES: Record<Exclude<PagId, "sumario">, (c: Ctx) => Partes> = {
   },
 
   recibo: (c) => ({ esq: <Recibo c={c} />, unica: <Recibo c={c} />, tituloEsq: "Seu orçamento", tituloUnica: "Confira o orçamento" }),
-  envio: (c) => ({ dir: <Envio c={c} />, unica: <Envio c={c} />, tituloUnica: c.ticket ? (c.estado === "enviado" ? "Orçamento enviado" : "Comprovante pronto") : "Enviar ao hotel" }),
+  envio: (c) => ({ dir: <Envio c={c} />, unica: <Envio c={c} />, tituloUnica: c.ticket ? (c.estado === "enviado" ? "Quase lá" : "Comprovante pronto") : "Enviar ao hotel" }),
 };
 
 /* ---------- peças ---------- */
@@ -1125,41 +1126,63 @@ function Recibo({ c }: { c: Ctx }) {
 
 function Envio({ c }: { c: Ctx }) {
   const { p, estado, ticket } = c;
-  if ((estado === "enviado" || estado === "falhou") && ticket) {
-    const ok = estado === "enviado";
+  if ((estado === "pronto" || estado === "enviado") && ticket) {
+    const enviado = estado === "enviado";
+    const compartilha = compartilhaArquivo(ticket.png);
+    const compartilhar = async () => {
+      const r = await compartilharComprovante(p, ticket.png);
+      if (r === "ok") c.setEstado("enviado");
+      // a tela de compartilhar falhou: segue pela conversa do hotel, com o comprovante baixado
+      else if (r === "erro") abrirConversa();
+    };
+    const abrirConversa = () => {
+      if (!compartilha) baixar(ticket.png, `orcamento-${p.codigo}.png`);
+      window.open(linkWhatsApp(p), "_blank", "noopener");
+      c.setEstado("enviado");
+    };
     return (
       <div className="flex h-full min-h-0 flex-col items-center gap-3 text-center">
-        {c.duplo && <p className="font-display text-2xl text-verde lg:text-3xl">{ok ? "Orçamento enviado ao hotel" : "Comprovante pronto"}</p>}
+        {c.duplo && <p className="font-display text-2xl text-verde lg:text-3xl">{enviado ? "Quase lá" : "Comprovante pronto"}</p>}
         <p className="max-w-sm text-[14px] text-verde/75">
-          {ok ? "A equipe já recebeu seus dados e vai falar com você pelo WhatsApp informado. Guarde o comprovante." : "Não conseguimos entregar ao hotel agora. Baixe o comprovante e mande pelo WhatsApp do hotel."}
+          {enviado
+            ? `Confira se a mensagem chegou na conversa do hotel, ${HOTEL.whatsappExibicao}. A equipe responde por lá para confirmar a disponibilidade.`
+            : compartilha
+              ? `Último passo: mande o comprovante no WhatsApp do hotel. Escolha o WhatsApp e a conversa ${HOTEL.whatsappExibicao}.`
+              : "Último passo: mande o orçamento no WhatsApp do hotel. A conversa abre com o resumo escrito; o comprovante é baixado para você anexar."}
         </p>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={ticket.previa} alt={`Comprovante do orçamento ${p.codigo}`} className="min-h-0 flex-1 rounded-sm object-contain shadow-[0_14px_30px_-14px_rgba(27,34,29,.5)]" />
         <div className="flex shrink-0 flex-wrap justify-center gap-2">
-          <button type="button" onClick={() => baixar(ticket.pdf, `orcamento-${p.codigo}.pdf`)} className={botaoPrincipal}>
+          <button
+            type="button"
+            onClick={compartilha ? compartilhar : abrirConversa}
+            className="pressionavel inline-flex h-11 cursor-pointer items-center gap-2 rounded-md bg-[#1f7a46] px-4 text-[15px] text-white hover:bg-[#1a6b3d]"
+          >
+            <IconeWhatsApp className="size-5" /> {enviado ? "Enviar de novo" : "Enviar no WhatsApp"}
+          </button>
+          <button type="button" onClick={() => baixar(ticket.pdf, `orcamento-${p.codigo}.pdf`)} className="pressionavel inline-flex h-11 cursor-pointer items-center rounded-md border border-verde/25 px-4 text-[15px] text-verde hover:bg-verde/5">
             Baixar PDF
           </button>
-          <button type="button" onClick={() => baixar(ticket.png, `orcamento-${p.codigo}.png`)} className="pressionavel inline-flex h-11 cursor-pointer items-center rounded-md border border-verde/25 px-4 text-[15px] text-verde hover:bg-verde/5">
-            Baixar imagem
-          </button>
-          {!ok && (
-            <a href={waLink(`Olá! Fiz o orçamento ${p.codigo} no site e vou enviar o comprovante.`)} target="_blank" rel="noopener" className="pressionavel inline-flex h-11 items-center gap-2 rounded-md bg-[#1f7a46] px-4 text-[15px] text-white hover:bg-[#1a6b3d]">
-              <IconeWhatsApp className="size-5" /> WhatsApp
+        </div>
+        <div className="flex shrink-0 flex-wrap justify-center gap-x-4 gap-y-1">
+          {compartilha && (
+            <a href={linkWhatsApp(p)} target="_blank" rel="noopener" onClick={() => c.setEstado("enviado")} className="text-[13px] text-verde/80 underline underline-offset-4 hover:text-verde">
+              Mandar só o texto
             </a>
           )}
+          <button type="button" onClick={c.novo} className="cursor-pointer text-[13px] text-verde/80 underline underline-offset-4 hover:text-verde">
+            Fazer outro orçamento
+          </button>
         </div>
-        <button type="button" onClick={c.novo} className="shrink-0 cursor-pointer text-[13px] text-verde/80 underline underline-offset-4 hover:text-verde">
-          Fazer outro orçamento
-        </button>
       </div>
     );
   }
-  const enviando = estado === "enviando";
+  const enviando = estado === "gerando";
   return (
     <div className="flex h-full flex-col gap-4">
       {c.duplo && <Subtitulo>Enviar ao hotel</Subtitulo>}
       <p className="text-[15px] text-verde/80">
-        O hotel recebe seu orçamento na hora, com um comprovante em PDF, e fala com você pelo WhatsApp {p.telefone || "informado"} para confirmar a disponibilidade e o sinal de {HOTEL.sinalPercentual}%.
+        O site gera o comprovante e você manda no WhatsApp do hotel. A equipe responde por lá para confirmar a disponibilidade e o sinal de {HOTEL.sinalPercentual}%.
       </p>
       <label className="flex cursor-pointer items-start gap-3 text-[14px] text-verde/85">
         <input type="checkbox" checked={c.aceite} onChange={(e) => c.setAceite(e.target.checked)} className="mt-1 size-5 shrink-0 cursor-pointer accent-[#364339]" />
@@ -1167,8 +1190,17 @@ function Envio({ c }: { c: Ctx }) {
       </label>
       <Erro c={c} />
       <button type="button" onClick={c.enviar} disabled={enviando} className={`${botaoPrincipal} h-12 w-full disabled:cursor-wait disabled:opacity-70`}>
-        {enviando ? "Enviando…" : "Enviar orçamento ao hotel"}
+        {enviando ? "Gerando comprovante…" : "Gerar comprovante"}
       </button>
+      {estado === "falhou" && (
+        <p className="text-[14px] text-verde/80">
+          Não conseguimos gerar o comprovante neste aparelho.{" "}
+          <a href={linkWhatsApp({ ...p, codigo: p.codigo || "-" })} target="_blank" rel="noopener" className="text-[#1f7a46] underline underline-offset-4">
+            Mande o orçamento em texto pelo WhatsApp
+          </a>
+          .
+        </p>
+      )}
       <div className="mt-auto flex items-center justify-between border-t border-verde/10 pt-3">
         <button type="button" onClick={c.voltar} className="pressionavel inline-flex h-11 cursor-pointer items-center rounded-md px-3 text-[14px] text-verde/80 hover:bg-verde/5">
           ← Voltar
