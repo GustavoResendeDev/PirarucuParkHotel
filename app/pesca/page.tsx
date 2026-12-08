@@ -29,6 +29,12 @@ const ESTRUTURA = [
   { Icone: IconeSuporteVara, nome: PESCA.estrutura[2], texto: "Deixe tudo posicionado enquanto aproveita o dia." },
 ];
 
+const PEIXES = [
+  { nome: "Tambaqui", texto: "Redondo, pesado e teimoso: quando encosta, parece que a vara vai junto.", foto: "/fotos/peixe-tambaqui.webp", alt: "Pescador segurando um tambaqui enorme na beira do lago" },
+  { nome: "Pirarucu", texto: "O gigante de escamas vermelhas que dá nome à casa.", foto: "/fotos/peixe-pirarucu.webp", alt: "Pescador ao lado de um pirarucu enorme deitado na grama, à beira do lago" },
+  { nome: "Pirarara", texto: "O bagre de rabo vermelho, força pura na linha.", foto: "/fotos/peixe-pirarara.webp", alt: "Pescador sorrindo com uma pirarara de rabo vermelho nos braços, à noite" },
+];
+
 const CABANA = [
   { titulo: "Sombra o dia todo", texto: "Telhado de telha colonial para pescar sem sol na cabeça, e abrigo se a chuva chegar." },
   { titulo: "Banco e bancadas", texto: "Banco para sentar entre um arremesso e outro, e duas bancadas laterais para isca, alicate e lanche." },
@@ -108,6 +114,27 @@ export default function Page() {
             </p>
             <p className="mt-4 text-marfim/80">Depois da foto, ele volta para o lago para a próxima pessoa viver a mesma história.</p>
           </div>
+        </div>
+      </section>
+
+      {/* Gigantes do lago */}
+      <section className="pb-24 md:pb-32" aria-labelledby="titulo-gigantes">
+        <div className="mx-auto max-w-7xl px-5 md:px-8">
+          <h2 id="titulo-gigantes" className="font-display text-4xl md:text-5xl"><TextoFluido texto="Gigantes do lago" /></h2>
+          <p className="mt-4 max-w-xl text-marfim/75">Alguns dos peixes que já saíram da água por aqui, antes de voltar para ela.</p>
+          <ul className="mt-12 grid gap-8 md:grid-cols-3 md:gap-6">
+            {PEIXES.map(({ nome, texto, foto, alt }, i) => (
+              <li key={nome}>
+                <Reveal delay={i * 0.08} y={28} className="group">
+                  <div className="overflow-hidden rounded-2xl">
+                    <Foto src={foto} alt={alt} className="aspect-[4/3] w-full transition-transform duration-700 ease-[var(--ease-premium)] group-hover:scale-[1.04]" />
+                  </div>
+                  <h3 className="font-display mt-5 text-3xl text-dourado-claro">{nome}</h3>
+                  <p className="mt-1.5 text-[15px] text-marfim/70">{texto}</p>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
