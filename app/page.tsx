@@ -29,7 +29,7 @@ const RESUMO: Record<string, string> = {
 };
 
 const EXPERIENCIAS = [
-  { Icone: IconePesca, src: "/fotos/lago-noite.webp", alt: "O hotel visto do outro lado do lago, à noite", nome: "Pesca esportiva", texto: "No pesqueiro Recanto do Pirarucu: 24 horas para hóspedes, day use para visitantes.", href: "/pesca", pesqueiro: true },
+  { Icone: IconePesca, src: "/fotos/pesca-pirarucu.webp", alt: "Casal dentro do lago segurando um pirarucu enorme antes de soltá-lo", nome: "Pesca esportiva", texto: "No pesqueiro Recanto do Pirarucu: 24 horas para hóspedes, day use para visitantes.", href: "/pesca", pesqueiro: true },
   { Icone: IconeBanheira, src: "/fotos/deluxe-banheira-003.webp", alt: "Banheira com vista para o lago ao entardecer", nome: "Banheira com vista", texto: "Relaxe com o lago na janela no flat com banheira.", href: "/acomodacoes/deluxe-banheira" },
   { Icone: IconeLago, src: "/fotos/executivo-triplo-por-do-sol.webp", alt: "Quarto Executivo com o pôr do sol entrando pela porta da varanda", nome: "Pôr do sol no quarto", texto: "Janelas amplas voltadas para o fim de tarde goiano.", href: "/acomodacoes/executivo" },
   { Icone: IconeCafe, src: "/fotos/cafe-001.webp", alt: "Mesa do café da manhã com melancia, mamão, melão e pães", nome: "Café da manhã", texto: "Frutas, pães, bolos e sucos, incluso em toda diária.", href: "/acomodacoes" },
