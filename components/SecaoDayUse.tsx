@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { DAY_USE, HOTEL, PESCA } from "@/lib/data";
 import { brl } from "@/lib/reserva";
+import { Foto } from "./Foto";
 import { IconeCafe, IconePesca, IconePiscina } from "./Icones";
 import { Reveal } from "./Motion";
 import { Padrao } from "./Padrao";
@@ -8,6 +9,10 @@ import { CabecalhoSecao } from "./Secao";
 
 const ICONE = { piscinas: IconePiscina, cafe: IconeCafe };
 const DETALHE = { piscinas: "Piscinas aquecidas", cafe: `Das ${HOTEL.cafe}` };
+const FOTO = {
+  piscinas: { src: "/fotos/piscina.webp", alt: "Piscina aquecida com vista para o lago, sob o toldo e as árvores" },
+  cafe: { src: "/fotos/cafe-000.webp", alt: "Pães de coco, sucos e café no buffet da manhã" },
+};
 
 /** Day use para quem não está hospedado: piscinas e café da manhã, cada um por pessoa. */
 export function SecaoDayUse() {
@@ -24,8 +29,10 @@ export function SecaoDayUse() {
               <Reveal key={o.id} delay={i * 0.1} y={32}>
                 <Link
                   href={`/reservar?dayuse=${o.id}#day-use`}
-                  className="group relative flex h-full flex-col overflow-hidden rounded-xl bg-verde px-7 pt-9 pb-8 text-marfim shadow-[0_14px_40px_-22px_rgba(27,34,29,.45)] transition-shadow duration-500 hover:shadow-[0_22px_50px_-20px_rgba(27,34,29,.5)] md:px-9"
+                  className="group relative flex h-full flex-col overflow-hidden rounded-xl bg-verde text-marfim shadow-[0_14px_40px_-22px_rgba(27,34,29,.45)] transition-shadow duration-500 hover:shadow-[0_22px_50px_-20px_rgba(27,34,29,.5)] md:px-9"
                 >
+                  <Foto src={FOTO[o.id].src} alt={FOTO[o.id].alt} className="aspect-[16/9] w-full transition-transform duration-500 ease-[var(--ease-premium)] group-hover:scale-[1.02]" />
+                  <div className="relative flex flex-1 flex-col px-7 pt-8 pb-8 md:px-9">
                   <Padrao className="pointer-events-none absolute inset-0" opacidade={0.09} />
                   <div className="relative flex items-start justify-between gap-4">
                     <span className="grid size-16 place-items-center rounded-full border border-dourado/40 bg-marfim text-verde transition-colors duration-300 group-hover:bg-verde-escuro group-hover:text-dourado">
@@ -42,6 +49,7 @@ export function SecaoDayUse() {
                     <span aria-hidden className="text-xl text-dourado transition-transform duration-300 group-hover:translate-x-1">→</span>
                   </div>
                   <span className="sr-only">, consultar day use de {o.nome.toLowerCase()}</span>
+                  </div>
                 </Link>
               </Reveal>
             );

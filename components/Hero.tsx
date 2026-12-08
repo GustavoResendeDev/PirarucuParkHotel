@@ -39,9 +39,9 @@ export function Hero() {
       <motion.div style={{ y: yFoto }} className="absolute inset-0 -z-10">
         <ShaderFoto
           src="/fotos/fachada-lago.webp"
-          alt="Fachada do Pirarucu Park Hotel em um dia de céu azul, com o pilar em X e o lago à frente"
-          foco={[0.5, 0.5]}
-          linhaAgua={0.86}
+          alt="O Pirarucu Park Hotel visto do lago, com céu azul, palmeiras e os quiosques de pesca na margem"
+          foco={[0.5, 0.55]}
+          linhaAgua={0.73}
           parallax={0.5}
           liquido={0} /* foto de dia: a água ondula só no lago (abaixo da linhaAgua), o prédio fica reto */
           prioridade

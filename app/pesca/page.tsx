@@ -34,7 +34,7 @@ export default function Page() {
     <div className="bg-azul text-marfim">
       {/* Abertura */}
       <section className="relative overflow-hidden pt-40 pb-24 md:pt-48 md:pb-32">
-        <div className="absolute inset-0 opacity-30"><Foto src="/fotos/lago-noite.webp" alt="" className="size-full" prioridade /></div>
+        <div className="absolute inset-0 opacity-30"><Foto src="/fotos/pesca-margem.webp" alt="" className="size-full" prioridade /></div>
         <div className="absolute inset-0 bg-gradient-to-b from-azul/70 via-azul/85 to-azul" />
         <PadraoOndas className="absolute inset-0" opacidade={0.5} />
         <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-5 md:px-8 lg:grid-cols-[1.2fr_1fr]">
@@ -69,6 +69,21 @@ export default function Page() {
               </div>
             </dl>
           </div>
+        </div>
+      </section>
+
+      {/* No lago */}
+      <section className="pb-24 md:pb-32" aria-label="Fotos do pesqueiro">
+        <div className="mx-auto grid max-w-7xl gap-4 px-5 md:grid-cols-[1fr_0.9fr] md:px-8">
+          <Reveal y={24} className="overflow-hidden rounded-2xl md:row-span-2">
+            <Foto src="/fotos/pesca-pier.webp" alt="Pescador de boné vermelho arremessando do píer, com o lago e as palmeiras ao fundo" className="aspect-[3/4] size-full md:aspect-auto md:h-full" />
+          </Reveal>
+          <Reveal delay={0.08} y={24} className="overflow-hidden rounded-2xl">
+            <Foto src="/fotos/pesca-tambaqui.webp" alt="Menino sorrindo com um tambaqui grande no colo" className="aspect-[4/3] w-full" />
+          </Reveal>
+          <Reveal delay={0.16} y={24} className="overflow-hidden rounded-2xl">
+            <Foto src="/fotos/pesca-margem.webp" alt="Pescador na margem do lago entre palmeiras, com a vara envergada" className="aspect-[4/3] w-full" />
+          </Reveal>
         </div>
       </section>
 

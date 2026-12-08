@@ -7,7 +7,7 @@ const f = (nome: string, alt: string, grupo: Grupo): FotoGaleria => ({ src: `/fo
 
 /** Todas as fotos do hotel, na ordem do rolo completo. */
 export const ROLO: FotoGaleria[] = [
-  f("fachada-lago", "Fachada do hotel vista do lago, com palmeiras e varandas", "Chegada"),
+  f("fachada-lago", "O hotel visto do lago, com palmeiras, varandas e os quiosques de pesca na margem", "Chegada"),
   f("fachada-dia", "Entrada do hotel durante o dia, com a parede de pedra", "Chegada"),
   f("marquise-dia", "Marquise da entrada contra o céu azul", "Chegada"),
   f("fachada-noite", "Entrada do hotel à noite, com a marquise iluminada", "Chegada"),
@@ -16,6 +16,7 @@ export const ROLO: FotoGaleria[] = [
   f("entrada-luzes", "Linhas de luz no teto da entrada", "Chegada"),
   f("lago-noite", "O hotel visto do outro lado do lago, à noite", "Chegada"),
   f("recepcao", "Recepção com balcão de mármore verde e o pirarucu dourado na parede", "Áreas comuns"),
+  f("piscina", "Piscina aquecida com vista para o lago, sob o toldo e as árvores", "Áreas comuns"),
   f("lobby", "Lobby com sofá curvo, jardim interno e escada", "Áreas comuns"),
   f("lounge-000", "Lounge do mezanino com sofás curvos e o corredor dos quartos ao fundo", "Áreas comuns"),
   f("lounge-001", "Lounge do mezanino com mesas e janelões para o verde", "Áreas comuns"),
@@ -102,6 +103,7 @@ export const ALVO = { x: 46.6, y: 34, w: 7, r: -2 };
 /** Sequência em tela cheia depois do mergulho, uma tela de rolagem por foto. */
 export const SEQUENCIA = [
   { foto: por("fachada-lago"), titulo: "À beira do lago", texto: "Varandas, palmeiras e água a poucos passos do quarto." },
+  { foto: por("piscina"), titulo: "Piscina aquecida", texto: "Aberta 24 horas para os hóspedes, com o lago logo ali." },
   { foto: por("recepcao"), titulo: "Chegada", texto: "Mármore verde e o pirarucu dourado, símbolo da casa." },
   { foto: por("lounge-000"), titulo: "Lounge do mezanino", texto: "Sofás curvos e janelões para ler, conversar ou ver o fim de tarde." },
   { foto: por("executivo-triplo-por-do-sol"), titulo: "Pôr do sol no quarto", texto: "O fim de tarde goiano entra pela porta da varanda." },
