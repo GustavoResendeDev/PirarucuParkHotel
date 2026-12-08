@@ -71,6 +71,21 @@
     opacity: 0.6;
     cursor: pointer;
   }
+  /* iOS Safari: o campo de data tem largura mínima própria e ignora width:100%,
+     estourando o card no celular. Tira a aparência nativa e libera a largura. */
+  input[type="date"] {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  /* iOS centraliza a data; alinha à esquerda como os outros campos */
+  input[type="date"]::-webkit-date-and-time-value {
+    text-align: left;
+    margin: 0;
+  }
 }
 
 /* dourado em gradiente, como o traço do logo */
