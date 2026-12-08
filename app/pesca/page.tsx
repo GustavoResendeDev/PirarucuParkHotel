@@ -29,6 +29,13 @@ const ESTRUTURA = [
   { Icone: IconeSuporteVara, nome: PESCA.estrutura[2], texto: "Deixe tudo posicionado enquanto aproveita o dia." },
 ];
 
+const CABANA = [
+  { titulo: "Sombra o dia todo", texto: "Telhado de telha colonial para pescar sem sol na cabeça, e abrigo se a chuva chegar." },
+  { titulo: "Banco e bancadas", texto: "Banco para sentar entre um arremesso e outro, e duas bancadas laterais para isca, alicate e lanche." },
+  { titulo: "Torneira na cabana", texto: "Água à mão para lavar as mãos e as iscas sem sair do lugar." },
+  { titulo: "De frente para a água", texto: "Cada cabana fica na beira do lago, com espaço para as varas e os suportes logo à frente." },
+];
+
 export default function Page() {
   return (
     <div className="bg-azul text-marfim">
@@ -87,6 +94,23 @@ export default function Page() {
         </div>
       </section>
 
+      {/* O pirarucu */}
+      <section className="pb-24 md:pb-32" aria-labelledby="titulo-pirarucu">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 md:px-8 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
+          <Reveal y={24} className="overflow-hidden rounded-2xl">
+            <Foto src="/fotos/pesca-pirarucu.webp" alt="Casal dentro do lago segurando um pirarucu enorme antes de soltá-lo" className="aspect-[4/3] w-full" />
+          </Reveal>
+          <div>
+            <p className="text-[13px] font-medium tracking-[0.22em] text-dourado uppercase">O peixe que dá nome à casa</p>
+            <h2 id="titulo-pirarucu" className="font-display mt-5 text-4xl leading-tight md:text-5xl">Aqui o pirarucu é de verdade.</h2>
+            <p className="mt-6 text-marfim/80">
+              O gigante da Amazônia vive no nosso lago. Quando ele morde, a briga é longa, e a foto vale a viagem. Fisgou? Chame a equipe no quiosque da pesca para manusear o peixe com cuidado e devolvê-lo à água.
+            </p>
+            <p className="mt-4 text-marfim/80">Depois da foto, ele volta para o lago para a próxima pessoa viver a mesma história.</p>
+          </div>
+        </div>
+      </section>
+
       {/* Como funciona */}
       <section className="bg-azul-escuro py-24 md:py-32">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
@@ -135,8 +159,41 @@ export default function Page() {
         </div>
       </section>
 
+      {/* Cabanas na margem */}
+      <section className="bg-azul-escuro py-24 md:py-32" aria-labelledby="titulo-cabanas">
+        <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 md:px-8 lg:grid-cols-[1fr_1.1fr]">
+          <div>
+            <p className="text-[13px] font-medium tracking-[0.22em] text-dourado uppercase">Na beira do lago</p>
+            <h2 id="titulo-cabanas" className="font-display mt-5 text-4xl leading-tight md:text-5xl">Cabanas na beira d’água.</h2>
+            <p className="mt-6 max-w-lg text-marfim/80">
+              As cabanas do {PESCA.nomeCurto} ficam enfileiradas na margem do lago. É o seu ponto de pesca: chega, arma as varas e passa o dia ali.
+            </p>
+            <ul className="mt-10 grid gap-x-8 gap-y-7 sm:grid-cols-2">
+              {CABANA.map(({ titulo, texto }) => (
+                <li key={titulo} className="border-t border-dourado/25 pt-5">
+                  <h3 className="text-[17px] text-dourado-claro">{titulo}</h3>
+                  <p className="mt-1 text-[15px] text-marfim/70">{texto}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <Reveal y={32}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/fotos/cabana-pesca.webp`}
+              alt="Cabana azul de pesca com telhado de telha, banco, duas bancadas e a arte do Recanto do Pirarucu na parede"
+              loading="lazy"
+              decoding="async"
+              width={1100}
+              height={810}
+              className="h-auto w-full drop-shadow-[0_30px_40px_rgba(0,0,0,.45)]"
+            />
+          </Reveal>
+        </div>
+      </section>
+
       {/* Day use para visitantes */}
-      <section id="day-use-pesca" className="scroll-mt-20 bg-azul-escuro" aria-labelledby="titulo-day-use-pesca">
+      <section id="day-use-pesca" className="scroll-mt-20" aria-labelledby="titulo-day-use-pesca">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 md:px-8 md:py-24 lg:grid-cols-[1fr_1.3fr]">
           <div>
             <IconePesca className="size-11 text-dourado" />
@@ -150,7 +207,7 @@ export default function Page() {
       </section>
 
       {/* Regras */}
-      <section className="py-24 md:py-28">
+      <section className="bg-azul-escuro py-24 md:py-28">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <h2 className="font-display text-4xl md:text-5xl"><TextoFluido texto="Regras da pesca" /></h2>
           <div className="mt-12 grid gap-10 md:grid-cols-3">

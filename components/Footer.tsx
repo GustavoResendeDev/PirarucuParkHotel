@@ -8,6 +8,7 @@ const LINKS = [
   { href: "/acomodacoes", rotulo: "Acomodações" },
   { href: "/#experiencias", rotulo: "Experiências" },
   { href: "/pesca", rotulo: "Pesca esportiva" },
+  { href: "/#culinaria", rotulo: "Culinária" },
   { href: "/#galeria", rotulo: "Galeria" },
   { href: "/reservar", rotulo: "Fazer orçamento" },
   { href: "/reservar#day-use", rotulo: "Day use" },

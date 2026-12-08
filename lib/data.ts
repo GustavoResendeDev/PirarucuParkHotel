@@ -204,3 +204,16 @@ export const FAQ = [
   { p: "E as refeições?", r: "O café da manhã está incluso. O restaurante abre de terça a domingo, para hóspedes e visitantes, com almoço, petiscos e jantar pagos à parte." },
   { p: "Quais os horários?", r: `Check-in a partir das ${HOTEL.checkin} e check-out até as ${HOTEL.checkout}. Se houver vaga, você pode entrar antes ou sair depois sem custo.` },
 ];
+
+/** Pratos apresentados na seção de culinária da home (vitrine, não cardápio: sem preços). */
+export const CARDAPIO_URL = "https://recanto-do-pirarucu.goomer.app/menu";
+export const PRATOS = [
+  { nome: "Ceviche", texto: "Peixe curado no limão, cebola roxa e pimenta, com chips crocantes.", foto: "/fotos/prato-ceviche.webp", alt: "Taça de ceviche com cebola roxa e pimenta, chips e limão, à beira da piscina" },
+  { nome: "Tábua de frios", texto: "Queijo temperado, salame, palmito, azeitonas e tomatinhos para dividir.", foto: "/fotos/prato-tabua-de-frios.webp", alt: "Tábua redonda com queijo em cubos, rosa de salame, palmito, azeitonas e tomates" },
+  { nome: "Abacaxi embriagado", texto: "Gelado e fatiado na casca. Simples, com vodka ou com tequila.", foto: "/fotos/prato-abacaxi-embriagado.webp", alt: "Meio abacaxi fatiado sobre gelo, com raspas de limão" },
+  { nome: "Salada Caesar", texto: "Alface, croutons, parmesão e molho Caesar, com filé de peixe grelhado.", foto: "/fotos/prato-salada-caesar.webp", alt: "Salada Caesar com croutons e parmesão, coberta por filé de peixe grelhado" },
+  { nome: "Tambaqui ao molho", texto: "Servido na panela de barro, com cheiro-verde e pimenta.", foto: "/fotos/prato-tambaqui-ao-molho.webp", alt: "Tambaqui ao molho na panela de barro com cheiro-verde, creme e pimenta" },
+  { nome: "Filé de pirarucu", texto: "Tiras empanadas e douradas, sequinhas por fora e macias por dentro.", foto: "/fotos/prato-file-de-pirarucu.webp", alt: "Tiras de pirarucu empanadas sobre folhas de alface" },
+  { nome: "Panelinha", texto: "Caldo encorpado, servido fervendo na panela de ferro.", foto: "/fotos/prato-panelinha.webp", alt: "Panelinha de ferro com caldo vermelho, cheiro-verde e pimenta biquinho" },
+  { nome: "Picanha grelhada", texto: "Com mandioca, farofa, arroz, vinagrete e salada.", foto: "/fotos/prato-picanha-grelhada.webp", alt: "Picanha grelhada na chapa com mandioca, farofa, arroz, vinagrete e salada" },
+];

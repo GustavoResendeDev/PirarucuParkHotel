@@ -9,6 +9,7 @@ import { GaleriaRolo } from "@/components/GaleriaRolo";
 import { TextoFluido } from "@/components/TextoFluido";
 import { VideoDrone } from "@/components/VideoDrone";
 import { SecaoDayUse } from "@/components/SecaoDayUse";
+import { SecaoCulinaria } from "@/components/SecaoCulinaria";
 import { IconeBanheira, IconeCafe, IconeCama, IconeLago, IconePesca, IconePiscina, IconeSemBebida } from "@/components/Icones";
 import { ACOMODACOES, HOTEL, PESCA, ROTAS } from "@/lib/data";
 import { aPartirDe, brl } from "@/lib/reserva";
@@ -130,6 +131,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Culinária: vitrine dos pratos do restaurante */}
+      <SecaoCulinaria />
 
       {/* Day use: piscinas e café da manhã para quem não está hospedado */}
       <SecaoDayUse />

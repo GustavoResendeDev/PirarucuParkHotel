@@ -12,6 +12,7 @@ const LINKS = [
   { href: "/acomodacoes", rotulo: "Acomodações" },
   { href: "/#experiencias", rotulo: "Experiências" },
   { href: "/pesca", rotulo: "Pesca" },
+  { href: "/#culinaria", rotulo: "Culinária" },
   { href: "/#galeria", rotulo: "Galeria" },
   { href: "/#localizacao", rotulo: "Como chegar" },
 ];
