@@ -8,7 +8,7 @@ import { HOTEL, PROJETOS } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Projetos futuros",
-  description: `O que vem por aí no ${HOTEL.nome}: o novo restaurante, banheiros novos, a brinquedoteca e a praia privativa à beira do lago.`,
+  description: `O que vem por aí no ${HOTEL.nome}: o novo restaurante na beira do lago, os banheiros novos e a brinquedoteca.`,
 };
 
 export default function Page() {

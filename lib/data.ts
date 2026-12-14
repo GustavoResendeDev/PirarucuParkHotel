@@ -270,17 +270,6 @@ export const PROJETOS = [
     ],
     credito: "Projeto e imagens: @studio.lpbarquitetura e @casacarol.arq",
   },
-  {
-    slug: "praia",
-    nome: "Praia privativa",
-    resumo: "Uma faixa de areia na beira do lago, só para os hóspedes.",
-    texto: "Uma praia de água doce às margens do lago, com areia, sombra e acesso direto à água, para aproveitar o dia sem sair do hotel.",
-    imagem: "/fotos/projeto-praia.webp",
-    alt: "Praia privativa: imagem do projeto",
-    galeria: [] as { src: string; alt: string }[],
-    credito: "",
-    paleta: ["#70826a", "#1f2a22"] as [string, string],
-  },
 ];
 
 export const INCLUSOS = [`Café da manhã artesanal (${CAFE.horario})`, "Piscinas aquecidas, abertas 24 horas", "Estacionamento", "Wi-Fi"];

@@ -572,3 +572,21 @@ html[data-intro] { overflow: hidden; }
   [data-preloader][data-saindo] .pph-pre-video,
   [data-preloader][data-saindo] .pph-pre-logo { transform: none; }
 }
+
+/* tutorial da galeria: rodinha do mouse e dedo deslizando para cima */
+@keyframes rolo-roda {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(10px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+@keyframes rolo-dedo {
+  0% { transform: translateY(10px); opacity: .35; }
+  15% { opacity: 1; }
+  85% { transform: translateY(-10px); opacity: 1; }
+  100% { transform: translateY(-12px); opacity: .35; }
+}
+.rolo-dica-roda { animation: rolo-roda 1.6s ease-in-out infinite; }
+.rolo-dica-dedo { animation: rolo-dedo 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .rolo-dica-roda, .rolo-dica-dedo { animation: none; }
+}

@@ -58,6 +58,11 @@ export function GaleriaRolo() {
   const legendas = useRef<HTMLDivElement>(null);
   const [aberto, setAberto] = useState(false);
   const [quadro, setQuadro] = useState(-1);
+  // dica de como continuar: aparece quando a pessoa para de rolar no meio da animação
+  const [dica, setDica] = useState(false);
+  const [toque, setToque] = useState(false);
+  const dentro = useRef(false);
+  const concluiu = useRef(false);
 
   // as fotos caem na mesa quando o palco aparece
   useEffect(() => {
@@ -139,7 +144,9 @@ export function GaleriaRolo() {
       }
       if (legendas.current) legendas.current.style.opacity = String(suave((s - FOTO_ATE + 0.25) / 0.3));
 
+      dentro.current = s > -0.05 && s < TELAS - 1.15;
       const q = s < FOTO_ATE - 0.1 ? -1 : Math.min(N - 1, Math.max(0, Math.floor((s - FOTO_ATE) / QUADRO)));
+      if (q === N - 1) concluiu.current = true;
       if (q !== ultimo) {
         ultimo = q;
         setQuadro(q);
@@ -166,6 +173,26 @@ export function GaleriaRolo() {
       window.removeEventListener("resize", pedir);
       window.removeEventListener("pointermove", mover);
       ro.disconnect();
+    };
+  }, []);
+
+  // a dica some ao rolar e volta se a pessoa ficar parada no meio da animação
+  useEffect(() => {
+    setToque(window.matchMedia("(pointer: coarse)").matches);
+    let espera = 0;
+    const agendar = (ms: number) => {
+      clearTimeout(espera);
+      espera = window.setTimeout(() => setDica(dentro.current && !concluiu.current), ms);
+    };
+    const rolou = () => {
+      setDica(false);
+      agendar(2200);
+    };
+    window.addEventListener("scroll", rolou, { passive: true });
+    agendar(2200);
+    return () => {
+      clearTimeout(espera);
+      window.removeEventListener("scroll", rolou);
     };
   }, []);
 
@@ -260,6 +287,27 @@ export function GaleriaRolo() {
                 ))}
               </div>
             </div>
+          </div>
+
+          {/* tutorial: como continuar a animação */}
+          <div
+            role="status"
+            className={`rolo-dica pointer-events-none absolute top-1/2 left-1/2 z-[12] flex w-max max-w-[88vw] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-3 rounded-2xl bg-verde-noite/70 px-7 py-5 text-center text-marfim shadow-[0_20px_50px_-20px_rgba(0,0,0,.6)] backdrop-blur-md transition-opacity duration-500 ${dica ? "opacity-100" : "opacity-0"}`}
+            aria-hidden={!dica}
+          >
+            {toque ? (
+              <svg viewBox="0 0 48 64" className="rolo-dica-dedo h-14 w-auto text-dourado" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M24 4v14M18 10l6-6 6 6" opacity=".7" />
+                <path d="M20 30V20a3 3 0 0 1 6 0v12m0-4a3 3 0 0 1 6 0v4m0-2a3 3 0 0 1 6 0v8c0 9-6 16-14 16h-2c-5 0-8-3-11-8l-5-9a3 3 0 0 1 5-3l3 4V30" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 32 48" className="h-12 w-auto text-dourado" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                <rect x="2" y="2" width="28" height="44" rx="14" />
+                <path className="rolo-dica-roda" d="M16 10v8" strokeLinecap="round" />
+              </svg>
+            )}
+            <p className="text-[15px] font-medium">{toque ? "Arraste o dedo para cima" : "Role para continuar"}</p>
+            <p className="-mt-2 text-[13px] text-marfim/70">a galeria avança com o movimento</p>
           </div>
         </div>
       </div>

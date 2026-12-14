@@ -25,12 +25,11 @@ Cloudflare: `npm run deploy:cf` gera o site e publica em https://pirarucu-park-h
 | `/` | Hero, diferenciais, história do seu Tião, acomodações com preços, café da manhã artesanal, vídeo de drone, experiências, restaurante (cardápio e contato próprios), day use, projetos futuros, galeria, como chegar e painel de informações (estrutura, regras, dúvidas e formulário de contato que abre o WhatsApp) |
 | `/acomodacoes` e `/acomodacoes/[slug]` | As três acomodações com fotos reais, tabela de diárias e botão "Consultar disponibilidade" no WhatsApp |
 | `/pesca` | Recanto do Pirarucu (serviço terceirizado): como funciona, estrutura, cabanas e regras, sem preços; contato direto com o pesqueiro |
-| `/projetos` | Projetos futuros: reforma do restaurante e praia privativa |
+| `/projetos` | Projetos futuros: novo restaurante, novos banheiros e brinquedoteca |
 
 ## Pendências do hotel
 
 - Termos e condições oficiais (hoje o site usa `REGRAS` em `lib/data.ts`).
-- Imagens do projeto da praia privativa: `public/fotos/projeto-praia.webp` (as do restaurante já estão no site; vídeos, se vierem, entram na página `/projetos`).
 - WhatsApp do pesqueiro (`NEXT_PUBLIC_WHATSAPP_PESQUEIRO`) e do restaurante (`NEXT_PUBLIC_WHATSAPP_RESTAURANTE`). Sem eles, a pesca aponta para o Instagram e o restaurante mostra só o cardápio.
 
 ## Identidade visual

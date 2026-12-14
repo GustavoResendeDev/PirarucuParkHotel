@@ -10,7 +10,7 @@ export function SecaoProjetos() {
     <section className="bg-verde py-8 text-marfim md:py-10" aria-label="Projetos futuros">
       <div className="mx-auto max-w-site px-5 md:px-8">
         <CabecalhoSecao titulo="Vem coisa nova por aí" texto="O hotel está crescendo. Conheça os projetos que estão a caminho." claro />
-        <div className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {PROJETOS.map((p, i) => (
             <Reveal key={p.slug} delay={i * 0.1} y={32}>
               <Link href={`/projetos#${p.slug}`} className="group block overflow-hidden rounded-xl bg-verde-noite">
