@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { Foto } from "@/components/Foto";
 import { Reveal } from "@/components/Motion";
 import { Padrao } from "@/components/Padrao";
@@ -7,7 +8,7 @@ import { HOTEL, PROJETOS } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Projetos futuros",
-  description: `O que vem por aí no ${HOTEL.nome}: a reforma do restaurante e a praia privativa à beira do lago.`,
+  description: `O que vem por aí no ${HOTEL.nome}: o novo restaurante, banheiros novos, a brinquedoteca e a praia privativa à beira do lago.`,
 };
 
 export default function Page() {
@@ -37,7 +38,7 @@ export default function Page() {
               </div>
             </Reveal>
             {p.galeria.length > 0 && (
-              <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+              <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-[repeat(var(--n),minmax(0,1fr))]" style={{ "--n": p.galeria.length } as CSSProperties}>
                 {p.galeria.map((g, k) => (
                   <li key={g.src}>
                     <Reveal y={20} delay={k * 0.05}>
