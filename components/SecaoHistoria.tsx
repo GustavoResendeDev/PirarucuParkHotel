@@ -12,8 +12,7 @@ export function SecaoHistoria() {
           <Foto src={HISTORIA.foto} alt="Seu Tião, fundador do Pirarucu Park Hotel" className="aspect-[4/5] w-full md:aspect-auto md:h-full" />
         </Reveal>
         <div>
-          <p className="text-[13px] font-medium tracking-[0.22em] text-dourado-escuro uppercase">Nossa história</p>
-          <h2 id="titulo-historia" className="font-display mt-4 text-[clamp(2.2rem,4.4vw,3.4rem)] leading-[1.05] text-verde">
+          <h2 id="titulo-historia" className="font-display text-[clamp(2.2rem,4.4vw,3.4rem)] leading-[1.05] text-verde">
             <TextoFluido texto={HISTORIA.titulo} />
           </h2>
           <p className="mt-3 text-[15px] text-salvia-escura">{HISTORIA.nome}</p>

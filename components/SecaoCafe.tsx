@@ -12,12 +12,15 @@ export function SecaoCafe() {
       <div className="mx-auto grid max-w-site items-center gap-12 px-5 md:px-8 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
         <div>
           <IconeCafe className="size-12 text-dourado-escuro" />
-          <p className="mt-6 text-[13px] font-medium tracking-[0.22em] text-dourado-escuro uppercase">Incluso em toda diária</p>
+          <p className="mt-6 text-[13px] font-medium tracking-[0.22em] text-dourado-escuro uppercase">Incluso em toda diária · {CAFE.horario}</p>
           <h2 id="titulo-cafe" className="font-display mt-4 text-[clamp(2.2rem,4.6vw,3.6rem)] leading-[1.05] text-verde">
             <TextoFluido texto="Café da manhã feito em casa" />
           </h2>
           <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-verde/80">
-            Nosso café é artesanal: pães, bolos e quitandas saem da cozinha do próprio hotel todas as manhãs, e as frutas são cortadas ali mesmo. Servido das {CAFE.horario}, com o lago ao lado.
+            No Pirarucu Park Hotel, grande parte do que chega à sua mesa é produzido aqui mesmo, com dedicação e aquele gostinho de comida feita em casa. Nosso leite vem direto das nossas vacas, nosso queijo é artesanal, e cada receita é preparada com muito carinho pela nossa equipe.
+          </p>
+          <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-verde/80">
+            Aqui, valorizamos o que é simples, natural e verdadeiro, porque acreditamos que uma boa experiência começa logo na primeira refeição do dia!
           </p>
           <ul className="mt-8 grid max-w-2xl gap-x-8 gap-y-3 sm:grid-cols-2">
             {CAFE.itens.map((x) => (
