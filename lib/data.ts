@@ -153,12 +153,12 @@ export const REGRAS_PESCA = {
  */
 export const CAFE = {
   horario: "7h às 9h30",
-  itens: ["Pães e bolos feitos na nossa cozinha", "Pão de queijo e mini sanduíches", "Melancia, mamão, melão e abacaxi fatiados", "Sucos e café"],
+  itens: ["Pães, rosquinhas e bolos feitos na nossa cozinha", "Queijo artesanal e leite das nossas vacas", "Waffles, panquecas e sanduíches", "Frutas fatiadas, sucos e café"],
   fotos: [
-    { src: "/fotos/cafe-002.webp", alt: "Bolo de chocolate, pães de queijo e mini sanduíches no buffet do café" },
-    { src: "/fotos/cafe-000.webp", alt: "Pães de coco, sucos e café no buffet da manhã" },
-    { src: "/fotos/cafe-001.webp", alt: "Mesa do café da manhã com melancia, mamão, melão e pães" },
-    { src: "/fotos/cafe-003.webp", alt: "Abacaxi e mamão fatiados com o buffet ao fundo" },
+    { src: "/fotos/cafe-paes.webp", alt: "Rosquinhas de coco recém-assadas no buffet, com pães, manteiga e sucos ao fundo" },
+    { src: "/fotos/cafe-waffles.webp", alt: "Waffles numa bandeja de madeira, com creme de avelã, geleia, mel e queijo branco artesanal" },
+    { src: "/fotos/cafe-frutas.webp", alt: "Abacaxi, mamão, melão e melancia fatiados no buffet, com pães e sucos ao fundo" },
+    { src: "/fotos/cafe-buffet.webp", alt: "Sanduíches com tomatinhos, biscoitos e rosquinhas no buffet do café, com jarras de suco ao fundo" },
   ],
 };
 
