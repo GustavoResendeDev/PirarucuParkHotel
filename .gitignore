@@ -8,3 +8,11 @@ next-env.d.ts
 .DS_Store
 # Playwright CLI output (may contain credentials)
 .playwright-cli/
+
+# OpenNext
+.open-next
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example

@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "npx serve out",
-    "lint": "next lint"
+    "lint": "next lint",
+    "deploy:cf": "next build && find out -name .DS_Store -delete && npx -y wrangler@latest deploy"
   },
   "dependencies": {
     "lenis": "^1.3.28",

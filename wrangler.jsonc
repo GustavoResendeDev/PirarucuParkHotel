@@ -1,0 +1,12 @@
+// Publicação na Cloudflare (Pages, agora dentro de Workers): site estático gerado em out/.
+// Deploy: npm run deploy:cf
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pirarucu-park-hotel",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./out",
+    // páginas que não existem mostram o 404 do site ("Esse peixe escapou")
+    "not_found_handling": "404-page"
+  }
+}

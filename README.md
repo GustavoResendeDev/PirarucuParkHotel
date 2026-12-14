@@ -16,6 +16,8 @@ npm run dev                  # abre em http://localhost:3000
 
 Versão de produção: `npm run build` gera o site estático em `out/`. Todo push na `main` publica no GitHub Pages (`.github/workflows/pages.yml`).
 
+Cloudflare: `npm run deploy:cf` gera o site e publica em https://pirarucu-park-hotel.fazenda-site.workers.dev (configuração em `wrangler.jsonc`; exige `npx wrangler login` uma vez). É um site estático: não use o OpenNext que o wrangler oferece sozinho.
+
 ## Páginas
 
 | Rota | O que tem |
