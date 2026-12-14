@@ -10,6 +10,15 @@ export function SecaoRestaurante() {
   return (
     <section id="restaurante" className="scroll-mt-20 bg-azul py-8 text-marfim md:py-10" aria-label="Restaurante">
       <div className="mx-auto max-w-site px-5 md:px-8">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/marca/logo-recanto-pirarucu.webp`}
+          alt="Recanto do Pirarucu"
+          width={281}
+          height={269}
+          loading="lazy"
+          className="mx-auto mb-4 h-auto w-40 md:w-48"
+        />
         <CabecalhoSecao
           titulo="Restaurante"
           texto={`O ${RESTAURANTE.nome} funciona ao lado do hotel, com atendimento próprio, de ${RESTAURANTE.funcionamento.toLowerCase()}. Aberto a hóspedes e visitantes.`}

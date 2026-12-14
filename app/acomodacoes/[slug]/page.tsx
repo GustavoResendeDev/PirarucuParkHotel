@@ -5,7 +5,8 @@ import { Foto } from "@/components/Foto";
 import { Parallax, Reveal } from "@/components/Motion";
 import { TextoFluido } from "@/components/TextoFluido";
 import { TabelaPrecos } from "@/components/TabelaPrecos";
-import { ACOMODACOES, HOTEL, INCLUSOS, PESCA } from "@/lib/data";
+import { ACESSIBILIDADE, ACOMODACOES, HOTEL, INCLUSOS, PESCA } from "@/lib/data";
+import { IconeAcessibilidade } from "@/components/Icones";
 import { mensagemAcomodacao, waLink } from "@/lib/reserva";
 
 export function generateStaticParams() {
@@ -61,7 +62,21 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               </ul>
             </div>
           </div>
-          <p className="mt-8 text-[15px] text-verde/80">Até {ac.capacidade} pessoas. Crianças até {HOTEL.idadeCriancaGratis} anos não pagam. Temos elevador e banheiro adaptado.</p>
+          <p className="mt-6 text-[15px] text-verde/80">Até {ac.capacidade} pessoas. Crianças até {HOTEL.idadeCriancaGratis} anos não pagam.</p>
+          <div className="mt-6 flex gap-5 rounded-2xl border border-verde/15 bg-creme/40 p-6">
+            <IconeAcessibilidade className="size-11 shrink-0 text-dourado-escuro" />
+            <div>
+              <h2 className="font-display text-2xl text-verde">Acessibilidade</h2>
+              <ul className="mt-3 grid gap-x-8 gap-y-3 sm:grid-cols-3">
+                {ACESSIBILIDADE.map((a) => (
+                  <li key={a.nome}>
+                    <p className="text-verde">{a.nome}</p>
+                    <p className="mt-0.5 text-[14px] leading-snug text-verde/70">{a.texto}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
           <div className="mt-6 grid grid-cols-2 gap-3 md:gap-4">
             {demais.map((f, k) => (
               <Reveal key={f} y={24} className={k === 0 && demais.length % 2 === 1 ? "col-span-2" : ""}>

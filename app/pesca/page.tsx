@@ -4,7 +4,7 @@ import { Foto } from "@/components/Foto";
 import { PadraoOndas } from "@/components/Padrao";
 import { Reveal } from "@/components/Motion";
 import { TextoFluido } from "@/components/TextoFluido";
-import { IconeInstagram, IconeIsca, IconeLago, IconePesca, IconePessoa, IconeRelogio, IconeSuporteVara, VarasCruzadas } from "@/components/Icones";
+import { IconeAcessibilidade, IconeInstagram, IconeIsca, IconeLago, IconePesca, IconePessoa, IconeRelogio, IconeSuporteVara, VarasCruzadas } from "@/components/Icones";
 import { IconeWhatsApp } from "@/components/WhatsAppFlutuante";
 import { HOTEL, PESCA, REGRAS_PESCA } from "@/lib/data";
 import { waLink } from "@/lib/reserva";
@@ -205,6 +205,10 @@ export default function Page() {
                 </li>
               ))}
             </ul>
+            <p className="mt-6 flex items-center gap-4 rounded-2xl border border-dourado/25 bg-azul-noite/40 p-5 text-[15px] text-marfim/85">
+              <IconeAcessibilidade className="size-10 shrink-0 text-dourado" />
+              <span><strong className="font-medium text-dourado-claro">Acessível:</strong> os lagos de pesca têm rampa de acesso.</span>
+            </p>
           </div>
           <Reveal y={32}>
             {/* eslint-disable-next-line @next/next/no-img-element */}

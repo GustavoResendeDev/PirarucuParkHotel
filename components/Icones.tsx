@@ -10,6 +10,11 @@ export const IconeRestaurante = ({ className = "" }: P) => (
     <path d="M12 34c3 0 5-2 8-2h7a2 2 0 0 1 0 4h-6" /><path d="M8 32v8h4v-6" /><path d="M27 34l7-3a2 2 0 0 1 2 3l-9 5H12" />
   </svg>
 );
+export const IconeAcessibilidade = ({ className = "" }: P) => (
+  <svg viewBox="0 0 48 48" className={className} aria-hidden="true" {...base}>
+    <circle cx="22" cy="8" r="3" /><path d="M21 14v12h12l5 11" /><path d="M21 19h10" /><path d="M16 22.5a10 10 0 1 0 14 12.5" />
+  </svg>
+);
 export const IconePiscina = ({ className = "" }: P) => (
   <svg viewBox="0 0 48 48" className={className} aria-hidden="true" {...base}>
     <path d="M6 18a14 14 0 0 1 24-6l-12 6z" /><path d="M18 18l6 20" /><path d="M18 30h20l4 8" /><path d="M22 34h18" /><path d="M24 30l-2 8" /><path d="M34 34l-2 4" />

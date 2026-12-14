@@ -20,7 +20,7 @@ export default function Page() {
         <Padrao cor="#c8b28a" opacidade={0.08} className="absolute inset-0" />
         <div className="relative mx-auto max-w-site px-5 md:px-8">
         <TituloMarca as="h1" texto="ACOMODAÇÕES" letra={6} className="text-[clamp(2.6rem,7vw,5.4rem)] text-dourado" corTraco="#e9dfcb" />
-        <p className="mt-8 max-w-3xl text-lg text-marfim/85">Todos os quartos têm vista para o lago, e as diárias incluem café da manhã, piscinas aquecidas abertas 24 horas e estacionamento. Para reservar, fale com a nossa equipe pelo WhatsApp.</p>
+        <p className="mt-8 max-w-3xl text-lg text-marfim/85">Todos os quartos têm vista para o lago, e as diárias incluem café da manhã, piscinas aquecidas abertas 24 horas e estacionamento. O hotel tem elevador até os quartos e banheiros acessíveis a cadeirantes e idosos. Para reservar, fale com a nossa equipe pelo WhatsApp.</p>
         </div>
       </div>
       <div className="mx-auto max-w-site px-5 pb-10 md:px-8">

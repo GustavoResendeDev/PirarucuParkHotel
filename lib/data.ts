@@ -182,12 +182,19 @@ export const RESTAURANTE = {
   ],
 };
 
+/** Acessibilidade: mostrada nas acomodações, no painel de informações e nas dúvidas. */
+export const ACESSIBILIDADE = [
+  { nome: "Elevador até os quartos", texto: "Acesso aos andares dos quartos sem precisar de escadas." },
+  { nome: "Banheiros acessíveis", texto: "Banheiros adaptados para cadeirantes e idosos." },
+  { nome: "Rampa até os lagos", texto: "Rampa de acesso aos lagos de pesca do Recanto do Pirarucu." },
+];
+
 /** Estrutura do hotel, mostrada no painel de informações da home. */
 export const ESTRUTURA_HOTEL = [
   { nome: "24 acomodações", texto: "18 quartos Executivo, 3 Deluxe Flat e 3 Deluxe Flat com Banheira, todos com vista para o lago." },
   { nome: "Piscinas aquecidas", texto: "Abertas 24 horas para os hóspedes." },
   { nome: "Café da manhã", texto: `Artesanal, feito na cozinha do hotel, das ${CAFE.horario}. Incluso na diária.` },
-  { nome: "Acessibilidade", texto: "Elevador e banheiro adaptado para pessoas com deficiência ou mobilidade reduzida." },
+  { nome: "Acessibilidade", texto: "Elevador até os quartos, banheiros acessíveis a cadeirantes e idosos e rampa de acesso aos lagos de pesca." },
   { nome: "Estacionamento e Wi-Fi", texto: "Estacionamento no hotel e Wi-Fi nos quartos, sem custo." },
   { nome: "Pesqueiro ao lado", texto: "O Recanto do Pirarucu fica na margem do lago, com cabanas de pesca." },
 ];
@@ -257,6 +264,7 @@ export const FAQ = [
   { p: "O que está incluso na diária?", r: `Café da manhã artesanal, das ${CAFE.horario}, piscinas aquecidas abertas 24 horas, estacionamento e Wi-Fi.` },
   { p: "A pesca está inclusa?", r: `Não. A pesca é no ${PESCA.nome}, ao lado do hotel, com atendimento próprio. Hóspedes podem pescar 24 horas, no sistema pesque e solte. Valores e aluguel de vara direto com o pesqueiro.` },
   { p: "Quem não está hospedado pode passar o dia?", r: `Sim. O day use nas piscinas custa R$ 30 por pessoa, e o café da manhã, das ${CAFE.horario}, também sai a R$ 30 por pessoa. Dá para combinar os dois. Para pescar, fale com o pesqueiro: o day use de pesca vai das ${PESCA.dayUseHorario}.` },
+  { p: "O hotel é acessível?", r: "Sim. Temos elevador para o acesso aos quartos, banheiros acessíveis a cadeirantes e idosos e rampa de acesso aos lagos de pesca. Se precisar de algo específico, avise a nossa equipe na reserva." },
   { p: "E se eu precisar cancelar ou mudar a data?", r: "A mudança de data é sem custo. Se cancelar, o valor pago vira crédito para usar em até 3 meses, exceto em feriados." },
   { p: "Posso levar bebidas ou meu pet?", r: "Não é permitida a entrada de bebidas externas. Para trazer champanhe ou vinho, peça autorização à gerência antes. Não aceitamos animais de estimação." },
   { p: "E o almoço e o jantar?", r: `O restaurante funciona de forma independente, de ${RESTAURANTE.funcionamento.toLowerCase()}, aberto a hóspedes e visitantes. O cardápio está aqui no site, e o pagamento é feito direto no restaurante.` },
