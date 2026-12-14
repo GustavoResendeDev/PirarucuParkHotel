@@ -48,7 +48,7 @@ export default function Home() {
       {/* Diferenciais */}
       <section className="bg-verde text-marfim" aria-labelledby="diferenciais">
         <h2 id="diferenciais" className="sr-only">O que o hotel oferece</h2>
-        <ul className="mx-auto grid max-w-site grid-cols-2 px-3 py-10 sm:grid-cols-3 md:px-8 md:py-14 lg:grid-cols-5">
+        <ul className="mx-auto grid max-w-site grid-cols-2 px-3 py-10 sm:grid-cols-3 md:px-8 md:py-6 lg:grid-cols-5">
           {DIFERENCIAIS.map(({ Icone, nome, texto }, i) => (
             <li
               key={nome}
@@ -57,7 +57,7 @@ export default function Home() {
               <Reveal y={16} delay={i * 0.06} className="flex flex-col items-center">
                 <Icone className="size-11 text-dourado" />
                 <h3 className="mt-4 text-[12px] font-medium tracking-[0.16em] text-marfim uppercase">{nome}</h3>
-                <p className="mt-2 max-w-[13rem] text-[14px] leading-snug text-marfim/75">{texto}</p>
+                <p className="mt-2 max-w-[17rem] text-[14px] leading-snug text-marfim/75">{texto}</p>
               </Reveal>
             </li>
           ))}
@@ -68,10 +68,10 @@ export default function Home() {
       <SecaoHistoria />
 
       {/* Acomodações */}
-      <section className="bg-marfim py-24 md:py-32">
+      <section className="bg-marfim py-8 md:py-10">
         <div className="mx-auto max-w-site px-5 md:px-8">
           <CabecalhoSecao titulo="Quartos e flats pensados para você" />
-          <div className="mt-14 grid gap-6 md:grid-cols-3 md:gap-7">
+          <div className="mt-6 grid gap-6 md:grid-cols-3 md:gap-7">
             {ACOMODACOES.map((ac, i) => (
               <Reveal key={ac.slug} delay={i * 0.1} y={36}>
                 <article className="group flex h-full flex-col overflow-hidden rounded-xl bg-verde shadow-[0_14px_40px_-22px_rgba(27,34,29,.45)] transition-shadow duration-500 hover:shadow-[0_22px_50px_-20px_rgba(27,34,29,.5)]">
@@ -82,7 +82,7 @@ export default function Home() {
                   </Link>
                   <div className="flex flex-1 flex-col items-center px-6 pt-7 pb-8 text-center">
                     <h3 className="font-display text-2xl text-marfim">{ac.nome}</h3>
-                    <p className="mt-2 max-w-xs text-[15px] leading-relaxed text-marfim/75">{RESUMO[ac.slug] ?? ac.subtitulo}</p>
+                    <p className="mt-2 max-w-sm text-[15px] leading-relaxed text-marfim/75">{RESUMO[ac.slug] ?? ac.subtitulo}</p>
                     <p className="mt-5 text-[12px] tracking-[0.14em] text-marfim/75 uppercase">
                       A partir de <span className="font-display text-2xl tracking-normal text-dourado-claro normal-case">{brl(aPartirDe(ac))}</span> / diária
                     </p>
@@ -94,7 +94,7 @@ export default function Home() {
               </Reveal>
             ))}
           </div>
-          <div className="mt-12 text-center">
+          <div className="mt-6 text-center">
             <Link href="/acomodacoes" className="pressionavel inline-flex h-11 items-center rounded-md border border-verde/40 px-7 text-[12px] font-medium tracking-[0.16em] text-verde uppercase hover:border-verde hover:bg-verde hover:text-marfim">
               Comparar todas as acomodações
             </Link>
@@ -109,10 +109,10 @@ export default function Home() {
       <VideoDrone />
 
       {/* Experiências */}
-      <section id="experiencias" className="relative scroll-mt-20 overflow-hidden bg-salvia-escura py-24 md:py-32">
+      <section id="experiencias" className="relative scroll-mt-20 overflow-hidden bg-salvia-escura py-8 md:py-10">
         <div className="mx-auto max-w-site px-5 md:px-8">
           <CabecalhoSecao titulo="Experiências para viver aqui" claro />
-          <div className="mt-14 grid gap-x-5 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {EXPERIENCIAS.map(({ Icone, src, alt, nome, texto, href, pesqueiro }, i) => (
               <Reveal key={nome} delay={i * 0.08} y={32}>
                 <Link href={href} className="group block text-center">
@@ -128,13 +128,13 @@ export default function Home() {
                       <Icone className="size-8" />
                     </span>
                   </div>
-                  <h3 className="mt-12 text-[13px] font-medium tracking-[0.16em] text-marfim uppercase">{nome}</h3>
-                  <p className="mx-auto mt-2 max-w-[16rem] text-[15px] leading-relaxed text-marfim/85">{texto}</p>
+                  <h3 className="mt-11 text-[13px] font-medium tracking-[0.16em] text-marfim uppercase">{nome}</h3>
+                  <p className="mx-auto mt-2 max-w-sm text-[15px] leading-relaxed text-marfim/85">{texto}</p>
                 </Link>
               </Reveal>
             ))}
           </div>
-          <div className="mt-14 text-center">
+          <div className="mt-6 text-center">
             <Link href="/pesca" className="pressionavel inline-flex h-11 items-center rounded-md border border-marfim/45 px-7 text-[12px] font-medium tracking-[0.16em] text-marfim uppercase hover:border-dourado hover:bg-dourado hover:text-verde-noite">
               Como funciona a pesca
             </Link>
@@ -155,8 +155,8 @@ export default function Home() {
       <GaleriaRolo />
 
       {/* Como chegar: endereço, rotas e mapa */}
-      <section id="localizacao" className="scroll-mt-20 bg-marfim py-24 md:py-32" aria-labelledby="titulo-localizacao">
-        <div className="mx-auto grid max-w-site grid-cols-1 gap-12 px-5 md:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-16">
+      <section id="localizacao" className="scroll-mt-20 bg-marfim py-8 md:py-10" aria-labelledby="titulo-localizacao">
+        <div className="mx-auto grid max-w-site grid-cols-1 gap-6 px-5 md:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-8">
           <div className="flex flex-col">
             <h2 id="titulo-localizacao" className="font-display text-[clamp(2rem,4vw,3rem)] leading-[1.1] text-verde"><TextoFluido texto="Como chegar" /></h2>
             <address className="mt-6 text-[clamp(1.15rem,1.6vw,1.35rem)] leading-snug text-verde not-italic">
@@ -198,12 +198,12 @@ export default function Home() {
       </section>
 
       {/* Informações: estrutura, regras, dúvidas e formulário de contato */}
-      <section id="contato" className="scroll-mt-20 bg-marfim pb-24 md:pb-32" aria-labelledby="titulo-informacoes">
-        <div className="mx-auto max-w-site border-t border-verde/15 px-5 pt-16 md:px-8 lg:pt-20">
+      <section id="contato" className="scroll-mt-20 bg-marfim pb-8 md:pb-10" aria-labelledby="titulo-informacoes">
+        <div className="mx-auto max-w-site border-t border-verde/15 px-5 pt-6 md:px-8 lg:pt-8">
           <h2 id="titulo-informacoes" className="font-display text-[clamp(2rem,4vw,3rem)] leading-[1.1] text-verde"><TextoFluido texto="Informações do hotel" /></h2>
-          <p className="mt-4 max-w-md text-verde/75">A estrutura, as regras da casa e as dúvidas mais comuns. Ficou alguma pergunta? Fale com a gente.</p>
+          <p className="mt-4 max-w-3xl text-verde/75">A estrutura, as regras da casa e as dúvidas mais comuns. Ficou alguma pergunta? Fale com a gente.</p>
 
-          <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-verde/10 bg-verde/10 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-verde/10 bg-verde/10 sm:grid-cols-2 lg:grid-cols-3">
             {ESTRUTURA_HOTEL.map((e) => (
               <li key={e.nome} className="bg-marfim p-7">
                 <h3 className="font-display text-2xl text-verde">{e.nome}</h3>
@@ -212,7 +212,7 @@ export default function Home() {
             ))}
           </ul>
 
-          <div className="mt-16 grid items-start gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+          <div className="mt-8 grid items-start gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-8">
             <div>
               <h3 className="font-display text-3xl text-verde">Regras da casa</h3>
               <ul className="mt-6 space-y-3 text-[15px] leading-relaxed text-verde/80">
@@ -223,7 +223,7 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              <h3 className="font-display mt-14 mb-2 text-3xl text-verde">Dúvidas frequentes</h3>
+              <h3 className="font-display mt-6 mb-2 text-3xl text-verde">Dúvidas frequentes</h3>
               <Faq umaColuna />
             </div>
             {/* seu Tião, apoiado no topo do formulário, apontando para ele */}

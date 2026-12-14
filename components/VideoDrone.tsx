@@ -77,13 +77,13 @@ export function VideoDrone() {
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-verde-noite/80 to-transparent" />
       </div>
 
-      <div className="mx-auto flex min-h-[78svh] max-w-site flex-col items-center justify-center px-5 py-24 text-center md:min-h-[86svh] md:px-8">
+      <div className="mx-auto flex min-h-[56svh] max-w-site flex-col items-center justify-center px-5 py-8 text-center md:min-h-[64svh] md:px-8">
         <Reveal y={24} className="flex flex-col items-center">
           <h2 id="titulo-drone" className="font-display max-w-3xl text-[clamp(2.2rem,5vw,4.2rem)] leading-[1.06] text-balance">
             <TextoFluido texto="Entre lagos, verde e céu aberto" />
           </h2>
           <Ornamento className="mt-5 text-dourado" />
-          <p className="mt-5 max-w-xl text-marfim">
+          <p className="mt-5 max-w-2xl text-marfim">
             O hotel fica às margens dos lagos de pesca, cercado de natureza, com piscinas e o pôr do sol de Itapuranga.
           </p>
           <button

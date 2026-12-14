@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Foto } from "@/components/Foto";
-import { Logo } from "@/components/Logo";
 import { PadraoOndas } from "@/components/Padrao";
 import { Reveal } from "@/components/Motion";
 import { TextoFluido } from "@/components/TextoFluido";
-import { TituloMarca } from "@/components/TituloMarca";
 import { IconeInstagram, IconeIsca, IconeLago, IconePesca, IconePessoa, IconeRelogio, IconeSuporteVara, VarasCruzadas } from "@/components/Icones";
 import { IconeWhatsApp } from "@/components/WhatsAppFlutuante";
 import { HOTEL, PESCA, REGRAS_PESCA } from "@/lib/data";
@@ -46,19 +44,27 @@ export default function Page() {
   return (
     <div className="bg-azul text-marfim">
       {/* Abertura */}
-      <section className="relative overflow-hidden pt-40 pb-24 md:pt-48 md:pb-32">
+      <section className="relative overflow-hidden pt-28 pb-8 md:pt-32 md:pb-10">
         <div className="absolute inset-0 opacity-30"><Foto src="/fotos/pesca-margem.webp" alt="" className="size-full" prioridade /></div>
         <div className="absolute inset-0 bg-gradient-to-b from-azul/70 via-azul/85 to-azul" />
         <PadraoOndas className="absolute inset-0" opacidade={0.5} />
-        <div className="relative mx-auto grid max-w-site items-center gap-16 px-5 md:px-8 lg:grid-cols-[1.2fr_1fr]">
+        <div className="relative mx-auto grid max-w-site items-center gap-8 px-5 md:px-8 lg:grid-cols-[1.2fr_1fr]">
           <div>
             <p className="text-[13px] font-medium tracking-[0.22em] text-dourado uppercase">Clube de Pesca</p>
-            <p className="font-display mt-6 mb-4 text-3xl text-dourado-claro italic md:text-4xl">Recanto do</p>
-            <TituloMarca as="h1" texto="PIRARUCU" letra={3} className="text-[clamp(3rem,9vw,6.5rem)] text-marfim" corTraco="#c8b28a" />
-            <p className="font-display mt-8 max-w-xl text-2xl leading-snug md:text-3xl">
+            <h1 className="mt-4">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/marca/logo-recanto-pirarucu.webp`}
+                alt="Recanto do Pirarucu"
+                width={281}
+                height={269}
+                className="h-auto w-56 md:w-[281px]"
+              />
+            </h1>
+            <p className="font-display mt-6 max-w-2xl text-2xl leading-snug md:text-3xl">
               O pesqueiro ao lado do hotel. Hóspedes pescam a qualquer hora, e quem vem só passar o dia pesca no day use, das {PESCA.dayUseHorario}.
             </p>
-            <div className="mt-10 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-3">
               <Link href="#contato-pesqueiro" className="pressionavel inline-flex h-14 items-center rounded-md bg-dourado px-8 text-[13px] font-medium tracking-[0.14em] text-azul-noite uppercase hover:bg-dourado-claro">
                 Falar com o pesqueiro
               </Link>
@@ -67,8 +73,7 @@ export default function Page() {
               </Link>
             </div>
           </div>
-          <div className="flex flex-col items-center gap-6 rounded-2xl border border-dourado/30 bg-azul-noite/45 p-10 text-center backdrop-blur md:p-12">
-            <Logo somentePeixe className="w-44 md:w-52" />
+          <div className="flex flex-col items-center gap-6 rounded-2xl border border-dourado/30 bg-azul-noite/45 p-8 text-center backdrop-blur md:p-10">
             <dl className="grid w-full grid-cols-2 divide-x divide-dourado/25">
               <div className="px-3">
                 <dt className="text-[12px] tracking-[0.16em] text-dourado uppercase">Hóspedes</dt>
@@ -86,7 +91,7 @@ export default function Page() {
       </section>
 
       {/* No lago */}
-      <section className="pb-24 md:pb-32" aria-label="Fotos do pesqueiro">
+      <section className="pb-8 md:pb-10" aria-label="Fotos do pesqueiro">
         <div className="mx-auto grid max-w-site gap-4 px-5 md:grid-cols-[1fr_0.9fr] md:px-8">
           <Reveal y={24} className="overflow-hidden rounded-2xl md:row-span-2">
             <Foto src="/fotos/pesca-pier.webp" alt="Pescador de boné vermelho arremessando do píer, com o lago e as palmeiras ao fundo" className="aspect-[3/4] size-full md:aspect-auto md:h-full" />
@@ -101,8 +106,8 @@ export default function Page() {
       </section>
 
       {/* O pirarucu */}
-      <section className="pb-24 md:pb-32" aria-labelledby="titulo-pirarucu">
-        <div className="mx-auto grid max-w-site items-center gap-10 px-5 md:px-8 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
+      <section className="pb-8 md:pb-10" aria-labelledby="titulo-pirarucu">
+        <div className="mx-auto grid max-w-site items-center gap-10 px-5 md:px-8 lg:grid-cols-[1.35fr_1fr] lg:gap-8">
           <Reveal y={24} className="overflow-hidden rounded-2xl">
             <Foto src="/fotos/pesca-pirarucu.webp" alt="Casal dentro do lago segurando um pirarucu enorme antes de soltá-lo" className="aspect-[4/3] w-full" />
           </Reveal>
@@ -118,11 +123,11 @@ export default function Page() {
       </section>
 
       {/* Gigantes do lago */}
-      <section className="pb-24 md:pb-32" aria-labelledby="titulo-gigantes">
+      <section className="pb-8 md:pb-10" aria-labelledby="titulo-gigantes">
         <div className="mx-auto max-w-site px-5 md:px-8">
           <h2 id="titulo-gigantes" className="font-display text-4xl md:text-5xl"><TextoFluido texto="Gigantes do lago" /></h2>
-          <p className="mt-4 max-w-xl text-marfim/75">Alguns dos peixes que já saíram da água por aqui, antes de voltar para ela.</p>
-          <ul className="mt-12 grid gap-8 md:grid-cols-3 md:gap-6">
+          <p className="mt-4 max-w-3xl text-marfim/75">Alguns dos peixes que já saíram da água por aqui, antes de voltar para ela.</p>
+          <ul className="mt-6 grid gap-8 md:grid-cols-3 md:gap-6">
             {PEIXES.map(({ nome, texto, foto, alt }, i) => (
               <li key={nome}>
                 <Reveal delay={i * 0.08} y={28} className="group">
@@ -139,10 +144,10 @@ export default function Page() {
       </section>
 
       {/* Como funciona */}
-      <section className="bg-azul-escuro py-24 md:py-32">
+      <section className="bg-azul-escuro py-8 md:py-10">
         <div className="mx-auto max-w-site px-5 md:px-8">
           <h2 className="font-display text-4xl md:text-5xl"><TextoFluido texto="Como funciona" /></h2>
-          <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-dourado/15 bg-dourado/15 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-dourado/15 bg-dourado/15 sm:grid-cols-2 lg:grid-cols-4">
             {COMO.map(({ Icone, titulo, texto }) => (
               <li key={titulo} className="bg-azul-escuro p-8">
                 <Icone className="size-11 text-dourado" />
@@ -160,16 +165,16 @@ export default function Page() {
       </section>
 
       {/* Aluguel e estrutura, no tom da arte do pesqueiro */}
-      <section className="relative overflow-hidden py-24 md:py-32">
+      <section className="relative overflow-hidden py-8 md:py-10">
         <PadraoOndas className="absolute inset-0" opacidade={0.45} />
         <div className="relative mx-auto max-w-site px-5 text-center md:px-8">
           <VarasCruzadas className="mx-auto w-28 text-dourado" />
           <p className="font-display mt-8 text-2xl tracking-[0.06em] text-marfim/85 uppercase md:text-3xl">Você não tem vara?</p>
           <h2 className="font-display mt-2 text-[clamp(2.6rem,7vw,5rem)] leading-none tracking-[0.04em] uppercase">A gente aluga.</h2>
-          <p className="mx-auto mt-6 max-w-xl text-marfim/80">
+          <p className="mx-auto mt-6 max-w-3xl text-marfim/80">
             Não precisa trazer nada de casa. No {PESCA.nomeCurto} você aluga vara, encontra isca à venda e ainda tem suporte para deixar tudo posicionado enquanto aproveita o dia.
           </p>
-          <ul className="mt-14 grid gap-6 text-left sm:grid-cols-3">
+          <ul className="mt-6 grid gap-6 text-left sm:grid-cols-3">
             {ESTRUTURA.map(({ Icone, nome, texto }, i) => (
               <li key={nome}>
                 <Reveal delay={i * 0.08} y={24} className="h-full rounded-2xl border border-dourado/20 bg-azul-noite/40 p-7">
@@ -184,12 +189,12 @@ export default function Page() {
       </section>
 
       {/* Cabanas na margem */}
-      <section className="bg-azul-escuro py-24 md:py-32" aria-labelledby="titulo-cabanas">
-        <div className="mx-auto grid max-w-site items-center gap-14 px-5 md:px-8 lg:grid-cols-[1fr_1.1fr]">
+      <section className="bg-azul-escuro py-8 md:py-10" aria-labelledby="titulo-cabanas">
+        <div className="mx-auto grid max-w-site items-center gap-8 px-5 md:px-8 lg:grid-cols-[1fr_1.1fr]">
           <div>
             <p className="text-[13px] font-medium tracking-[0.22em] text-dourado uppercase">Na beira do lago</p>
             <h2 id="titulo-cabanas" className="font-display mt-5 text-4xl leading-tight md:text-5xl">Cabanas na beira d’água.</h2>
-            <p className="mt-6 max-w-lg text-marfim/80">
+            <p className="mt-6 max-w-2xl text-marfim/80">
               As cabanas do {PESCA.nomeCurto} ficam enfileiradas na margem do lago. É o seu ponto de pesca: chega, arma as varas e passa o dia ali.
             </p>
             <ul className="mt-10 grid gap-x-8 gap-y-7 sm:grid-cols-2">
@@ -218,11 +223,11 @@ export default function Page() {
 
       {/* Contato do pesqueiro: o serviço é terceirizado, então o cliente fala direto com ele */}
       <section id="contato-pesqueiro" className="scroll-mt-20" aria-labelledby="titulo-contato-pesqueiro">
-        <div className="mx-auto grid max-w-site items-center gap-12 px-5 py-20 md:px-8 md:py-24 lg:grid-cols-[1fr_1fr]">
+        <div className="mx-auto grid max-w-site items-center gap-6 px-5 py-8 md:px-8 md:py-8 lg:grid-cols-[1fr_1fr]">
           <div>
             <IconePesca className="size-11 text-dourado" />
             <h2 id="titulo-contato-pesqueiro" className="font-display mt-6 text-4xl md:text-5xl">Fale com o pesqueiro</h2>
-            <p className="mt-4 max-w-md text-marfim/75">
+            <p className="mt-4 max-w-2xl text-marfim/75">
               Valores, day use, aluguel de vara e dúvidas sobre a pesca são com a equipe do {PESCA.nomeCurto}. Hóspedes do hotel pescam 24 horas; visitantes, das {PESCA.dayUseHorario}.
             </p>
           </div>
@@ -251,10 +256,10 @@ export default function Page() {
       </section>
 
       {/* Regras */}
-      <section className="bg-azul-escuro py-24 md:py-28">
+      <section className="bg-azul-escuro py-8 md:py-10">
         <div className="mx-auto max-w-site px-5 md:px-8">
           <h2 className="font-display text-4xl md:text-5xl"><TextoFluido texto="Regras da pesca" /></h2>
-          <div className="mt-12 grid gap-10 md:grid-cols-3">
+          <div className="mt-6 grid gap-10 md:grid-cols-3">
             <div>
               <h3 className="text-[15px] text-dourado">Iscas permitidas</h3>
               <ul className="mt-3 space-y-2 text-marfim/85">{REGRAS_PESCA.iscasPermitidas.map((x) => <li key={x}>{x}</li>)}</ul>
@@ -268,7 +273,7 @@ export default function Page() {
               <ul className="mt-3 space-y-2 text-marfim/85">{REGRAS_PESCA.equipamentosProibidos.map((x) => <li key={x}>{x}</li>)}</ul>
             </div>
           </div>
-          <ul className="mt-12 space-y-3 border-t border-dourado/15 pt-8 text-[15px] text-marfim/75">
+          <ul className="mt-6 space-y-3 border-t border-dourado/15 pt-8 text-[15px] text-marfim/75">
             {REGRAS_PESCA.avisos.map((x) => <li key={x}>{x}</li>)}
           </ul>
         </div>

@@ -7,10 +7,10 @@ import { CabecalhoSecao } from "./Secao";
 /** Chamada na home para a página de projetos futuros. */
 export function SecaoProjetos() {
   return (
-    <section className="bg-verde py-24 text-marfim md:py-32" aria-label="Projetos futuros">
+    <section className="bg-verde py-8 text-marfim md:py-10" aria-label="Projetos futuros">
       <div className="mx-auto max-w-site px-5 md:px-8">
         <CabecalhoSecao titulo="Vem coisa nova por aí" texto="O hotel está crescendo. Conheça os projetos que estão a caminho." claro />
-        <div className="mt-14 grid gap-6 md:grid-cols-2 md:gap-7">
+        <div className="mt-6 grid gap-6 md:grid-cols-2 md:gap-7">
           {PROJETOS.map((p, i) => (
             <Reveal key={p.slug} delay={i * 0.1} y={32}>
               <Link href={`/projetos#${p.slug}`} className="group block overflow-hidden rounded-xl bg-verde-noite">

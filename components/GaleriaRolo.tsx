@@ -210,7 +210,7 @@ export function GaleriaRolo() {
             <div className="mx-auto max-w-site">
               <h2 className="font-display max-w-xl text-[clamp(2.3rem,5.4vw,4.6rem)] leading-[1.04] text-marfim text-balance"><TextoFluido texto="Ambientes que ficam na memória" /></h2>
               <Ornamento className="mt-5 text-dourado" />
-              <p className="mt-4 max-w-md text-marfim/75">Role para entrar nas fotos. No fim, o rolo completo com {ROLO.length} fotos do hotel.</p>
+              <p className="mt-4 max-w-xl text-marfim/75">Role para entrar nas fotos. No fim, o rolo completo com {ROLO.length} fotos do hotel.</p>
               <a href="#rolo-completo" className="pressionavel pointer-events-auto mt-7 inline-flex h-11 items-center rounded-md border border-marfim/35 px-6 text-[12px] font-medium tracking-[0.16em] text-marfim uppercase hover:border-dourado hover:bg-dourado hover:text-verde-noite">
                 Ver todas as fotos
               </a>
@@ -241,7 +241,7 @@ export function GaleriaRolo() {
                   {SEQUENCIA.map((q, i) => (
                     <div key={q.titulo} className={`rolo-legenda ${i === quadro ? "rolo-ativa" : i < quadro ? "rolo-passou" : ""}`} aria-hidden={i !== quadro}>
                       <h3 className="font-display text-[clamp(2.2rem,6vw,5rem)] leading-[1.02] text-marfim">{q.titulo}</h3>
-                      <p className="mt-3 max-w-md text-marfim/80">{q.texto}</p>
+                      <p className="mt-3 max-w-xl text-marfim/80">{q.texto}</p>
                     </div>
                   ))}
                 </div>
@@ -299,7 +299,7 @@ function RoloCompleto() {
   const num = (src: string) => String(ROLO.findIndex((r) => r.src === src) + 1).padStart(2, "0");
 
   return (
-    <div id="rolo-completo" className="relative scroll-mt-16 bg-verde-noite pt-24 pb-28 text-marfim md:pt-32">
+    <div id="rolo-completo" className="relative scroll-mt-16 bg-verde-noite pt-10 pb-10 text-marfim md:pt-12">
       <div className="mx-auto max-w-site px-5 md:px-8">
         <div className="flex flex-wrap items-end justify-between gap-8">
           <div>
@@ -328,7 +328,7 @@ function RoloCompleto() {
         </div>
 
         {/* folha de contato: tira de filme com perfurações */}
-        <ul className="rolo-folha mt-12 grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+        <ul className="rolo-folha mt-6 grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {lista.map((r, i) => (
             <li key={r.src}>
               <button type="button" onClick={() => abrir(i)} className="group block w-full cursor-pointer text-left">

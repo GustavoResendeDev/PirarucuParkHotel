@@ -6,8 +6,8 @@ import { TextoFluido } from "./TextoFluido";
 /** Breve introdução com a história do seu Tião, fundador do hotel. */
 export function SecaoHistoria() {
   return (
-    <section id="historia" className="scroll-mt-20 bg-marfim py-24 md:py-32" aria-labelledby="titulo-historia">
-      <div className="mx-auto grid max-w-site items-stretch gap-12 px-5 md:grid-cols-[0.8fr_1fr] xl:grid-cols-[1fr_1.3fr] xl:gap-20 md:gap-16 md:px-8">
+    <section id="historia" className="scroll-mt-20 bg-marfim py-8 md:py-10" aria-labelledby="titulo-historia">
+      <div className="mx-auto grid max-w-site items-stretch gap-6 px-5 md:grid-cols-[0.8fr_1fr] xl:grid-cols-[1fr_1.3fr] xl:gap-10 md:gap-8 md:px-8">
         <Reveal y={28} className="mx-auto w-full max-w-sm overflow-hidden rounded-2xl md:h-full md:max-w-none">
           <Foto src={HISTORIA.foto} alt="Seu Tião, fundador do Pirarucu Park Hotel" className="aspect-[4/5] w-full md:aspect-auto md:h-full" />
         </Reveal>
@@ -20,7 +20,7 @@ export function SecaoHistoria() {
             <p key={p} className={`${i ? "mt-4" : "mt-7"} max-w-3xl text-[17px] leading-relaxed text-verde/80`}>{p}</p>
           ))}
           <blockquote className="mt-9 max-w-3xl border-l-2 border-dourado pl-5">
-            <p className="font-display text-2xl leading-snug text-verde italic md:text-[1.75rem]">“{HISTORIA.citacao}”</p>
+            <p className="font-display text-xl leading-snug text-verde italic md:text-[1.75rem]">“{HISTORIA.citacao}”</p>
           </blockquote>
         </div>
       </div>

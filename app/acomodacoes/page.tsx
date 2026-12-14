@@ -16,27 +16,27 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <div className="bg-marfim">
-      <div className="relative overflow-hidden bg-verde pt-36 pb-20 text-marfim md:pt-44">
+      <div className="relative overflow-hidden bg-verde pt-36 pb-8 text-marfim md:pt-44">
         <Padrao cor="#c8b28a" opacidade={0.08} className="absolute inset-0" />
         <div className="relative mx-auto max-w-site px-5 md:px-8">
         <TituloMarca as="h1" texto="ACOMODAÇÕES" letra={6} className="text-[clamp(2.6rem,7vw,5.4rem)] text-dourado" corTraco="#e9dfcb" />
-        <p className="mt-8 max-w-xl text-lg text-marfim/85">Todos os quartos têm vista para o lago, e as diárias incluem café da manhã, piscinas aquecidas abertas 24 horas e estacionamento. Para reservar, fale com a nossa equipe pelo WhatsApp.</p>
+        <p className="mt-8 max-w-3xl text-lg text-marfim/85">Todos os quartos têm vista para o lago, e as diárias incluem café da manhã, piscinas aquecidas abertas 24 horas e estacionamento. Para reservar, fale com a nossa equipe pelo WhatsApp.</p>
         </div>
       </div>
-      <div className="mx-auto max-w-site px-5 pb-28 md:px-8">
+      <div className="mx-auto max-w-site px-5 pb-10 md:px-8">
 
-        <div className="pt-20 space-y-24 md:space-y-32">
+        <div className="pt-8 space-y-10 md:space-y-12">
           {ACOMODACOES.map((ac, i) => (
             <Reveal key={ac.slug}>
-              <article className={`grid items-center gap-10 lg:grid-cols-2 lg:gap-16 ${i % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}>
+              <article className={`grid items-center gap-10 lg:grid-cols-2 lg:gap-8 ${i % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}>
                 <Link href={`/acomodacoes/${ac.slug}`} className="group block overflow-hidden rounded-2xl" aria-label={`Ver fotos e detalhes do ${ac.nome}`}>
                   <Foto src={ac.fotos[0]} alt={`${ac.nome}: ${ac.subtitulo.toLowerCase()}`} paleta={ac.paleta} rotulo={ac.nome} className="aspect-[4/3] transition-transform duration-[1.4s] ease-[var(--ease-premium)] group-hover:scale-[1.04]" />
                 </Link>
                 <div>
                   <h2 className="font-display text-5xl text-balance text-verde md:text-6xl">{ac.nome}</h2>
                   <p className="mt-3 text-[17px] text-salvia-escura">{ac.subtitulo}</p>
-                  <p className="mt-5 max-w-lg leading-relaxed text-verde/80">{ac.descricao}</p>
-                  <ul className="mt-6 flex max-w-lg flex-wrap gap-2">
+                  <p className="mt-5 max-w-xl leading-relaxed text-verde/80">{ac.descricao}</p>
+                  <ul className="mt-6 flex max-w-xl flex-wrap gap-2">
                     {ac.destaques.map((c) => (
                       <li key={c} className="rounded-full bg-verde px-3 py-1.5 text-sm text-marfim">{c}</li>
                     ))}

@@ -7,10 +7,10 @@ import { TextoFluido } from "./TextoFluido";
 /** Café da manhã em destaque: artesanal, feito na cozinha do hotel e incluso na diária. */
 export function SecaoCafe() {
   return (
-    <section id="cafe" className="scroll-mt-20 bg-areia-clara py-24 md:py-32" aria-labelledby="titulo-cafe">
+    <section id="cafe" className="scroll-mt-20 bg-areia-clara py-8 md:py-10" aria-labelledby="titulo-cafe">
       <div className="mx-auto max-w-site px-5 md:px-8">
         {/* texto em cima: título à esquerda, texto e itens à direita */}
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-8">
           <div>
             <IconeCafe className="size-12 text-dourado-escuro" />
             <p className="mt-6 text-[13px] font-medium tracking-[0.22em] text-dourado-escuro uppercase">Incluso em toda diária · {CAFE.horario}</p>
@@ -37,7 +37,7 @@ export function SecaoCafe() {
         </div>
 
         {/* fotos verticais lado a lado: 6 no computador, 3 no tablet, 2 no celular */}
-        <ul className="mt-14 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 xl:grid-cols-6">
+        <ul className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 xl:grid-cols-6">
           {CAFE.fotos.map((f, i) => (
             <li key={f.src}>
               <Reveal y={28} delay={0.06 * i} className="overflow-hidden rounded-2xl">

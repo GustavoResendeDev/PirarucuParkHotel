@@ -32,14 +32,14 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <Foto src={capa} alt={`${ac.nome}: ${ac.subtitulo.toLowerCase()}`} paleta={ac.paleta} className="size-full" prioridade />
         </Parallax>
         <div className="absolute inset-0 bg-gradient-to-t from-verde-noite/85 via-verde-noite/20 to-verde-noite/45" />
-        <div className="relative mx-auto flex h-full max-w-site flex-col justify-end px-5 pb-14 md:px-8">
+        <div className="relative mx-auto flex h-full max-w-site flex-col justify-end px-5 pb-6 md:px-8">
           <Link href="/acomodacoes" className="mb-6 inline-flex min-h-11 w-fit items-center text-[15px] text-marfim/75 hover:text-marfim">Todas as acomodações</Link>
           <h1 className="font-display text-5xl leading-none text-balance md:text-8xl"><TextoFluido texto={ac.nome} passo={34} /></h1>
           <p className="mt-4 text-lg text-dourado-claro">{ac.subtitulo}</p>
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-site gap-16 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-[1.35fr_1fr]">
+      <section className="mx-auto grid max-w-site gap-8 px-5 py-8 md:px-8 md:py-10 lg:grid-cols-[1.35fr_1fr]">
         <div>
           <p className="font-display text-3xl leading-snug text-verde md:text-4xl">{ac.descricao}</p>
           <ul className="mt-10 flex flex-wrap gap-2">
@@ -47,7 +47,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               <li key={c} className="rounded-full bg-verde px-4 py-2 text-[15px] text-marfim">{c}</li>
             ))}
           </ul>
-          <div className="mt-12 grid gap-10 sm:grid-cols-2">
+          <div className="mt-6 grid gap-10 sm:grid-cols-2">
             <div>
               <h2 className="text-[15px] text-salvia-escura">Camas</h2>
               <ul className="mt-3 space-y-2 text-verde">
@@ -62,7 +62,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             </div>
           </div>
           <p className="mt-8 text-[15px] text-verde/80">Até {ac.capacidade} pessoas. Crianças até {HOTEL.idadeCriancaGratis} anos não pagam. Temos elevador e banheiro adaptado.</p>
-          <div className="mt-14 grid grid-cols-2 gap-3 md:gap-4">
+          <div className="mt-6 grid grid-cols-2 gap-3 md:gap-4">
             {demais.map((f, k) => (
               <Reveal key={f} y={24} className={k === 0 && demais.length % 2 === 1 ? "col-span-2" : ""}>
                 <Foto src={f} alt={`${ac.nome}, foto ${k + 2}`} paleta={ac.paleta} className={`rounded-2xl ${k === 0 && demais.length % 2 === 1 ? "aspect-[16/9]" : "aspect-[4/5]"}`} />
@@ -89,7 +89,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         </aside>
       </section>
 
-      <Link href={`/acomodacoes/${prox.slug}`} className="group block bg-verde py-20 text-center">
+      <Link href={`/acomodacoes/${prox.slug}`} className="group block bg-verde py-8 text-center">
         <span className="text-[15px] text-dourado">Próxima acomodação</span>
         <span className="font-display mt-3 block text-5xl text-marfim transition-transform duration-300 ease-[var(--ease-premium)] group-hover:translate-x-2 md:text-7xl">{prox.nome}</span>
       </Link>

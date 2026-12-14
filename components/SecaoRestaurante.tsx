@@ -8,14 +8,14 @@ import { IconeWhatsApp } from "./WhatsAppFlutuante";
 /** Restaurante: funciona à parte do hotel. Algumas fotos, o cardápio e o contato dele. */
 export function SecaoRestaurante() {
   return (
-    <section id="restaurante" className="scroll-mt-20 bg-azul py-24 text-marfim md:py-32" aria-label="Restaurante">
+    <section id="restaurante" className="scroll-mt-20 bg-azul py-8 text-marfim md:py-10" aria-label="Restaurante">
       <div className="mx-auto max-w-site px-5 md:px-8">
         <CabecalhoSecao
           titulo="Restaurante"
           texto={`O ${RESTAURANTE.nome} funciona ao lado do hotel, com atendimento próprio, de ${RESTAURANTE.funcionamento.toLowerCase()}. Aberto a hóspedes e visitantes.`}
           claro
         />
-        <ul className="mt-14 grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4">
+        <ul className="mt-6 grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4">
           {RESTAURANTE.fotos.map((f, i) => (
             <li key={f.src}>
               <Reveal delay={i * 0.07} y={28} className="overflow-hidden rounded-xl">
@@ -24,7 +24,7 @@ export function SecaoRestaurante() {
             </li>
           ))}
         </ul>
-        <div className="mt-14 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <a href={RESTAURANTE.cardapio} target="_blank" rel="noopener" className="pressionavel inline-flex h-12 items-center rounded-md bg-dourado px-7 text-[12px] font-medium tracking-[0.16em] text-azul-noite uppercase hover:bg-dourado-claro">
             Ver o cardápio
           </a>

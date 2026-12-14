@@ -21,7 +21,7 @@ const tituloColuna = "font-display mb-5 text-xl text-dourado-claro";
 export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-verde-noite text-marfim/75">
-      <div className="relative mx-auto grid max-w-site grid-cols-1 gap-x-6 sm:grid-cols-2 gap-y-12 px-5 pt-20 pb-12 sm:gap-x-10 md:px-8 lg:grid-cols-[1.4fr_1fr_1fr] lg:pt-24">
+      <div className="relative mx-auto grid max-w-site grid-cols-1 gap-x-6 sm:grid-cols-2 gap-y-8 px-5 pt-10 pb-6 sm:gap-x-10 md:px-8 lg:grid-cols-[1.4fr_1fr_1fr] lg:pt-12">
         <div className="col-span-full lg:col-span-1">
           <LinkInicio className="inline-block w-40 rounded-sm md:w-44">
             <Logo cor="dourado" className="w-full" />
