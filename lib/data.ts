@@ -226,10 +226,20 @@ export const PROJETOS = [
   {
     slug: "restaurante",
     nome: "Reforma do restaurante",
-    resumo: "Um restaurante renovado, maior e mais aberto para o lago.",
-    texto: "O restaurante vai ganhar um novo espaço, pensado para receber hóspedes e visitantes com mais conforto e com o lago à vista. O projeto está em fase de maquete.",
-    imagem: "/fotos/projeto-restaurante.webp",
+    resumo: "Um restaurante novo na beira do lago, aberto para a água.",
+    texto: "O Recanto do Pirarucu vai ganhar um restaurante todo novo: cobertura de palha, forro de bambu, luminárias de rede de pesca, bar com churrasqueira, um aquário com o nome da casa e varandas abertas para o lago. As imagens são do projeto de arquitetura.",
+    imagem: "/fotos/projeto-restaurante-fachada.webp",
+    alt: "Projeto do novo restaurante ao entardecer: quiosques de palha, mesas no deck e o painel do Recanto do Pirarucu iluminado",
     paleta: ["#9c8660", "#364339"] as [string, string],
+    // imagens do projeto (renderizações), na ordem da galeria
+    galeria: [
+      { src: "/fotos/projeto-restaurante-aerea.webp", alt: "Vista aérea do projeto: o restaurante na beira do lago, com varandas, ombrelones e fontes iluminadas na água" },
+      { src: "/fotos/projeto-restaurante-varanda.webp", alt: "Varanda do novo restaurante com forro de bambu, pilares de pedra e vista para o lago" },
+      { src: "/fotos/projeto-restaurante-salao.webp", alt: "Salão do novo restaurante com luminárias de rede de pesca, buffet e arcos de bambu abertos para o lago" },
+      { src: "/fotos/projeto-restaurante-bar.webp", alt: "Bar do novo restaurante com balcão verde, churrasqueira e a parede laranja com o nome Pirarucu" },
+      { src: "/fotos/projeto-restaurante-aquario.webp", alt: "Aquário com o nome Pirarucu entre arcos de bambu, com o lago e a mata ao fundo" },
+    ],
+    credito: "Projeto e imagens: @studio.lpbarquitetura e @casacarol.arq",
   },
   {
     slug: "praia",
@@ -237,6 +247,9 @@ export const PROJETOS = [
     resumo: "Uma faixa de areia na beira do lago, só para os hóspedes.",
     texto: "Uma praia de água doce às margens do lago, com areia, sombra e acesso direto à água, para aproveitar o dia sem sair do hotel.",
     imagem: "/fotos/projeto-praia.webp",
+    alt: "Praia privativa: imagem do projeto",
+    galeria: [] as { src: string; alt: string }[],
+    credito: "",
     paleta: ["#70826a", "#1f2a22"] as [string, string],
   },
 ];

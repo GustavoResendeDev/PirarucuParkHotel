@@ -30,7 +30,7 @@ Cloudflare: `npm run deploy:cf` gera o site e publica em https://pirarucu-park-h
 ## Pendências do hotel
 
 - Termos e condições oficiais (hoje o site usa `REGRAS` em `lib/data.ts`).
-- Imagens da maquete 3D: `public/fotos/projeto-restaurante.webp` e `public/fotos/projeto-praia.webp` (vídeos, se vierem, entram na página `/projetos`).
+- Imagens do projeto da praia privativa: `public/fotos/projeto-praia.webp` (as do restaurante já estão no site; vídeos, se vierem, entram na página `/projetos`).
 - WhatsApp do pesqueiro (`NEXT_PUBLIC_WHATSAPP_PESQUEIRO`) e do restaurante (`NEXT_PUBLIC_WHATSAPP_RESTAURANTE`). Sem eles, a pesca aponta para o Instagram e o restaurante mostra só o cardápio.
 
 ## Identidade visual

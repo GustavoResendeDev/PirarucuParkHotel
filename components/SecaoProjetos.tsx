@@ -14,7 +14,7 @@ export function SecaoProjetos() {
           {PROJETOS.map((p, i) => (
             <Reveal key={p.slug} delay={i * 0.1} y={32}>
               <Link href={`/projetos#${p.slug}`} className="group block overflow-hidden rounded-xl bg-verde-noite">
-                <Foto src={p.imagem} alt={`${p.nome}: imagem do projeto`} paleta={p.paleta} rotulo={p.nome} className="aspect-[16/10] w-full xl:aspect-[2/1] transition-transform duration-500 ease-[var(--ease-premium)] group-hover:scale-[1.02]" />
+                <Foto src={p.imagem} alt={p.alt} paleta={p.paleta} rotulo={p.nome} className="aspect-[16/10] w-full xl:aspect-[2/1] transition-transform duration-500 ease-[var(--ease-premium)] group-hover:scale-[1.02]" />
                 <div className="flex items-end justify-between gap-4 px-7 py-7">
                   <div>
                     <h3 className="font-display text-3xl">{p.nome}</h3>

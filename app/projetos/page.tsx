@@ -25,17 +25,31 @@ export default function Page() {
 
       <div className="mx-auto max-w-site space-y-10 px-5 py-8 md:space-y-12 md:px-8 md:py-10">
         {PROJETOS.map((p, i) => (
-          <Reveal key={p.slug}>
-            <article id={p.slug} className={`grid scroll-mt-28 items-center gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-8 ${i % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}>
-              <Foto src={p.imagem} alt={`${p.nome}: imagem da maquete do projeto`} paleta={p.paleta} rotulo={p.nome} className="aspect-[16/10] rounded-2xl" />
+          <article key={p.slug} id={p.slug} className="scroll-mt-28">
+            <Reveal className={`grid items-center gap-8 lg:grid-cols-[1.3fr_1fr] ${i % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}>
+              <Foto src={p.imagem} alt={p.alt} paleta={p.paleta} rotulo={p.nome} className="aspect-[2296/1623] rounded-2xl" />
               <div>
                 <p className="text-[13px] font-medium tracking-[0.22em] text-dourado-escuro uppercase">Em breve</p>
                 <h2 className="font-display mt-4 text-5xl text-balance text-verde md:text-6xl">{p.nome}</h2>
                 <p className="mt-3 text-[17px] text-salvia-escura">{p.resumo}</p>
                 <p className="mt-5 max-w-2xl leading-relaxed text-verde/80">{p.texto}</p>
+                {p.credito && <p className="mt-4 text-[13px] text-verde/60">{p.credito}</p>}
               </div>
-            </article>
-          </Reveal>
+            </Reveal>
+            {p.galeria.length > 0 && (
+              <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+                {p.galeria.map((g, k) => (
+                  <li key={g.src}>
+                    <Reveal y={20} delay={k * 0.05}>
+                      <a href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${g.src}`} target="_blank" rel="noopener" className="group block overflow-hidden rounded-xl" aria-label={`${g.alt} (abrir em tamanho grande)`}>
+                        <Foto src={g.src} alt={g.alt} className="aspect-[2296/1623] w-full transition-transform duration-500 ease-[var(--ease-premium)] group-hover:scale-[1.03]" />
+                      </a>
+                    </Reveal>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </article>
         ))}
       </div>
     </div>
