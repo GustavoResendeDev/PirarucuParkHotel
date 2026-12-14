@@ -191,18 +191,21 @@ export const ESTRUTURA_HOTEL = [
 ];
 
 /**
- * História do seu Tião, fundador do hotel. Informações enviadas pelo hotel em 12/2026.
+ * História do seu Tião, fundador do hotel. Texto enviado pelo hotel em 12/2026 (usar como veio).
  */
 export const HISTORIA = {
   titulo: "A história do seu Tião",
   nome: "Sebastião Antônio de Lima",
   paragrafos: [
-    "Antes de existir qualquer estrutura, seu Tião sentava numa grota do terreno e ficava olhando o espaço, imaginando o que podia nascer ali. Homem simples, que começou do zero, ele sempre planejou à frente do seu tempo e enxergou potencial onde mais ninguém via.",
-    "O pesque-pague começou do jeito mais simples: um bar improvisado debaixo de uma gameleira, poucas mesas, peixe frito e cerveja. Com muito trabalho de máquinas, o lago e o pesqueiro foram crescendo aos poucos.",
-    "Depois veio o passo maior: um hotel fazenda de grande porte em Itapuranga. Teve quem achasse o projeto arriscado demais para o tamanho da cidade, mas seu Tião manteve a decisão, com o propósito de valorizar o município e gerar empregos para quem é daqui.",
-    "Nos negócios, sempre foi honesto: vê os dois lados da moeda e nunca procura ganhar prejudicando alguém. É com esse jeito que a gente recebe cada hóspede até hoje.",
+    "Toda grande história começa com um sonho. A do Sr. Sebastião começou com coragem, trabalho e a determinação de quem nunca teve medo de ousar.",
+    "Empresário, esposo, pai de quatro filhos e, acima de tudo, um homem de princípios, honestidade e integridade. Um homem que sempre teve na família seu maior valor e que acreditou que poderia construir algo muito além de um empreendimento.",
+    "Foi assim que nasceu o Pirarucu Park Hotel: de um sonho que parecia grande demais, de um projeto que começou praticamente do nada, mas que carregava um propósito enorme: criar um lugar onde famílias pudessem se reunir, descansar, viver experiências e construir memórias.",
+    "Um empreendimento ousado, que transformou uma ideia em realidade e mostrou que grandes conquistas nascem da coragem de acreditar.",
+    "O Pirarucu Park Hotel não é apenas um hotel. É parte da história de um homem que decidiu transformar seu sonho em um lugar de acolhimento, lazer e união familiar.",
+    "Porque, para o Sr. Tião, o verdadeiro sucesso não está apenas naquilo que se constrói, mas nas vidas que se alcança e nas histórias que se ajuda a escrever.",
   ],
-  citacao: "Não tem meio-termo.",
+  // frase que resume a história (não é uma fala dele): aparece em destaque, sem legenda
+  citacao: "O Sr. Sebastião construiu muito mais do que um hotel. Construiu um lugar onde outras famílias podem viver aquilo que ele sempre considerou seu maior patrimônio: momentos juntos.",
   foto: "/fotos/seu-tiao.webp",
 };
 

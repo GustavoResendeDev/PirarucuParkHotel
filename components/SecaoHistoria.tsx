@@ -20,9 +20,8 @@ export function SecaoHistoria() {
           {HISTORIA.paragrafos.map((p, i) => (
             <p key={p} className={`${i ? "mt-4" : "mt-7"} max-w-3xl text-[17px] leading-relaxed text-verde/80`}>{p}</p>
           ))}
-          <blockquote className="mt-9 border-l-2 border-dourado pl-5">
-            <p className="font-display text-3xl text-verde italic md:text-4xl">“{HISTORIA.citacao}”</p>
-            <footer className="mt-2 text-[14px] text-verde/65">Seu Tião, sobre a decisão de construir o hotel</footer>
+          <blockquote className="mt-9 max-w-3xl border-l-2 border-dourado pl-5">
+            <p className="font-display text-2xl leading-snug text-verde italic md:text-[1.75rem]">“{HISTORIA.citacao}”</p>
           </blockquote>
         </div>
       </div>
