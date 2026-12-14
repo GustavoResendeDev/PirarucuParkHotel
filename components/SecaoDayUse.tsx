@@ -11,8 +11,8 @@ import { CabecalhoSecao } from "./Secao";
 const ICONE = { piscinas: IconePiscina, cafe: IconeCafe };
 const DETALHE = { piscinas: "Piscinas aquecidas", cafe: `Das ${CAFE.horario}` };
 const mensagem = (o: string) => `Olá! Quero fazer um day use (${o}) no ${HOTEL.nome}. Pode me passar a disponibilidade?`;
-const FOTO = {
-  piscinas: { src: "/fotos/piscina.webp", alt: "Piscina aquecida com vista para o lago, sob o toldo e as árvores" },
+const FOTO: Record<"piscinas" | "cafe", { src: string; alt: string; posicao?: string }> = {
+  piscinas: { src: "/fotos/piscina-deck.webp", alt: "Piscina aquecida de borda reta ao lado do deck de madeira, com o lago e os quiosques ao fundo", posicao: "50% 54%" },
   cafe: { src: "/fotos/cafe-000.webp", alt: "Pães de coco, sucos e café no buffet da manhã" },
 };
 
@@ -35,7 +35,7 @@ export function SecaoDayUse() {
                   rel="noopener"
                   className="group relative flex h-full flex-col overflow-hidden rounded-xl bg-verde text-marfim shadow-[0_14px_40px_-22px_rgba(27,34,29,.45)] transition-shadow duration-500 hover:shadow-[0_22px_50px_-20px_rgba(27,34,29,.5)]"
                 >
-                  <Foto src={FOTO[o.id].src} alt={FOTO[o.id].alt} className="aspect-[16/9] w-full xl:aspect-[21/9] transition-transform duration-500 ease-[var(--ease-premium)] group-hover:scale-[1.02]" />
+                  <Foto src={FOTO[o.id].src} alt={FOTO[o.id].alt} posicao={FOTO[o.id].posicao} className="aspect-[16/9] w-full xl:aspect-[21/9] transition-transform duration-500 ease-[var(--ease-premium)] group-hover:scale-[1.02]" />
                   <div className="relative flex flex-1 flex-col px-7 pt-8 pb-8 md:px-9">
                   <Padrao className="pointer-events-none absolute inset-0" opacidade={0.09} />
                   <div className="relative flex items-start justify-between gap-4">

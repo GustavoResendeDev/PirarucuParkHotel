@@ -13,6 +13,7 @@ export function Foto({
   rotulo,
   className = "",
   prioridade = false,
+  posicao,
 }: {
   src?: string;
   alt: string;
@@ -20,6 +21,8 @@ export function Foto({
   rotulo?: string;
   className?: string;
   prioridade?: boolean;
+  /** enquadramento do corte (object-position), ex.: "50% 70%" */
+  posicao?: string;
 }) {
   const [falhou, setFalhou] = useState(!src);
   const img = useRef<HTMLImageElement>(null);
@@ -40,6 +43,7 @@ export function Foto({
           decoding="async"
           onError={() => setFalhou(true)}
           className="absolute inset-0 size-full object-cover"
+          style={posicao ? { objectPosition: posicao } : undefined}
         />
       ) : (
         <div role="img" aria-label={`${alt} (foto a ser enviada pelo hotel)`} className="absolute inset-0" style={{ background: `radial-gradient(120% 90% at 20% 10%, ${paleta[0]}, ${paleta[1]})` }}>

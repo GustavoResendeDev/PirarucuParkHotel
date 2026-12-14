@@ -36,8 +36,8 @@ export function SecaoCafe() {
           </div>
         </div>
 
-        {/* fotos verticais lado a lado (2 × 2 no celular) */}
-        <ul className="mt-14 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
+        {/* fotos verticais lado a lado: 6 no computador, 3 no tablet, 2 no celular */}
+        <ul className="mt-14 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 xl:grid-cols-6">
           {CAFE.fotos.map((f, i) => (
             <li key={f.src}>
               <Reveal y={28} delay={0.06 * i} className="overflow-hidden rounded-2xl">
