@@ -6,7 +6,7 @@ import { Parallax, Reveal } from "@/components/Motion";
 import { TextoFluido } from "@/components/TextoFluido";
 import { TabelaPrecos } from "@/components/TabelaPrecos";
 import { ACOMODACOES, HOTEL, INCLUSOS, PESCA } from "@/lib/data";
-import { brl } from "@/lib/reserva";
+import { mensagemAcomodacao, waLink } from "@/lib/reserva";
 
 export function generateStaticParams() {
   return ACOMODACOES.map((a) => ({ slug: a.slug }));
@@ -32,14 +32,14 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <Foto src={capa} alt={`${ac.nome}: ${ac.subtitulo.toLowerCase()}`} paleta={ac.paleta} className="size-full" prioridade />
         </Parallax>
         <div className="absolute inset-0 bg-gradient-to-t from-verde-noite/85 via-verde-noite/20 to-verde-noite/45" />
-        <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-5 pb-14 md:px-8">
+        <div className="relative mx-auto flex h-full max-w-site flex-col justify-end px-5 pb-14 md:px-8">
           <Link href="/acomodacoes" className="mb-6 inline-flex min-h-11 w-fit items-center text-[15px] text-marfim/75 hover:text-marfim">Todas as acomodações</Link>
           <h1 className="font-display text-5xl leading-none text-balance md:text-8xl"><TextoFluido texto={ac.nome} passo={34} /></h1>
           <p className="mt-4 text-lg text-dourado-claro">{ac.subtitulo}</p>
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl gap-16 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-[1.35fr_1fr]">
+      <section className="mx-auto grid max-w-site gap-16 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-[1.35fr_1fr]">
         <div>
           <p className="font-display text-3xl leading-snug text-verde md:text-4xl">{ac.descricao}</p>
           <ul className="mt-10 flex flex-wrap gap-2">
@@ -80,12 +80,12 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             {INCLUSOS.map((x) => <li key={x}>{x}</li>)}
           </ul>
           <h3 className="mt-6 text-[15px] text-dourado">Opcional</h3>
-          <p className="mt-2 text-marfim/85">Pesca esportiva 24 horas, {brl(PESCA.preco)} por pessoa/diária.</p>
+          <p className="mt-2 text-marfim/85">Pesca esportiva 24 horas no {PESCA.nomeCurto}, contratada direto com o pesqueiro.</p>
           <p className="mt-6 text-sm text-marfim/75">Reserva garantida com sinal de {HOTEL.sinalPercentual}%. Mínimo de {HOTEL.minimoDiariasFeriado} diárias em feriados.</p>
           <p className="mt-6 text-sm text-marfim/75">Check-in a partir das {HOTEL.checkin}, check-out até as {HOTEL.checkout}.</p>
-          <Link href={`/reservar?acomodacao=${ac.slug}`} className="pressionavel mt-8 flex h-14 items-center justify-center rounded-md bg-dourado text-[13px] font-medium tracking-[0.14em] uppercase text-verde-noite hover:bg-dourado-claro">
-            Fazer orçamento
-          </Link>
+          <a href={waLink(mensagemAcomodacao(ac.nome))} target="_blank" rel="noopener" className="pressionavel mt-8 flex h-14 items-center justify-center rounded-md bg-dourado text-[13px] font-medium tracking-[0.14em] uppercase text-verde-noite hover:bg-dourado-claro">
+            Consultar disponibilidade
+          </a>
         </aside>
       </section>
 

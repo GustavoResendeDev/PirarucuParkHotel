@@ -9,17 +9,21 @@ import { GaleriaRolo } from "@/components/GaleriaRolo";
 import { TextoFluido } from "@/components/TextoFluido";
 import { VideoDrone } from "@/components/VideoDrone";
 import { SecaoDayUse } from "@/components/SecaoDayUse";
-import { SecaoCulinaria } from "@/components/SecaoCulinaria";
+import { SecaoCafe } from "@/components/SecaoCafe";
+import { SecaoRestaurante } from "@/components/SecaoRestaurante";
+import { SecaoHistoria } from "@/components/SecaoHistoria";
+import { SecaoProjetos } from "@/components/SecaoProjetos";
+import { FormularioContato } from "@/components/FormularioContato";
 import { IconeBanheira, IconeCafe, IconeCama, IconeLago, IconePesca, IconePiscina, IconeSemBebida } from "@/components/Icones";
-import { ACOMODACOES, HOTEL, PESCA, ROTAS } from "@/lib/data";
+import { ACOMODACOES, ESTRUTURA_HOTEL, HOTEL, REGRAS, ROTAS } from "@/lib/data";
 import { aPartirDe, brl } from "@/lib/reserva";
 
 const DIFERENCIAIS = [
   { Icone: IconeLago, nome: "À beira do lago", texto: "Natureza e pôr do sol a poucos passos do quarto" },
   { Icone: IconeCama, nome: "Acomodações confortáveis", texto: "Quartos e flats amplos, silenciosos e modernos" },
-  { Icone: IconeCafe, nome: "Café da manhã", texto: "Incluso na diária, todas as manhãs" },
+  { Icone: IconeCafe, nome: "Café artesanal", texto: "Feito na cozinha do hotel, incluso na diária" },
   { Icone: IconePiscina, nome: "Piscinas aquecidas", texto: "Abertas 24 horas para os hóspedes" },
-  { Icone: IconePesca, nome: "Pesca 24 horas", texto: `Exclusiva para hóspedes, ${brl(PESCA.preco)} por pessoa/diária` },
+  { Icone: IconePesca, nome: "Pesca 24 horas", texto: "No pesqueiro ao lado, com cabanas na margem" },
 ];
 
 const RESUMO: Record<string, string> = {
@@ -29,10 +33,10 @@ const RESUMO: Record<string, string> = {
 };
 
 const EXPERIENCIAS = [
-  { Icone: IconePesca, src: "/fotos/pesca-margem.webp", alt: "Pescador na margem do lago entre palmeiras, com a vara envergada", nome: "Pesca esportiva", texto: "No pesqueiro Recanto do Pirarucu: 24 horas para hóspedes, day use para visitantes.", href: "/pesca", pesqueiro: true },
+  { Icone: IconePesca, src: "/fotos/pesca-margem.webp", alt: "Pescador na margem do lago entre palmeiras, com a vara envergada", nome: "Pesca esportiva", texto: "No pesqueiro Recanto do Pirarucu, ao lado do hotel: 24 horas para hóspedes.", href: "/pesca", pesqueiro: true },
   { Icone: IconeBanheira, src: "/fotos/deluxe-banheira-003.webp", alt: "Banheira com vista para o lago ao entardecer", nome: "Banheira com vista", texto: "Relaxe com o lago na janela no flat com banheira.", href: "/acomodacoes/deluxe-banheira" },
   { Icone: IconeLago, src: "/fotos/executivo-triplo-por-do-sol.webp", alt: "Quarto Executivo com o pôr do sol entrando pela porta da varanda", nome: "Pôr do sol no quarto", texto: "Janelas amplas voltadas para o fim de tarde goiano.", href: "/acomodacoes/executivo" },
-  { Icone: IconeCafe, src: "/fotos/cafe-001.webp", alt: "Mesa do café da manhã com melancia, mamão, melão e pães", nome: "Café da manhã", texto: "Frutas, pães, bolos e sucos, incluso em toda diária.", href: "/acomodacoes" },
+  { Icone: IconeCafe, src: "/fotos/cafe-001.webp", alt: "Mesa do café da manhã com melancia, mamão, melão e pães", nome: "Café da manhã", texto: "Artesanal, feito na nossa cozinha e incluso em toda diária.", href: "/#cafe" },
 ];
 
 
@@ -44,7 +48,7 @@ export default function Home() {
       {/* Diferenciais */}
       <section className="bg-verde text-marfim" aria-labelledby="diferenciais">
         <h2 id="diferenciais" className="sr-only">O que o hotel oferece</h2>
-        <ul className="mx-auto grid max-w-7xl grid-cols-2 px-3 py-10 sm:grid-cols-3 md:px-8 md:py-14 lg:grid-cols-5">
+        <ul className="mx-auto grid max-w-site grid-cols-2 px-3 py-10 sm:grid-cols-3 md:px-8 md:py-14 lg:grid-cols-5">
           {DIFERENCIAIS.map(({ Icone, nome, texto }, i) => (
             <li
               key={nome}
@@ -60,9 +64,12 @@ export default function Home() {
         </ul>
       </section>
 
+      {/* História do seu Tião */}
+      <SecaoHistoria />
+
       {/* Acomodações */}
       <section className="bg-marfim py-24 md:py-32">
-        <div className="mx-auto max-w-7xl px-5 md:px-8">
+        <div className="mx-auto max-w-site px-5 md:px-8">
           <CabecalhoSecao titulo="Quartos e flats pensados para você" />
           <div className="mt-14 grid gap-6 md:grid-cols-3 md:gap-7">
             {ACOMODACOES.map((ac, i) => (
@@ -95,12 +102,15 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Café da manhã em destaque */}
+      <SecaoCafe />
+
       {/* Vídeo de drone */}
       <VideoDrone />
 
       {/* Experiências */}
       <section id="experiencias" className="relative scroll-mt-20 overflow-hidden bg-salvia-escura py-24 md:py-32">
-        <div className="mx-auto max-w-7xl px-5 md:px-8">
+        <div className="mx-auto max-w-site px-5 md:px-8">
           <CabecalhoSecao titulo="Experiências para viver aqui" claro />
           <div className="mt-14 grid gap-x-5 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {EXPERIENCIAS.map(({ Icone, src, alt, nome, texto, href, pesqueiro }, i) => (
@@ -132,18 +142,21 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Culinária: vitrine dos pratos do restaurante */}
-      <SecaoCulinaria />
+      {/* Restaurante: funciona à parte, com cardápio e contato próprios */}
+      <SecaoRestaurante />
 
       {/* Day use: piscinas e café da manhã para quem não está hospedado */}
       <SecaoDayUse />
+
+      {/* Projetos futuros */}
+      <SecaoProjetos />
 
       {/* Galeria em rolo de filme */}
       <GaleriaRolo />
 
       {/* Como chegar: endereço, rotas e mapa */}
       <section id="localizacao" className="scroll-mt-20 bg-marfim py-24 md:py-32" aria-labelledby="titulo-localizacao">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 md:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-16">
+        <div className="mx-auto grid max-w-site grid-cols-1 gap-12 px-5 md:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-16">
           <div className="flex flex-col">
             <h2 id="titulo-localizacao" className="font-display text-[clamp(2rem,4vw,3rem)] leading-[1.1] text-verde"><TextoFluido texto="Como chegar" /></h2>
             <address className="mt-6 text-[clamp(1.15rem,1.6vw,1.35rem)] leading-snug text-verde not-italic">
@@ -184,14 +197,50 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Dúvidas antes de reservar */}
-      <section className="bg-marfim pb-24 md:pb-32" aria-labelledby="titulo-duvidas">
-        <div className="mx-auto max-w-7xl border-t border-verde/15 px-5 pt-16 md:px-8 lg:pt-20">
-          <div className="mb-10 lg:mb-12">
-            <h2 id="titulo-duvidas" className="font-display text-[clamp(2rem,4vw,3rem)] leading-[1.1] text-verde"><TextoFluido texto="Antes de reservar" /></h2>
-            <p className="mt-4 max-w-sm text-verde/75">Regras, horários e o que está incluso, para fechar a estadia sem surpresa.</p>
+      {/* Informações: estrutura, regras, dúvidas e formulário de contato */}
+      <section id="contato" className="scroll-mt-20 bg-marfim pb-24 md:pb-32" aria-labelledby="titulo-informacoes">
+        <div className="mx-auto max-w-site border-t border-verde/15 px-5 pt-16 md:px-8 lg:pt-20">
+          <h2 id="titulo-informacoes" className="font-display text-[clamp(2rem,4vw,3rem)] leading-[1.1] text-verde"><TextoFluido texto="Informações do hotel" /></h2>
+          <p className="mt-4 max-w-md text-verde/75">A estrutura, as regras da casa e as dúvidas mais comuns. Ficou alguma pergunta? Fale com a gente.</p>
+
+          <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-verde/10 bg-verde/10 sm:grid-cols-2 lg:grid-cols-3">
+            {ESTRUTURA_HOTEL.map((e) => (
+              <li key={e.nome} className="bg-marfim p-7">
+                <h3 className="font-display text-2xl text-verde">{e.nome}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-verde/75">{e.texto}</p>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-16 grid items-start gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+            <div>
+              <h3 className="font-display text-3xl text-verde">Regras da casa</h3>
+              <ul className="mt-6 space-y-3 text-[15px] leading-relaxed text-verde/80">
+                {REGRAS.map((r) => (
+                  <li key={r} className="flex gap-3">
+                    <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-dourado-escuro" />
+                    {r}
+                  </li>
+                ))}
+              </ul>
+              <h3 className="font-display mt-14 mb-2 text-3xl text-verde">Dúvidas frequentes</h3>
+              <Faq umaColuna />
+            </div>
+            {/* seu Tião, apoiado no topo do formulário, apontando para ele */}
+            <div className="relative pt-48 sm:pt-56">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/fotos/seu-tiao-apontando.webp`}
+                alt="Seu Tião sorrindo e apontando para o formulário de contato"
+                width={399}
+                height={720}
+                loading="lazy"
+                decoding="async"
+                className="absolute top-0 right-6 h-48 w-auto sm:right-10 sm:h-56"
+              />
+              <FormularioContato />
+            </div>
           </div>
-          <Faq />
         </div>
       </section>
     </>

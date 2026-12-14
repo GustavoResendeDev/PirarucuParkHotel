@@ -207,7 +207,7 @@ export function GaleriaRolo() {
 
           {/* título sobre a mesa */}
           <div ref={texto} className="rolo-texto pointer-events-none absolute inset-x-0 bottom-0 z-[3] origin-bottom-left px-5 pb-10 md:px-8 md:pb-14">
-            <div className="mx-auto max-w-7xl">
+            <div className="mx-auto max-w-site">
               <h2 className="font-display max-w-xl text-[clamp(2.3rem,5.4vw,4.6rem)] leading-[1.04] text-marfim text-balance"><TextoFluido texto="Ambientes que ficam na memória" /></h2>
               <Ornamento className="mt-5 text-dourado" />
               <p className="mt-4 max-w-md text-marfim/75">Role para entrar nas fotos. No fim, o rolo completo com {ROLO.length} fotos do hotel.</p>
@@ -236,7 +236,7 @@ export function GaleriaRolo() {
               <span className="text-[13px] tracking-[0.2em] text-marfim/70 tabular-nums">{String(N).padStart(2, "0")}</span>
             </div>
             <div className="absolute inset-x-0 bottom-0 px-5 pb-10 md:px-8 md:pb-14">
-              <div className="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-6">
+              <div className="mx-auto flex max-w-site flex-wrap items-end justify-between gap-6">
                 <div className="relative min-h-[9.5rem] flex-1 md:min-h-[11rem]">
                   {SEQUENCIA.map((q, i) => (
                     <div key={q.titulo} className={`rolo-legenda ${i === quadro ? "rolo-ativa" : i < quadro ? "rolo-passou" : ""}`} aria-hidden={i !== quadro}>
@@ -254,7 +254,7 @@ export function GaleriaRolo() {
                   </button>
                 </div>
               </div>
-              <div className="mx-auto mt-6 flex max-w-7xl gap-1.5" aria-hidden="true">
+              <div className="mx-auto mt-6 flex max-w-site gap-1.5" aria-hidden="true">
                 {SEQUENCIA.map((q, i) => (
                   <span key={q.titulo} className={`h-[3px] flex-1 rounded-full transition-colors duration-500 ${i <= atual ? "bg-dourado" : "bg-marfim/20"}`} />
                 ))}
@@ -300,7 +300,7 @@ function RoloCompleto() {
 
   return (
     <div id="rolo-completo" className="relative scroll-mt-16 bg-verde-noite pt-24 pb-28 text-marfim md:pt-32">
-      <div className="mx-auto max-w-7xl px-5 md:px-8">
+      <div className="mx-auto max-w-site px-5 md:px-8">
         <div className="flex flex-wrap items-end justify-between gap-8">
           <div>
             <h2 className="font-display text-[clamp(2rem,4.2vw,3.2rem)] leading-[1.1]"><TextoFluido texto="Todas as fotos do hotel" /></h2>

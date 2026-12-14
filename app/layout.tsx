@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     default: `${HOTEL.nome} · Hotel com pesqueiro em ${HOTEL.cidade} (${HOTEL.uf})`,
     template: `%s · ${HOTEL.nome}`,
   },
-  description: `Hotel com pesca esportiva e piscinas aquecidas em ${HOTEL.cidade} (${HOTEL.uf}), a ${HOTEL.distancia}. Consulte valores, monte seu orçamento e solicite sua reserva.`,
+  description: `Hotel com pesca esportiva e piscinas aquecidas em ${HOTEL.cidade} (${HOTEL.uf}), a ${HOTEL.distancia}. Café da manhã artesanal, quartos com vista para o lago e atendimento direto pelo WhatsApp.`,
   openGraph: { type: "website", locale: "pt_BR", siteName: HOTEL.nome },
 };
 

@@ -10,9 +10,10 @@ import { HOTEL } from "@/lib/data";
 const LINKS = [
   { href: "/", rotulo: "Início" },
   { href: "/acomodacoes", rotulo: "Acomodações" },
-  { href: "/#experiencias", rotulo: "Experiências" },
+  { href: "/#historia", rotulo: "O hotel" },
   { href: "/pesca", rotulo: "Pesca" },
-  { href: "/#culinaria", rotulo: "Culinária" },
+  { href: "/#restaurante", rotulo: "Restaurante" },
+  { href: "/projetos", rotulo: "Projetos" },
   { href: "/#galeria", rotulo: "Galeria" },
   { href: "/#localizacao", rotulo: "Como chegar" },
 ];
@@ -39,7 +40,7 @@ export function Header() {
     };
   }, [aberto]);
   const path = usePathname();
-  const escuroNoTopo = path === "/" || !!path?.startsWith("/pesca") || !!path?.startsWith("/acomodacoes");
+  const escuroNoTopo = path === "/" || !!path?.startsWith("/pesca") || !!path?.startsWith("/acomodacoes") || !!path?.startsWith("/projetos");
 
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0;
@@ -60,15 +61,15 @@ export function Header() {
           solido && !aberto ? `${fundoSolido} shadow-[0_1px_0_rgba(200,178,138,.2)] backdrop-blur-xl` : ""
         }`}
       >
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 md:px-8">
+        <div className="mx-auto flex h-20 max-w-site items-center justify-between px-5 md:px-8">
           <LinkInicio className="relative z-10 block w-20 md:w-24" onNavegar={() => setAberto(false)}>
             <Logo cor={sobreVerde ? "dourado" : "verde"} className="w-full" />
           </LinkInicio>
-          <nav className="hidden items-center gap-6 text-[12px] font-medium tracking-[0.12em] uppercase lg:flex xl:gap-9 xl:tracking-[0.16em]" aria-label="Principal">
-            {LINKS.map((l) => {
+          <nav className="hidden items-center gap-4 text-[12px] font-medium tracking-[0.1em] uppercase lg:flex xl:gap-8 xl:tracking-[0.16em]" aria-label="Principal">
+            {LINKS.slice(1).map((l) => {
               const ativo = l.href === path || (l.href !== "/" && !l.href.includes("#") && !!path?.startsWith(l.href));
               return (
-                <Link key={l.href} href={l.href} aria-current={ativo ? "page" : undefined} className="group relative cursor-pointer py-2">
+                <Link key={l.href} href={l.href} aria-current={ativo ? "page" : undefined} className="group relative cursor-pointer py-2 whitespace-nowrap">
                   {l.rotulo}
                   <span className={`absolute inset-x-0 bottom-0 h-px origin-left bg-dourado transition-transform duration-300 ease-[var(--ease-premium)] group-hover:scale-x-100 ${ativo ? "scale-x-100" : "scale-x-0"}`} />
                 </Link>
@@ -77,12 +78,12 @@ export function Header() {
           </nav>
           <div className="relative z-10 flex items-center gap-3">
             <Link
-              href="/reservar"
+              href="/#contato"
               className={`pressionavel hidden h-11 items-center rounded-md px-5 text-[12px] font-medium tracking-[0.12em] whitespace-nowrap uppercase sm:inline-flex xl:px-6 xl:tracking-[0.16em] ${
                 sobreVerde ? "bg-dourado text-verde-noite hover:bg-dourado-claro" : "bg-verde text-marfim hover:bg-verde-claro"
               }`}
             >
-              Reservar agora
+              Fale conosco
             </Link>
             <button
               type="button"
@@ -110,7 +111,7 @@ export function Header() {
             className="fixed inset-0 z-40 flex flex-col justify-end bg-verde px-6 pt-28 pb-10 text-marfim lg:hidden"
           >
             <nav className="flex flex-col gap-3" aria-label="Menu">
-              {[...LINKS.slice(1), { href: "/reservar", rotulo: "Reservar" }].map((l, i) => (
+              {[...LINKS.slice(1), { href: "/#contato", rotulo: "Fale conosco" }].map((l, i) => (
                 <motion.div key={l.href} initial={{ y: 12, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.08 + i * 0.04, duration: 0.3, ease: [0.22, 1, 0.36, 1] }}>
                   <Link href={l.href} onClick={() => setAberto(false)} className="font-display text-4xl">
                     {l.rotulo}

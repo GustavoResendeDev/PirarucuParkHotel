@@ -3,7 +3,8 @@ import Link from "next/link";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { HOTEL } from "@/lib/data";
-import { BuscaRapida } from "./BuscaRapida";
+import { waLink } from "@/lib/reserva";
+import { IconeWhatsApp } from "./WhatsAppFlutuante";
 import { ShaderFoto } from "./ShaderFoto";
 import { TextoFluido } from "./TextoFluido";
 
@@ -55,7 +56,7 @@ export function Hero() {
 
       <motion.div
         style={{ y: yTexto, opacity: opTexto }}
-        className="mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center px-4 pt-28 pb-8 text-center md:px-8 lg:pt-24 lg:pb-52"
+        className="mx-auto flex w-full max-w-site flex-1 flex-col items-center justify-center px-4 pt-28 pb-8 text-center md:px-8 lg:pt-24 lg:pb-24"
       >
         <motion.p {...surgir(0.1)} className="text-[11px] font-medium tracking-[0.24em] text-marfim/90 uppercase [text-shadow:0_1px_12px_rgba(0,0,0,.35)] sm:text-[12px] sm:tracking-[0.32em]">
           {HOTEL.cidade} · Goiás
@@ -91,20 +92,22 @@ export function Hero() {
           ))}
         </motion.ul>
 
-        <motion.div {...surgir(1.1)} className="mt-7">
-          <Link href="/acomodacoes" className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-verde-noite/55 px-5 text-[12px] font-medium tracking-[0.18em] text-marfim uppercase backdrop-blur-md transition-colors hover:bg-verde-noite/75 hover:text-dourado-claro">
+        <motion.div {...surgir(1.1)} className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <Link href="/acomodacoes" className="group pressionavel inline-flex h-12 items-center gap-2 rounded-md bg-dourado px-6 text-[12px] font-medium tracking-[0.18em] text-verde-noite uppercase transition-colors hover:bg-dourado-claro">
             Conhecer as acomodações
             <span aria-hidden="true" className="transition-transform duration-300 ease-[var(--ease-premium)] group-hover:translate-x-1">→</span>
           </Link>
+          <a
+            href={waLink(`Olá! Vi o site do ${HOTEL.nome} e gostaria de informações sobre hospedagem.`)}
+            target="_blank"
+            rel="noopener"
+            className="pressionavel inline-flex h-12 items-center gap-2 rounded-md bg-verde-noite/55 px-6 text-[12px] font-medium tracking-[0.18em] text-marfim uppercase backdrop-blur-md transition-colors hover:bg-verde-noite/75 hover:text-dourado-claro"
+          >
+            <IconeWhatsApp className="size-4" /> Fale com a gente
+          </a>
         </motion.div>
       </motion.div>
 
-      <motion.div
-        {...surgir(1.2)}
-        className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-6 md:px-8 lg:absolute lg:inset-x-0 lg:bottom-10 lg:pb-0"
-      >
-        <BuscaRapida />
-      </motion.div>
     </section>
   );
 }

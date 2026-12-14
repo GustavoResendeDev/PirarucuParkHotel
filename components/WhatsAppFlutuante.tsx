@@ -24,8 +24,9 @@ export function WhatsAppFlutuante() {
       ? "Olá! Vi o site e quero saber mais sobre a pesca no Recanto do Pirarucu."
       : path?.startsWith("/acomodacoes")
         ? "Olá! Vi as acomodações no site e gostaria de tirar uma dúvida."
-        : `Olá! Vi o site do ${HOTEL.nome} e gostaria de informações sobre hospedagem.`;
-  if (path?.startsWith("/reservar")) return null;
+        : path?.startsWith("/projetos")
+          ? `Olá! Vi os projetos futuros no site do ${HOTEL.nome} e gostaria de saber mais.`
+          : `Olá! Vi o site do ${HOTEL.nome} e gostaria de informações sobre hospedagem.`;
   return (
     <aside aria-label="Contato rápido">
     <motion.a

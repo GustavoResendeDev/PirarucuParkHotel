@@ -42,28 +42,6 @@ export const ROTAS = {
   mapaEmbed: `https://www.google.com/maps?q=${destino}&output=embed`,
 };
 
-/**
- * Feriados nacionais em que vale o mínimo de diárias.
- * A confirmar com o hotel: feriados locais e datas de alta temporada.
- */
-export const FERIADOS: Record<string, string> = {
-  "2026-12-25": "Natal",
-  "2027-01-01": "Ano Novo",
-  "2027-02-08": "Carnaval",
-  "2027-02-09": "Carnaval",
-  "2027-03-26": "Sexta-feira Santa",
-  "2027-04-21": "Tiradentes",
-  "2027-05-01": "Dia do Trabalho",
-  "2027-05-27": "Corpus Christi",
-  "2027-09-07": "Independência",
-  "2027-10-12": "Nossa Senhora Aparecida",
-  "2027-11-02": "Finados",
-  "2027-11-15": "Proclamação da República",
-  "2027-11-20": "Consciência Negra",
-  "2027-12-25": "Natal",
-  "2028-01-01": "Ano Novo",
-};
-
 /** Como a diária é calculada. */
 export type Tarifa =
   | { tipo: "por-ocupacao"; valores: Record<number, number>; camaExtra?: number } // preço fechado por nº de pessoas + cama extra
@@ -135,15 +113,16 @@ export const ACOMODACOES: Acomodacao[] = [
 
 /**
  * Pesca no Clube de Pesca Recanto do Pirarucu, o pesqueiro ao lado do hotel (identidade própria, em azul).
- * Hóspedes pescam 24 horas; quem não está hospedado pesca pelo day use do pesqueiro, das 7h às 18h30.
+ * É um serviço terceirizado: o site não mostra preços, só como funciona, e manda o cliente falar com o pesqueiro.
  */
 export const PESCA = {
   nome: "Clube de Pesca Recanto do Pirarucu",
   nomeCurto: "Recanto do Pirarucu",
-  preco: 50, // hóspedes: por pessoa, por diária, 24 horas
   descricao: "Pesque e solte, 24 horas para hóspedes.",
-  dayUse: { preco: 50, horario: "7h às 18h30" }, // visitantes: por pessoa, por dia
-  aluguelVara: 20, // por vara, por dia
+  dayUseHorario: "7h às 18h30", // visitantes que não estão hospedados
+  instagramUsuario: "@clubedepescarecantodopirarucu",
+  // A enviar pelo hotel: WhatsApp do pesqueiro (DDI + DDD + número, só dígitos). Vazio = o site usa o Instagram.
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_PESQUEIRO || "",
   estrutura: ["Aluguel de equipamentos", "Iscas à venda no local", "Suportes para varas"],
 };
 
@@ -151,11 +130,9 @@ export const PESCA = {
 export const DAY_USE = {
   opcoes: [
     { id: "piscinas", nome: "Piscinas", preco: 30, texto: "Um dia nas piscinas aquecidas, com o lago ao lado." },
-    { id: "cafe", nome: "Café da manhã", preco: 30, texto: "Frutas, pães, bolos e sucos para começar bem o dia." },
+    { id: "cafe", nome: "Café da manhã", preco: 30, texto: "O café artesanal do hotel, feito na nossa cozinha." },
   ],
 } as const;
-
-export type OpcaoDayUse = (typeof DAY_USE.opcoes)[number]["id"];
 
 export const REGRAS_PESCA = {
   iscasPermitidas: ["Guelra e cabeça de tilápia", "Tilapinhas vivas (pegas no barranco)", "Salsicha", "Massas", "Ração para ceva"],
@@ -165,17 +142,94 @@ export const REGRAS_PESCA = {
     "Todo peixe é devolvido ao lago: aqui a pesca é pesque e solte.",
     "Você pode trazer as suas iscas, dentro das permitidas, ou comprar no pesqueiro.",
     "Para manusear e soltar o pirarucu, chame a equipe no quiosque da pesca.",
-    "Não tem vara? O pesqueiro aluga por R$ 20 por dia.",
+    "Não tem vara? O pesqueiro aluga.",
     "O hotel não se responsabiliza por perdas ou equipamentos esquecidos nos quiosques e demais áreas.",
   ],
 };
 
-export const INCLUSOS = ["Café da manhã (7h às 9h30)", "Piscinas aquecidas, abertas 24 horas", "Estacionamento", "Wi-Fi"];
+/**
+ * Café da manhã: feito pela cozinha do próprio hotel, incluso na diária.
+ * Destaque pedido na reunião de 12/2026: produção artesanal e preparo interno.
+ */
+export const CAFE = {
+  horario: "7h às 9h30",
+  itens: ["Pães e bolos feitos na nossa cozinha", "Pão de queijo e mini sanduíches", "Melancia, mamão, melão e abacaxi fatiados", "Sucos e café"],
+  fotos: [
+    { src: "/fotos/cafe-002.webp", alt: "Bolo de chocolate, pães de queijo e mini sanduíches no buffet do café" },
+    { src: "/fotos/cafe-000.webp", alt: "Pães de coco, sucos e café no buffet da manhã" },
+    { src: "/fotos/cafe-001.webp", alt: "Mesa do café da manhã com melancia, mamão, melão e pães" },
+    { src: "/fotos/cafe-003.webp", alt: "Abacaxi e mamão fatiados com o buffet ao fundo" },
+  ],
+};
 
-export const OPCIONAIS = [
-  { nome: "Pesca esportiva", detalhe: "R$ 50 por pessoa/diária, 24 horas para hóspedes, no Recanto do Pirarucu" },
-  { nome: "Restaurante", detalhe: "Almoço, petiscos e jantar, de terça a domingo, pagos à parte no local" },
+/**
+ * Restaurante: funciona de forma independente do hotel. O site mostra algumas fotos,
+ * o cardápio e o contato dele, sem misturar com a hospedagem.
+ */
+export const RESTAURANTE = {
+  nome: "Restaurante Recanto do Pirarucu",
+  funcionamento: "Terça a domingo",
+  cardapio: "https://recanto-do-pirarucu.goomer.app/menu",
+  // A enviar pelo hotel: WhatsApp do restaurante (só dígitos). Vazio = o botão de contato não aparece.
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_RESTAURANTE || "",
+  fotos: [
+    { src: "/fotos/prato-tambaqui-ao-molho.webp", alt: "Tambaqui ao molho na panela de barro com cheiro-verde, creme e pimenta" },
+    { src: "/fotos/prato-ceviche.webp", alt: "Taça de ceviche com cebola roxa e pimenta, chips e limão, à beira da piscina" },
+    { src: "/fotos/prato-file-de-pirarucu.webp", alt: "Tiras de pirarucu empanadas sobre folhas de alface" },
+    { src: "/fotos/prato-picanha-grelhada.webp", alt: "Picanha grelhada na chapa com mandioca, farofa, arroz, vinagrete e salada" },
+  ],
+};
+
+/** Estrutura do hotel, mostrada no painel de informações da home. */
+export const ESTRUTURA_HOTEL = [
+  { nome: "24 acomodações", texto: "18 quartos Executivo, 3 Deluxe Flat e 3 Deluxe Flat com Banheira, todos com vista para o lago." },
+  { nome: "Piscinas aquecidas", texto: "Abertas 24 horas para os hóspedes." },
+  { nome: "Café da manhã", texto: `Artesanal, feito na cozinha do hotel, das ${CAFE.horario}. Incluso na diária.` },
+  { nome: "Acessibilidade", texto: "Elevador e banheiro adaptado para pessoas com deficiência ou mobilidade reduzida." },
+  { nome: "Estacionamento e Wi-Fi", texto: "Estacionamento no hotel e Wi-Fi nos quartos, sem custo." },
+  { nome: "Pesqueiro ao lado", texto: "O Recanto do Pirarucu fica na margem do lago, com cabanas de pesca." },
 ];
+
+/**
+ * História do seu Tião, fundador do hotel. Informações enviadas pelo hotel em 12/2026.
+ */
+export const HISTORIA = {
+  titulo: "A história do seu Tião",
+  nome: "Sebastião Antônio de Lima",
+  paragrafos: [
+    "Antes de existir qualquer estrutura, seu Tião sentava numa grota do terreno e ficava olhando o espaço, imaginando o que podia nascer ali. Homem simples, que começou do zero, ele sempre planejou à frente do seu tempo e enxergou potencial onde mais ninguém via.",
+    "O pesque-pague começou do jeito mais simples: um bar improvisado debaixo de uma gameleira, poucas mesas, peixe frito e cerveja. Com muito trabalho de máquinas, o lago e o pesqueiro foram crescendo aos poucos.",
+    "Depois veio o passo maior: um hotel fazenda de grande porte em Itapuranga. Teve quem achasse o projeto arriscado demais para o tamanho da cidade, mas seu Tião manteve a decisão, com o propósito de valorizar o município e gerar empregos para quem é daqui.",
+    "Nos negócios, sempre foi honesto: vê os dois lados da moeda e nunca procura ganhar prejudicando alguém. É com esse jeito que a gente recebe cada hóspede até hoje.",
+  ],
+  citacao: "Não tem meio-termo.",
+  foto: "/fotos/seu-tiao.webp",
+};
+
+/**
+ * Projetos futuros. As imagens da maquete 3D ainda vão ser enviadas pelo hotel:
+ * enquanto o arquivo não existir, aparece a arte "foto em breve".
+ */
+export const PROJETOS = [
+  {
+    slug: "restaurante",
+    nome: "Reforma do restaurante",
+    resumo: "Um restaurante renovado, maior e mais aberto para o lago.",
+    texto: "O restaurante vai ganhar um novo espaço, pensado para receber hóspedes e visitantes com mais conforto e com o lago à vista. O projeto está em fase de maquete.",
+    imagem: "/fotos/projeto-restaurante.webp",
+    paleta: ["#9c8660", "#364339"] as [string, string],
+  },
+  {
+    slug: "praia",
+    nome: "Praia privativa",
+    resumo: "Uma faixa de areia na beira do lago, só para os hóspedes.",
+    texto: "Uma praia de água doce às margens do lago, com areia, sombra e acesso direto à água, para aproveitar o dia sem sair do hotel.",
+    imagem: "/fotos/projeto-praia.webp",
+    paleta: ["#70826a", "#1f2a22"] as [string, string],
+  },
+];
+
+export const INCLUSOS = [`Café da manhã artesanal (${CAFE.horario})`, "Piscinas aquecidas, abertas 24 horas", "Estacionamento", "Wi-Fi"];
 
 export const REGRAS = [
   "Check-in a partir das 14h e check-out até as 12h. Entrada antes ou saída depois sem custo, se houver vaga.",
@@ -191,29 +245,14 @@ export const REGRAS = [
 
 export const FAQ = [
   {
-    p: "Quando a minha reserva fica garantida?",
-    r: `Quando o sinal de ${HOTEL.sinalPercentual}% é pago. Você envia a solicitação pelo site, nossa equipe confirma a disponibilidade pelo WhatsApp e passa os dados para o pagamento do sinal. Aceitamos PIX, transferência, dinheiro, débito e crédito à vista.`,
+    p: "Como faço a reserva?",
+    r: `Fale com a nossa equipe pelo WhatsApp ${HOTEL.whatsappExibicao} ou pelo formulário desta página. Confirmamos a disponibilidade e passamos os dados para o sinal de ${HOTEL.sinalPercentual}%, que garante a reserva. Aceitamos PIX, transferência, dinheiro, débito e crédito à vista.`,
   },
   { p: "Criança paga?", r: `Crianças até ${HOTEL.idadeCriancaGratis} anos não pagam. A partir de 8 anos, contam como pessoa na diária.` },
-  { p: "O que está incluso na diária?", r: "Café da manhã, das 7h às 9h30, piscinas aquecidas abertas 24 horas, estacionamento e Wi-Fi." },
-  { p: "A pesca está inclusa?", r: "Não. A pesca é no Clube de Pesca Recanto do Pirarucu, ao lado do hotel, e é opcional: R$ 50 por pessoa por diária, com direito a pescar 24 horas, no sistema pesque e solte. Lá você aluga vara por R$ 20 por dia e encontra isca à venda." },
-  { p: "Quem não está hospedado pode passar o dia?", r: "Sim. O day use nas piscinas custa R$ 30 por pessoa, e o café da manhã, das 7h às 9h30, também sai a R$ 30 por pessoa. Dá para combinar os dois. Para pescar, o pesqueiro Recanto do Pirarucu tem day use das 7h às 18h30, por R$ 50 por pessoa." },
+  { p: "O que está incluso na diária?", r: `Café da manhã artesanal, das ${CAFE.horario}, piscinas aquecidas abertas 24 horas, estacionamento e Wi-Fi.` },
+  { p: "A pesca está inclusa?", r: `Não. A pesca é no ${PESCA.nome}, ao lado do hotel, com atendimento próprio. Hóspedes podem pescar 24 horas, no sistema pesque e solte. Valores e aluguel de vara direto com o pesqueiro.` },
+  { p: "Quem não está hospedado pode passar o dia?", r: `Sim. O day use nas piscinas custa R$ 30 por pessoa, e o café da manhã, das ${CAFE.horario}, também sai a R$ 30 por pessoa. Dá para combinar os dois. Para pescar, fale com o pesqueiro: o day use de pesca vai das ${PESCA.dayUseHorario}.` },
   { p: "E se eu precisar cancelar ou mudar a data?", r: "A mudança de data é sem custo. Se cancelar, o valor pago vira crédito para usar em até 3 meses, exceto em feriados." },
   { p: "Posso levar bebidas ou meu pet?", r: "Não é permitida a entrada de bebidas externas. Para trazer champanhe ou vinho, peça autorização à gerência antes. Não aceitamos animais de estimação." },
-  { p: "O hotel tem acessibilidade?", r: "Sim. Temos elevador e banheiro adaptado para pessoas com deficiência ou mobilidade reduzida." },
-  { p: "E as refeições?", r: "O café da manhã está incluso. O restaurante abre de terça a domingo, para hóspedes e visitantes, com almoço, petiscos e jantar pagos à parte." },
-  { p: "Quais os horários?", r: `Check-in a partir das ${HOTEL.checkin} e check-out até as ${HOTEL.checkout}. Se houver vaga, você pode entrar antes ou sair depois sem custo.` },
-];
-
-/** Pratos apresentados na seção de culinária da home (vitrine, não cardápio: sem preços). */
-export const CARDAPIO_URL = "https://recanto-do-pirarucu.goomer.app/menu";
-export const PRATOS = [
-  { nome: "Ceviche", texto: "Peixe curado no limão, cebola roxa e pimenta, com chips crocantes.", foto: "/fotos/prato-ceviche.webp", alt: "Taça de ceviche com cebola roxa e pimenta, chips e limão, à beira da piscina" },
-  { nome: "Tábua de frios", texto: "Queijo temperado, salame, palmito, azeitonas e tomatinhos para dividir.", foto: "/fotos/prato-tabua-de-frios.webp", alt: "Tábua redonda com queijo em cubos, rosa de salame, palmito, azeitonas e tomates" },
-  { nome: "Abacaxi embriagado", texto: "Gelado e fatiado na casca. Simples, com vodka ou com tequila.", foto: "/fotos/prato-abacaxi-embriagado.webp", alt: "Meio abacaxi fatiado sobre gelo, com raspas de limão" },
-  { nome: "Salada Caesar", texto: "Alface, croutons, parmesão e molho Caesar, com filé de peixe grelhado.", foto: "/fotos/prato-salada-caesar.webp", alt: "Salada Caesar com croutons e parmesão, coberta por filé de peixe grelhado" },
-  { nome: "Tambaqui ao molho", texto: "Servido na panela de barro, com cheiro-verde e pimenta.", foto: "/fotos/prato-tambaqui-ao-molho.webp", alt: "Tambaqui ao molho na panela de barro com cheiro-verde, creme e pimenta" },
-  { nome: "Filé de pirarucu", texto: "Tiras empanadas e douradas, sequinhas por fora e macias por dentro.", foto: "/fotos/prato-file-de-pirarucu.webp", alt: "Tiras de pirarucu empanadas sobre folhas de alface" },
-  { nome: "Panelinha", texto: "Caldo encorpado, servido fervendo na panela de ferro.", foto: "/fotos/prato-panelinha.webp", alt: "Panelinha de ferro com caldo vermelho, cheiro-verde e pimenta biquinho" },
-  { nome: "Picanha grelhada", texto: "Com mandioca, farofa, arroz, vinagrete e salada.", foto: "/fotos/prato-picanha-grelhada.webp", alt: "Picanha grelhada na chapa com mandioca, farofa, arroz, vinagrete e salada" },
+  { p: "E o almoço e o jantar?", r: `O restaurante funciona de forma independente, de ${RESTAURANTE.funcionamento.toLowerCase()}, aberto a hóspedes e visitantes. O cardápio está aqui no site, e o pagamento é feito direto no restaurante.` },
 ];

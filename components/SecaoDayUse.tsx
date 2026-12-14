@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { DAY_USE, HOTEL, PESCA } from "@/lib/data";
-import { brl } from "@/lib/reserva";
+import { CAFE, DAY_USE, HOTEL } from "@/lib/data";
+import { brl, waLink } from "@/lib/reserva";
+import { IconeWhatsApp } from "./WhatsAppFlutuante";
 import { Foto } from "./Foto";
 import { IconeCafe, IconePesca, IconePiscina } from "./Icones";
 import { Reveal } from "./Motion";
@@ -8,7 +9,8 @@ import { Padrao } from "./Padrao";
 import { CabecalhoSecao } from "./Secao";
 
 const ICONE = { piscinas: IconePiscina, cafe: IconeCafe };
-const DETALHE = { piscinas: "Piscinas aquecidas", cafe: `Das ${HOTEL.cafe}` };
+const DETALHE = { piscinas: "Piscinas aquecidas", cafe: `Das ${CAFE.horario}` };
+const mensagem = (o: string) => `Olá! Quero fazer um day use (${o}) no ${HOTEL.nome}. Pode me passar a disponibilidade?`;
 const FOTO = {
   piscinas: { src: "/fotos/piscina.webp", alt: "Piscina aquecida com vista para o lago, sob o toldo e as árvores" },
   cafe: { src: "/fotos/cafe-000.webp", alt: "Pães de coco, sucos e café no buffet da manhã" },
@@ -19,7 +21,7 @@ export function SecaoDayUse() {
   const combo = DAY_USE.opcoes.reduce((s, o) => s + o.preco, 0);
   return (
     <section id="day-use" className="scroll-mt-20 bg-areia-clara py-24 md:py-32" aria-label="Day use">
-      <div className="mx-auto max-w-5xl px-5 md:px-8">
+      <div className="mx-auto max-w-site px-5 md:px-8">
         <CabecalhoSecao titulo="Day use: venha passar o dia" texto="Não vai se hospedar? Aproveite as piscinas, o café da manhã ou os dois, pagando só pelo que usar." />
 
         <div className="mt-14 grid gap-6 md:grid-cols-2 md:gap-7">
@@ -27,11 +29,13 @@ export function SecaoDayUse() {
             const Icone = ICONE[o.id];
             return (
               <Reveal key={o.id} delay={i * 0.1} y={32}>
-                <Link
-                  href={`/reservar?dayuse=${o.id}#day-use`}
-                  className="group relative flex h-full flex-col overflow-hidden rounded-xl bg-verde text-marfim shadow-[0_14px_40px_-22px_rgba(27,34,29,.45)] transition-shadow duration-500 hover:shadow-[0_22px_50px_-20px_rgba(27,34,29,.5)] md:px-9"
+                <a
+                  href={waLink(mensagem(o.nome.toLowerCase()))}
+                  target="_blank"
+                  rel="noopener"
+                  className="group relative flex h-full flex-col overflow-hidden rounded-xl bg-verde text-marfim shadow-[0_14px_40px_-22px_rgba(27,34,29,.45)] transition-shadow duration-500 hover:shadow-[0_22px_50px_-20px_rgba(27,34,29,.5)]"
                 >
-                  <Foto src={FOTO[o.id].src} alt={FOTO[o.id].alt} className="aspect-[16/9] w-full transition-transform duration-500 ease-[var(--ease-premium)] group-hover:scale-[1.02]" />
+                  <Foto src={FOTO[o.id].src} alt={FOTO[o.id].alt} className="aspect-[16/9] w-full xl:aspect-[21/9] transition-transform duration-500 ease-[var(--ease-premium)] group-hover:scale-[1.02]" />
                   <div className="relative flex flex-1 flex-col px-7 pt-8 pb-8 md:px-9">
                   <Padrao className="pointer-events-none absolute inset-0" opacidade={0.09} />
                   <div className="relative flex items-start justify-between gap-4">
@@ -48,9 +52,9 @@ export function SecaoDayUse() {
                     </p>
                     <span aria-hidden className="text-xl text-dourado transition-transform duration-300 group-hover:translate-x-1">→</span>
                   </div>
-                  <span className="sr-only">, consultar day use de {o.nome.toLowerCase()}</span>
+                  <span className="sr-only">, consultar day use de {o.nome.toLowerCase()} pelo WhatsApp</span>
                   </div>
-                </Link>
+                </a>
               </Reveal>
             );
           })}
@@ -61,14 +65,14 @@ export function SecaoDayUse() {
             <p className="text-verde/80">
               Os dois juntos saem por <span className="font-display text-2xl text-verde">{brl(combo)}</span> por pessoa.
             </p>
-            <Link href="/pesca#day-use-pesca" className="group inline-flex items-center gap-3 rounded-full bg-azul py-2 pr-5 pl-2 text-[14px] text-marfim transition-colors hover:bg-azul-claro">
+            <Link href="/pesca#contato-pesqueiro" className="group inline-flex items-center gap-3 rounded-full bg-azul py-2 pr-5 pl-2 text-[14px] text-marfim transition-colors hover:bg-azul-claro">
               <span className="grid size-8 place-items-center rounded-full bg-azul-noite text-dourado"><IconePesca className="size-5" /></span>
-              Quer pescar? Day use no pesqueiro Recanto do Pirarucu, {brl(PESCA.dayUse.preco)}
+              Quer pescar? Fale com o pesqueiro Recanto do Pirarucu
               <span aria-hidden className="text-dourado transition-transform duration-300 group-hover:translate-x-1">→</span>
             </Link>
-            <Link href="/reservar#day-use" className="pressionavel inline-flex h-11 items-center rounded-md border border-verde/40 px-7 text-[12px] font-medium tracking-[0.16em] text-verde uppercase hover:border-verde hover:bg-verde hover:text-marfim">
-              Consultar day use
-            </Link>
+            <a href={waLink(mensagem("piscinas e café da manhã"))} target="_blank" rel="noopener" className="pressionavel inline-flex h-11 items-center gap-2 rounded-md border border-verde/40 px-7 text-[12px] font-medium tracking-[0.16em] text-verde uppercase hover:border-verde hover:bg-verde hover:text-marfim">
+              <IconeWhatsApp className="size-4" /> Consultar day use
+            </a>
           </div>
         </Reveal>
       </div>

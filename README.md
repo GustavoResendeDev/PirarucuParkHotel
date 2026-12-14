@@ -1,6 +1,6 @@
 # Pirarucu Park Hotel — site
 
-Site público do Pirarucu Park Hotel (Itapuranga, GO): apresentação do hotel e do pesqueiro, consulta de valores, orçamento de hospedagem e de day use, e solicitação de reserva enviada pelo WhatsApp com a mensagem preenchida.
+Site público do Pirarucu Park Hotel (Itapuranga, GO): painel de apresentação do hotel, com acomodações e valores, café da manhã, pesqueiro, restaurante, projetos futuros e contato. Não há reserva online: o atendimento é personalizado, pelo WhatsApp do hotel (decisão da reunião de dezembro/2026).
 
 Segue a proposta do documento *Projeto de Sistema Web Hoteleiro e Pesqueiro*: Next.js + React + TypeScript + Tailwind CSS + Motion. Esta é a parte `web` do monorepo previsto; a API (NestJS + PostgreSQL) entra numa próxima etapa.
 
@@ -20,10 +20,16 @@ Versão de produção: `npm run build` gera o site estático em `out/`. Todo pus
 
 | Rota | O que tem |
 | --- | --- |
-| `/` | Hero com foto em shader WebGL (água ondulando, reflexos dourados, parallax e onda que segue o cursor/toque) e barra de reserva, diferenciais, quartos e flats, experiências, galeria em rolo de filme, como chegar e dúvidas, chamada final e rodapé completo |
-| `/acomodacoes` e `/acomodacoes/[slug]` | As três acomodações com fotos reais e a tabela oficial de diárias |
-| `/pesca` | Pesca esportiva exclusiva para hóspedes (R$ 50 por pessoa/diária, 24 horas), regras e iscas permitidas, link para o Recanto do Pirarucu |
-| `/reservar` | Orçamento em 3 passos (datas e hóspedes, acomodação e pesca, seus dados) com resumo ao vivo, sinal de 50% e envio por WhatsApp. Abaixo, orçamento de day use nas piscinas |
+| `/` | Hero, diferenciais, história do seu Tião, acomodações com preços, café da manhã artesanal, vídeo de drone, experiências, restaurante (cardápio e contato próprios), day use, projetos futuros, galeria, como chegar e painel de informações (estrutura, regras, dúvidas e formulário de contato que abre o WhatsApp) |
+| `/acomodacoes` e `/acomodacoes/[slug]` | As três acomodações com fotos reais, tabela de diárias e botão "Consultar disponibilidade" no WhatsApp |
+| `/pesca` | Recanto do Pirarucu (serviço terceirizado): como funciona, estrutura, cabanas e regras, sem preços; contato direto com o pesqueiro |
+| `/projetos` | Projetos futuros: reforma do restaurante e praia privativa |
+
+## Pendências do hotel
+
+- Termos e condições oficiais (hoje o site usa `REGRAS` em `lib/data.ts`).
+- Imagens da maquete 3D: `public/fotos/projeto-restaurante.webp` e `public/fotos/projeto-praia.webp` (vídeos, se vierem, entram na página `/projetos`).
+- WhatsApp do pesqueiro (`NEXT_PUBLIC_WHATSAPP_PESQUEIRO`) e do restaurante (`NEXT_PUBLIC_WHATSAPP_RESTAURANTE`). Sem eles, a pesca aponta para o Instagram e o restaurante mostra só o cardápio.
 
 ## Identidade visual
 
@@ -48,14 +54,6 @@ Preços em `lib/data.ts` (tabela do hotel, nov/2026). Regras e capacidades do qu
 - WhatsApp oficial: (62) 99622-6450. Também pode vir de `NEXT_PUBLIC_WHATSAPP`.
 
 Ainda a confirmar na visita de 05/12/2026: se a cama extra é por diária, se crianças grátis contam na capacidade do quarto, feriados locais e datas de alta temporada, e o prazo para pagar o sinal.
-
-## Orçamentos (livro de reservas)
-
-- `/reservar` é um livro (`components/reserva/LivroReserva.tsx`). Nenhuma página rola: no celular, os passos maiores viram mais páginas.
-- Ao enviar, o site gera um comprovante com a identidade do hotel (`lib/ticket.ts`, PDF e PNG feitos no navegador) e o cliente manda no WhatsApp do hotel (`lib/envio.ts`). O site é estático, então o envio parte do aparelho do cliente:
-  - No celular, "Enviar no WhatsApp" abre a tela de compartilhar com a imagem do comprovante e o resumo; o cliente escolhe o WhatsApp e a conversa do hotel.
-  - Onde o navegador não compartilha arquivos (computador, em geral), abre a conversa do hotel (`wa.me`) com o resumo escrito e baixa o comprovante para o cliente anexar.
-- Se o comprovante não puder ser gerado, o cliente pode mandar o orçamento só em texto pelo WhatsApp.
 
 ## Próximos passos
 

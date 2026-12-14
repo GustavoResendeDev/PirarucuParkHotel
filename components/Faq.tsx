@@ -3,13 +3,13 @@ import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { FAQ } from "@/lib/data";
 
-/** Perguntas em duas colunas de 5 (uma só embaixo da outra no celular); uma aberta por vez. */
-export function Faq() {
+/** Perguntas em duas colunas (ou uma, com `umaColuna`; sempre uma no celular); uma aberta por vez. */
+export function Faq({ umaColuna = false }: { umaColuna?: boolean }) {
   const [aberto, setAberto] = useState<number | null>(0);
-  const metade = Math.ceil(FAQ.length / 2);
-  const colunas = [FAQ.slice(0, metade), FAQ.slice(metade)];
+  const metade = umaColuna ? FAQ.length : Math.ceil(FAQ.length / 2);
+  const colunas = umaColuna ? [FAQ] : [FAQ.slice(0, metade), FAQ.slice(metade)];
   return (
-    <div className="grid items-start md:grid-cols-2 md:gap-x-12 lg:gap-x-16">
+    <div className={`grid items-start ${umaColuna ? "" : "md:grid-cols-2 md:gap-x-12 lg:gap-x-16"}`}>
       {colunas.map((lista, c) => (
         <div key={c} className={`divide-y divide-verde/10 border-b border-verde/10 ${c === 0 ? "border-t" : "md:border-t"}`}>
           {lista.map((f, k) => {

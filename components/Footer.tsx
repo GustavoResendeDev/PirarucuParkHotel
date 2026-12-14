@@ -6,12 +6,13 @@ import { IconeInstagram, IconePesca } from "./Icones";
 
 const LINKS = [
   { href: "/acomodacoes", rotulo: "Acomodações" },
-  { href: "/#experiencias", rotulo: "Experiências" },
+  { href: "/#historia", rotulo: "Nossa história" },
+  { href: "/#cafe", rotulo: "Café da manhã" },
   { href: "/pesca", rotulo: "Pesca esportiva" },
-  { href: "/#culinaria", rotulo: "Culinária" },
-  { href: "/#galeria", rotulo: "Galeria" },
-  { href: "/reservar", rotulo: "Fazer orçamento" },
-  { href: "/reservar#day-use", rotulo: "Day use" },
+  { href: "/#restaurante", rotulo: "Restaurante" },
+  { href: "/projetos", rotulo: "Projetos futuros" },
+  { href: "/#day-use", rotulo: "Day use" },
+  { href: "/#contato", rotulo: "Fale conosco" },
 ];
 
 
@@ -20,7 +21,7 @@ const tituloColuna = "font-display mb-5 text-xl text-dourado-claro";
 export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-verde-noite text-marfim/75">
-      <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-x-6 sm:grid-cols-2 gap-y-12 px-5 pt-20 pb-12 sm:gap-x-10 md:px-8 lg:grid-cols-[1.4fr_1fr_1fr] lg:pt-24">
+      <div className="relative mx-auto grid max-w-site grid-cols-1 gap-x-6 sm:grid-cols-2 gap-y-12 px-5 pt-20 pb-12 sm:gap-x-10 md:px-8 lg:grid-cols-[1.4fr_1fr_1fr] lg:pt-24">
         <div className="col-span-full lg:col-span-1">
           <LinkInicio className="inline-block w-40 rounded-sm md:w-44">
             <Logo cor="dourado" className="w-full" />
@@ -68,9 +69,9 @@ export function Footer() {
       </div>
 
       <div className="relative border-t border-marfim/10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 pt-6 pb-24 text-[13px] text-marfim/70 sm:flex-row sm:items-center sm:justify-between sm:pr-24 sm:pb-6 md:pl-8 md:pr-28">
+        <div className="mx-auto flex max-w-site flex-col gap-2 px-5 pt-6 pb-24 text-[13px] text-marfim/70 sm:flex-row sm:items-center sm:justify-between sm:pr-24 sm:pb-6 md:pl-8 md:pr-28">
           <p>© {new Date().getFullYear()} {HOTEL.nome}. Todos os direitos reservados.</p>
-          <p>Valores sujeitos a confirmação no momento da reserva.</p>
+          <p>Reservas pelo WhatsApp {HOTEL.whatsappExibicao}. Valores sujeitos a confirmação.</p>
         </div>
       </div>
     </footer>

@@ -23,6 +23,8 @@
   --color-azul-claro: #36407a;
   --color-azul-nevoa: #aeb6d9;
 
+  /* largura do conteúdo: quase a tela toda, com margem lateral pequena */
+  --container-site: 1840px;
   --font-display: var(--font-marcellus), "Marcellus", Georgia, serif;
   --font-sans: var(--font-sf);
   /* o nome como no logo: PIRARUCU em Marcellus, PARK HOTEL em sem serifa fina */
